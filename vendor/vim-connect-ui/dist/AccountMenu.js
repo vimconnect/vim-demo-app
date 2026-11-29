@@ -48,7 +48,8 @@ const ChevronDown = () => (_jsx("svg", { className: CHEVRON, viewBox: "0 0 24 24
  * (avatar, name, full email) and the caller's `AccountMenuSection`s, divided by hairlines.
  *
  * Hooks: `data-ui="account-menu"` on the chip, `account-menu-info` on its text and
- * `account-menu-detail` on the hairline + detail, so a product can drop them at narrow widths.
+ * `account-menu-detail` on the hairline + detail. The shared `TopBar` drops the detail, then the text, as
+ * the bar narrows, by these hooks, so rename none of them.
  */
 export function AccountMenu({ name, email, avatarSrc, chipName = name, chipDetail, tooltip, label = 'User menu', side = 'below', align = 'end', width = 280, children, className, }) {
     const title = tooltip ?? [name, email].filter(Boolean).join(' · ');

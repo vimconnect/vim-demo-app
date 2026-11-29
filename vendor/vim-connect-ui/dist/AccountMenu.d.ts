@@ -33,7 +33,8 @@ export interface AccountMenuProps {
  * (avatar, name, full email) and the caller's `AccountMenuSection`s, divided by hairlines.
  *
  * Hooks: `data-ui="account-menu"` on the chip, `account-menu-info` on its text and
- * `account-menu-detail` on the hairline + detail, so a product can drop them at narrow widths.
+ * `account-menu-detail` on the hairline + detail. The shared `TopBar` drops the detail, then the text, as
+ * the bar narrows, by these hooks, so rename none of them.
  */
 export declare function AccountMenu({ name, email, avatarSrc, chipName, chipDetail, tooltip, label, side, align, width, children, className, }: AccountMenuProps): import("react/jsx-runtime").JSX.Element;
 /** One group of rows in the Account Menu panel; a hairline separates it from the one before. */
