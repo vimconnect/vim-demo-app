@@ -1,6 +1,6 @@
 'use client';
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnchoredPanel } from './AnchoredPanel.js';
 import { Button } from './Button.js';
@@ -45,8 +45,14 @@ function useAnchorRect(anchorRef, active) {
  * white veil (page colour at ~48%, 1.5px blur) with a pill-shaped cut-out around the target, which keeps
  * a pulsing cyan ring and stays clickable. Escape, the button or a press on the veil dismisses. Controlled:
  * it shows while `open`, and the caller decides when it has been seen. One per screen, first visit only.
+ * Chained, it is a tour: `step` adds "2 of 5", `onSkip` adds Skip, `onLeave` says what Escape and the veil do,
+ * `autoFocus` moves focus onto the card, `secondary` adds a second button for a step's own action. One tip at a
+ * time, each pointing at the real element.
  */
-export function Tip({ anchorRef, open, onDismiss, title, children, mark = _jsx(TipMark, {}), actionLabel = 'Got it', spotlight = true, width = 300, radius, }) {
+export function Tip({ anchorRef, open, onDismiss, title, children, mark = _jsx(TipMark, {}), actionLabel = 'Got it', spotlight = true, width = 300, radius, step, onSkip, onLeave, autoFocus = false, skipLabel = 'Skip', secondary, }) {
+    // Escape and the veil: the main button's action unless the caller says otherwise.
+    const leave = onLeave ?? onDismiss;
+    const cardRef = useRef(null);
     // The anchor is set after the first commit, so open the panel on the next one.
     const [anchored, setAnchored] = useState(false);
     useEffect(() => setAnchored(true), []);
@@ -64,9 +70,21 @@ export function Tip({ anchorRef, open, onDismiss, title, children, mark = _jsx(T
         };
     }, [open, spotlight, anchorRef, anchored, radius]);
     const rect = useAnchorRect(anchorRef, open && anchored);
+    // A tour step takes focus on the main button and gives it back when it closes.
+    const showing = open && anchored;
+    useEffect(() => {
+        if (!autoFocus || !showing)
+            return;
+        const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        cardRef.current?.querySelector('[data-tip-primary]')?.focus();
+        return () => {
+            if (before && before.isConnected)
+                before.focus();
+        };
+    }, [autoFocus, showing]);
     if (!open || !anchored)
         return null;
-    return (_jsxs(_Fragment, { children: [spotlight && rect && _jsx(Veil, { hole: rect, radius: radius, onDismiss: onDismiss }), _jsx(AnchoredPanel
+    return (_jsxs(_Fragment, { children: [spotlight && rect && _jsx(Veil, { hole: rect, radius: radius, onDismiss: leave }), _jsx(AnchoredPanel
             // The measured rect (not the element) so the card is placed again whenever the anchor moves,
             // without remounting it (which would restart the mark and drop focus).
             , { 
@@ -74,8 +92,8 @@ export function Tip({ anchorRef, open, onDismiss, title, children, mark = _jsx(T
                 // without remounting it (which would restart the mark and drop focus).
                 anchor: rect ?? undefined, anchorRef: rect ? undefined : anchorRef, align: "start", width: Math.min(width, window.innerWidth - 16), ariaLabel: title, closeOnOutsideClick: false, onDismiss: (reason) => {
                     if (reason === 'escape')
-                        onDismiss();
-                }, children: _jsxs("div", { className: "flex flex-col gap-[var(--space-md)]", "data-ui": "tip", children: [_jsxs("div", { className: "flex items-center gap-[var(--space-sm)]", children: [mark, _jsxs("div", { className: "flex min-w-0 flex-col gap-[var(--space-xs)]", children: [_jsx("h3", { className: "m-0 [font-size:var(--text-base)] [font-weight:var(--font-semibold)] [color:var(--color-text-primary)]", children: title }), _jsx("p", { className: "m-0 [font-size:var(--text-sm)] [color:var(--color-text-secondary)]", children: children })] })] }), _jsx("div", { className: "flex justify-end", children: _jsx(Button, { variant: "accent", size: "sm", shape: "pill", onClick: onDismiss, children: actionLabel }) })] }) }), _jsx("style", { href: "vc-tip-ring", precedence: "default", children: TIP_CSS })] }));
+                        leave();
+                }, children: _jsxs("div", { ref: cardRef, className: "flex flex-col gap-[var(--space-md)]", "data-ui": "tip", children: [_jsxs("div", { className: "flex items-center gap-[var(--space-sm)]", children: [mark, _jsxs("div", { className: "flex min-w-0 flex-col gap-[var(--space-xs)]", children: [_jsx("h3", { className: "m-0 [font-size:var(--text-base)] [font-weight:var(--font-semibold)] [color:var(--color-text-primary)]", children: title }), _jsx("p", { className: "m-0 [font-size:var(--text-sm)] [color:var(--color-text-secondary)]", children: children })] })] }), _jsxs("div", { className: "flex flex-wrap items-center justify-between gap-[var(--space-sm)]", children: [step ? (_jsxs("span", { className: "[font-size:var(--text-xs)] [color:var(--color-text-secondary)]", "data-ui": "tip-step", children: [step.current, " of ", step.total] })) : (_jsx("span", {})), _jsxs("div", { className: "flex flex-wrap items-center justify-end gap-[var(--space-xs)]", children: [onSkip && (_jsx(Button, { variant: "ghost", size: "sm", onClick: onSkip, children: skipLabel })), secondary && (_jsx(Button, { variant: "secondary", size: "sm", shape: "pill", onClick: secondary.onClick, children: secondary.label })), _jsx(Button, { variant: "accent", size: "sm", shape: "pill", onClick: onDismiss, "data-tip-primary": "", children: actionLabel })] })] })] }) }), _jsx("style", { href: "vc-tip-ring", precedence: "default", children: TIP_CSS })] }));
 }
 /**
  * The veil: page colour at ~48% with a 1.5px blur over the viewport, minus a pill cut-out around the
