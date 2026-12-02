@@ -2,7 +2,7 @@
 
 import type { MouseEvent, ReactNode } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { CardHeader, IconButton } from '@vim-connect/ui';
+import { CardHeader, IconButton, TruncatedText } from '@vim-connect/ui';
 import { CountBadge, splitCount } from '@/components/CountBadge';
 import { DocsLink } from '@/components/DocsLink';
 import { InfoTip } from '@/components/Hint';
@@ -36,12 +36,13 @@ export function SectionHeader({ title, collapsed, onToggle, info, docsHref, icon
   return (
     <CardHeader
       className="section-header"
+      size="compact"
       onClick={onRowClick}
       icon={icon}
       hint={subtitle}
       title={
         <span className="section-title-row">
-          {name}
+          <TruncatedText text={String(name)} className="section-title-name" />
           {count && <CountBadge count={count} complete={complete} />}
           {info && <InfoTip label={`About ${name}`}>{info}</InfoTip>}
         </span>

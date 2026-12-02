@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { AppManifest } from '@vimconnect/app-sdk';
 import { CodeBlock } from '@/components/CodeBlock';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -14,8 +14,9 @@ function sizeOf(value: unknown): string {
   return '';
 }
 
-/** `sdk.ehr.getManifest()`, one collapsible section per top-level key. */
-export function ManifestView({ manifest }: { manifest: AppManifest }) {
+/** `sdk.ehr.getManifest()`, one collapsible section per top-level key. `actions` (the Copy button)
+ *  sit beside the intro line. */
+export function ManifestView({ manifest, actions }: { manifest: AppManifest; actions?: ReactNode }) {
   const entries = Object.entries(manifest as unknown as Record<string, unknown>);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const toggle = (key: string) =>
@@ -28,10 +29,13 @@ export function ManifestView({ manifest }: { manifest: AppManifest }) {
 
   return (
     <div className="demo-content">
-      <p className="section-hint">
-        What <code>sdk.ehr.getManifest()</code> returns for this session: the events, contexts, entities and
-        operations the active EHR offers your app.
-      </p>
+      <div className="manifest-intro">
+        <p className="section-hint">
+          What <code>sdk.ehr.getManifest()</code> returns for this session: the events, contexts, entities and
+          operations the active EHR offers your app.
+        </p>
+        {actions}
+      </div>
       {entries.map(([key, value]) => {
         const isOpen = open.has(key);
         const scalar = value === null || typeof value !== 'object';

@@ -99,6 +99,7 @@ export function EventPreviewList({
           {entries.length === 0 ? (
             <EmptyTab
               bare
+              size="compact"
               icon={Radio}
               title={
                 <>

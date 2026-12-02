@@ -19,7 +19,9 @@ export interface EmptyTabProps {
     body?: React.ReactNode;
     /** No card around it, for a state inside a card the caller already built. */
     bare?: boolean;
+    /** `compact`: a 14px title and 12px body, for a state nested in a card in a narrow panel. Default 18px / 14px. */
+    size?: 'default' | 'compact';
     className?: string;
     'data-testid'?: string;
 }
-export declare function EmptyTab({ icon: Icon, illustration, title, body, bare, className, 'data-testid': testId }: EmptyTabProps): import("react/jsx-runtime").JSX.Element;
+export declare function EmptyTab({ icon: Icon, illustration, title, body, bare, size, className, 'data-testid': testId }: EmptyTabProps): import("react/jsx-runtime").JSX.Element;

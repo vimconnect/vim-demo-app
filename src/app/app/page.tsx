@@ -2119,18 +2119,19 @@ function AppPageContent() {
       <TabPanel idPrefix={VIEW_TABS_ID} tabId={view}>
         {view !== "main" && vimSDK && manifest ? (
           <div id="demo-search-root" className={`subpage subpage-${view}`}>
-            {(view === "manifest" || view === "docs") && (
+            {view === "docs" && (
               <div className="subpage-actions">
-                {view === "manifest" ? (
-                  <CopyButton value={JSON.stringify(manifest, null, 2)} label="manifest" showLabel />
-                ) : (
-                  <CopyButton value={getDeveloperDocsUrl()} label="link" showLabel />
-                )}
+                <CopyButton value={getDeveloperDocsUrl()} label="link" showLabel />
               </div>
             )}
             {view === "explorer" && <CapabilityAutoRunner sdk={vimSDK} manifest={manifest} />}
             {view === "docs" && <DocsView />}
-            {view === "manifest" && <ManifestView manifest={manifest} />}
+            {view === "manifest" && (
+              <ManifestView
+                manifest={manifest}
+                actions={<CopyButton value={JSON.stringify(manifest, null, 2)} label="manifest" />}
+              />
+            )}
           </div>
         ) : (
       <div id="demo-search-root" className="demo-container">
@@ -2419,14 +2420,14 @@ function AppPageContent() {
                                   Update ({entityWithValue.length})
                                 </Button>
                               </Hint>
-                              {(available.length > 0 || entries.some(isUpdaterOn)) &&
-                                turnAllToggle(
-                                  available.length > 0 && available.every(isUpdaterOn),
-                                  (on) => setAllUpdaters(on && available.length > 0, entityType),
-                                  entityType,
-                                )}
                             </>
                           }
+                          toggle={(available.length > 0 || entries.some(isUpdaterOn)) &&
+                            turnAllToggle(
+                              available.length > 0 && available.every(isUpdaterOn),
+                              (on) => setAllUpdaters(on && available.length > 0, entityType),
+                              entityType,
+                            )}
                         >
                           <Accordion className="nested-accordion nested-card-top">
                             <CollapsibleCard

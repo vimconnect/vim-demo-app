@@ -63,8 +63,14 @@ export function cardProps({ variant, hover, size, className, } = {}) {
 export const Card = React.forwardRef(function Card({ variant, hover, size, as: Tag = 'div', className, ...rest }, ref) {
     return React.createElement(Tag, { ref, ...cardProps({ variant, hover, size, className }), ...rest });
 });
-export const CARD_TITLE_CLASSES = 'm-0 [font-family:var(--font-sans)] text-[length:var(--text-xl)] [font-weight:var(--font-semibold)] leading-[1.3] [color:var(--color-text-primary)]';
-export function CardHeader({ title, icon, hint, actions, className, ...rest }) {
-    return (_jsxs("div", { className: cn('flex items-center gap-[var(--space-md)] mb-[var(--space-lg)]', className), ...rest, children: [_jsxs("div", { "data-ui": "card-header-main", className: "flex flex-1 min-w-0 items-center gap-[8px]", children: [icon && _jsx(SectionIconBadge, { size: "card", icon: icon }), _jsxs("div", { className: "min-w-0", children: [_jsx("h3", { className: CARD_TITLE_CLASSES, children: title }), hint && _jsx("p", { className: "m-0 mt-[2px] text-[length:var(--text-xs)] [color:var(--color-text-muted)]", children: hint })] })] }), actions && (_jsx("div", { "data-ui": "card-header-actions", className: "flex shrink-0 items-center gap-[var(--space-sm)]", children: actions }))] }));
+const CARD_TITLE_BASE = 'm-0 [font-family:var(--font-sans)] [font-weight:var(--font-semibold)] leading-[1.3] [color:var(--color-text-primary)]';
+export const CARD_TITLE_CLASSES = `${CARD_TITLE_BASE} text-[length:var(--text-xl)]`;
+const HINT_CLASSES = 'm-0 mt-[2px] text-[length:var(--text-xs)] [color:var(--color-text-muted)]';
+export function CardHeader({ title, icon, hint, actions, size = 'default', className, ...rest }) {
+    if (size === 'compact') {
+        // `card-header-main` is `display: contents` so its children sit on this grid; keep it.
+        return (_jsxs("div", { "data-size": "compact", className: cn('grid items-start gap-x-[var(--space-sm)] mb-[var(--space-lg)]', icon ? '[grid-template-columns:auto_minmax(0,1fr)_auto]' : '[grid-template-columns:minmax(0,1fr)_auto]', className), ...rest, children: [_jsxs("div", { "data-ui": "card-header-main", className: "contents", children: [icon && _jsx(SectionIconBadge, { size: "card", icon: icon, className: "[grid-row:1/span_2]" }), _jsx("h3", { className: cn(CARD_TITLE_BASE, 'text-[length:var(--text-lg)] min-w-0 self-center [grid-row:1]'), children: title }), hint && _jsx("p", { className: cn(HINT_CLASSES, '[grid-row:2] [grid-column:-3/-1]'), children: hint })] }), actions && (_jsx("div", { "data-ui": "card-header-actions", className: "flex shrink-0 items-center gap-[var(--space-sm)] min-h-[28px] [grid-row:1] [grid-column:-2] ml-[calc(var(--space-md)-var(--space-sm))]", children: actions }))] }));
+    }
+    return (_jsxs("div", { className: cn('flex items-center gap-[var(--space-md)] mb-[var(--space-lg)]', className), ...rest, children: [_jsxs("div", { "data-ui": "card-header-main", className: "flex flex-1 min-w-0 items-center gap-[8px]", children: [icon && _jsx(SectionIconBadge, { size: "card", icon: icon }), _jsxs("div", { className: "min-w-0", children: [_jsx("h3", { className: CARD_TITLE_CLASSES, children: title }), hint && _jsx("p", { className: HINT_CLASSES, children: hint })] })] }), actions && (_jsx("div", { "data-ui": "card-header-actions", className: "flex shrink-0 items-center gap-[var(--space-sm)]", children: actions }))] }));
 }
 export { cardVariants };

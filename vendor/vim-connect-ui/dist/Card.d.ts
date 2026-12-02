@@ -59,7 +59,10 @@ export interface CardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
     hint?: React.ReactNode;
     /** Right side of the row: a count, a search, a "Show all" link, buttons. */
     actions?: React.ReactNode;
+    /** `compact`: for cards in a narrow side panel: a 14px title (`--text-lg`, default 16px) and the
+     *  hint running the full width under the title and the actions. */
+    size?: 'default' | 'compact';
 }
-export declare const CARD_TITLE_CLASSES = "m-0 [font-family:var(--font-sans)] text-[length:var(--text-xl)] [font-weight:var(--font-semibold)] leading-[1.3] [color:var(--color-text-primary)]";
-export declare function CardHeader({ title, icon, hint, actions, className, ...rest }: CardHeaderProps): import("react/jsx-runtime").JSX.Element;
+export declare const CARD_TITLE_CLASSES = "m-0 [font-family:var(--font-sans)] [font-weight:var(--font-semibold)] leading-[1.3] [color:var(--color-text-primary)] text-[length:var(--text-xl)]";
+export declare function CardHeader({ title, icon, hint, actions, size, className, ...rest }: CardHeaderProps): import("react/jsx-runtime").JSX.Element;
 export { cardVariants };
