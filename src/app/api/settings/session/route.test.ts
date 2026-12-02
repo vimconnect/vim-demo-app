@@ -9,7 +9,7 @@ vi.mock('@/lib/settings-token', async (importOriginal) => ({
   verifySettingsToken: (...args: unknown[]) => verifySettingsToken(...args),
 }));
 vi.mock('@/lib/config', () => ({
-  getServerConfig: () => ({ clientId: 'client-1', vimBackendUrl: 'https://vim.example.com' }),
+  getServerConfig: () => ({ clientId: 'client-1', clientSecret: 'secret-1', vimBackendUrl: 'https://vim.example.com' }),
 }));
 
 import { POST } from './route';
@@ -46,7 +46,10 @@ describe('POST /api/settings/session', () => {
     verifySettingsToken.mockResolvedValue(SESSION);
     const response = await post({ idToken: 'real-token' });
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual(SESSION);
+    const body = await response.json();
+    expect(body.session).toEqual(SESSION);
+    expect(typeof body.sessionToken).toBe('string');
+    expect(body.settings).toBeDefined();
   });
 
   it('accepts the mock token only with the flag on, outside production', async () => {

@@ -16,7 +16,10 @@ import type {
 import type { AutoRunnerSurface } from './auto-runner-engine';
 import { getApiMethod, getCapability, getHandleApiMethod, getWritebackNamespace, requestApiPermission } from './sdk-invoke';
 
-export function createAppSurface(sdk: VimSDK): AutoRunnerSurface {
+/** Thrown by a write the account's Read only setting turns off. */
+export const READ_ONLY_ERROR = 'Actions are off for this app: your clinic set it to Read only, or its settings have not loaded';
+
+export function createAppSurface(sdk: VimSDK, { readOnly = false }: { readOnly?: boolean } = {}): AutoRunnerSurface {
   return {
     watchContext(contextKey, onChange) {
       return sdk.ehr.context.onChange(contextKey as ContextKey, (_prev, current) => onChange(current ? (current as ContextData) : null));
@@ -26,6 +29,7 @@ export function createAppSurface(sdk: VimSDK): AutoRunnerSurface {
     },
     async callApi(op, args, log) {
       if (op.disruptive) {
+        if (readOnly) throw new Error(READ_ONLY_ERROR);
         const cap = getCapability(sdk, op.namespace, op.method);
         if (cap && !cap.available) throw new Error(`Not available: ${cap.reason ?? 'unknown'}`);
         if (cap?.disruptive && cap.permissionState !== 'granted') {
@@ -39,6 +43,7 @@ export function createAppSurface(sdk: VimSDK): AutoRunnerSurface {
       return fn(...args);
     },
     async writeback(target, data, mode) {
+      if (readOnly) throw new Error(READ_ONLY_ERROR);
       const ns = getWritebackNamespace(sdk, target.entity);
       if (!ns) throw new Error(`No writeback namespace for ${target.entity}`);
       const permOptions = { fields: [target.field] };

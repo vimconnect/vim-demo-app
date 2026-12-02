@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { initVimSDK, type VimSDK, type AppManifest, type WorkflowEvent, type AppOpenStatus, type ContextKey, type ContextKeyEntityMap, type EventType } from "@vimconnect/app-sdk";
 import { ErrorScreen } from "@/components/ErrorScreen";
 import { CapabilityAutoRunner } from "@/components/CapabilityAutoRunner";
+import { READ_ONLY_HINT, ReadOnlyBadge } from "@/components/ReadOnlyBadge";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { EventPreviewList } from "@/components/EventPreviewList";
@@ -55,6 +56,8 @@ import { OverviewCard } from "@/components/OverviewCard";
 import { Activity, ArrowDownToLine, ArrowUpFromLine, Bell, Cpu, PenLine, Radio, Send } from "lucide-react";
 import { formatManifestVersion } from "@/lib/manifest-version-label";
 import { DeviceAccessControls } from "@/components/DeviceAccessControls";
+import { brandThemeVars } from "@/lib/brand-theme";
+import { DEFAULT_ACCOUNT_SETTINGS, isWriteAllowed, parseAccountSettings, type AccountSettings } from "@/lib/account-settings";
 import { InPageSearch } from "@/components/InPageSearch";
 import { entityLabel } from "@/lib/entity-label";
 import { groupUpdatesByEntity, parseUpdaterValue, setPath, type EntityBatch } from "@/lib/batch-updates";
@@ -229,6 +232,36 @@ function AppPageContent() {
   );
   const [error, setError] = useState<ErrorDetail | null>(null);
   const [vimSDK, setVimSDK] = useState<VimSDK | null>(null);
+  // Null until the account's settings arrive, and if they never do: writes stay off until they say otherwise.
+  const [accountSettings, setAccountSettings] = useState<AccountSettings | null>(null);
+  const [settingsFailed, setSettingsFailed] = useState(false);
+  const accountId = vimSDK?.sessionContext?.account?.id ?? null;
+  useEffect(() => {
+    if (!accountId) return;
+    let cancelled = false;
+    setSettingsFailed(false);
+    fetch(`/api/settings/account?accountId=${encodeURIComponent(accountId)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        const settings = parseAccountSettings(body);
+        if (cancelled) return;
+        if (settings) setAccountSettings(settings);
+        else setSettingsFailed(true);
+      })
+      .catch(() => { if (!cancelled) setSettingsFailed(true); });
+    return () => { cancelled = true; };
+  }, [accountId]);
+  const readOnly = accountId !== null && !isWriteAllowed(accountSettings);
+  const writeOffHint = accountSettings ? READ_ONLY_HINT : settingsFailed ? "Couldn't load your clinic's settings, so actions stay off. Reload to try again." : "Checking your clinic's settings…";
+  // On <body>, where `body.light-mode` redeclares the same tokens; an account on the default color keeps the design system's own look.
+  const brandColor = accountSettings && accountSettings.brandColor !== DEFAULT_ACCOUNT_SETTINGS.brandColor ? accountSettings.brandColor : null;
+  useEffect(() => {
+    if (!brandColor) return;
+    const body = document.body;
+    const vars = brandThemeVars(brandColor);
+    for (const [name, value] of Object.entries(vars)) body.style.setProperty(name, value);
+    return () => { for (const name of Object.keys(vars)) body.style.removeProperty(name); };
+  }, [brandColor]);
   const topbarRef = useRef<HTMLDivElement | null>(null);
   const [manifest, setManifest] = useState<AppManifest | null>(null);
   // Every view shares this one initialized SDK session and its subscriptions.
@@ -1179,8 +1212,16 @@ function AppPageContent() {
   // before the call. We use the ehr.api.* permission lifecycle (#4954): check current
   // state via getCapability(), prompt the user via requestPermission() when needed,
   // then invoke the method.
+  /** True, after logging why, when the account's Read only setting turns writes off. */
+  function blockedByReadOnly(): boolean {
+    if (!readOnly) return false;
+    addLog(accountSettings ? "Read-only mode is on for this account (set in the app's Settings)" : "This account's settings have not loaded, so actions stay off", "error");
+    return true;
+  }
+
   async function executeUpdateProcedureCodes() {
     if (!vimSDK) return;
+    if (blockedByReadOnly()) return;
     const encounterId = cptEncounterId.trim();
     const code = cptCode.trim();
     if (!encounterId) {
@@ -1266,6 +1307,7 @@ function AppPageContent() {
 
   async function executeUpdateReferral() {
     if (!vimSDK) return;
+    if (blockedByReadOnly()) return;
     if (referralInputHint) {
       addLog(referralInputHint, "error");
       return;
@@ -1409,6 +1451,7 @@ function AppPageContent() {
     mixed?: EntityBatch["mixed"],
   ): Promise<number> {
     if (!vimSDK) return 0;
+    if (blockedByReadOnly()) return 0;
     const namespace = (vimSDK.ehr.context as any)[entityType];
     if (!namespace) {
       addLog(`No writeback namespace for ${entityType}`, "error");
@@ -2035,12 +2078,12 @@ function AppPageContent() {
       {!referralUpdateReason && referralInputHint && (
         <div className="op-reason">{referralInputHint}</div>
       )}
-      <Hint block text={referralUpdateReason ?? referralInputHint}>
+      <Hint block text={readOnly ? writeOffHint : referralUpdateReason ?? referralInputHint}>
         <Button
           variant="primary"
           onClick={executeUpdateReferral}
           style={{ width: "100%" }}
-          disabled={referralUpdateReason !== null || referralInputHint !== undefined}
+          disabled={readOnly || referralUpdateReason !== null || referralInputHint !== undefined}
         >
           Update Referral
         </Button>
@@ -2085,7 +2128,7 @@ function AppPageContent() {
       {!procedureCodesReason && !cptEncounterId.trim() && (
         <div className="op-reason">Enter the encounter ID to write to</div>
       )}
-      <Hint block text={procedureCodesReason ??
+      <Hint block text={readOnly ? writeOffHint : procedureCodesReason ??
           (!cptEncounterId.trim()
             ? "Enter the encounter ID to write to"
             : !cptCode.trim()
@@ -2095,7 +2138,7 @@ function AppPageContent() {
           variant="secondary"
           onClick={executeUpdateProcedureCodes}
           style={{ width: "100%" }}
-          disabled={procedureCodesReason !== null || !cptEncounterId.trim() || !cptCode.trim()}
+          disabled={readOnly || procedureCodesReason !== null || !cptEncounterId.trim() || !cptCode.trim()}
         >
           Update Procedure Codes
         </Button>
@@ -2124,7 +2167,7 @@ function AppPageContent() {
                 <CopyButton value={getDeveloperDocsUrl()} label="link" showLabel />
               </div>
             )}
-            {view === "explorer" && <CapabilityAutoRunner sdk={vimSDK} manifest={manifest} />}
+            {view === "explorer" && <CapabilityAutoRunner sdk={vimSDK} manifest={manifest} readOnly={readOnly} />}
             {view === "docs" && <DocsView />}
             {view === "manifest" && (
               <ManifestView
@@ -2137,6 +2180,7 @@ function AppPageContent() {
       <div id="demo-search-root" className="demo-container">
 
         <div className="demo-content">
+          {readOnly && accountSettings && <ReadOnlyBadge />}
           <OverviewCard
             ehr={vimSDK?.sessionContext?.ehrType ?? null}
             sdkVersion={manifest?.version || "unknown"}
@@ -2355,14 +2399,14 @@ function AppPageContent() {
                         Sample all ({writableUpdaters.length})
                       </Button>
                     </Hint>
-                    <Hint text={writableWithValue.length === 0
+                    <Hint text={readOnly ? writeOffHint : writableWithValue.length === 0
                           ? "No updater writable in the current context has a value"
                           : `Writes the ${writableWithValue.length} field(s) writable in the current context`}>
                       <Button
                         variant="secondary"
                         size="sm"
                         onClick={() => void updateAllUpdaters()}
-                        disabled={updatingAll || writableWithValue.length === 0}
+                        disabled={readOnly || updatingAll || writableWithValue.length === 0}
                       >
                         {updatingAll ? "Updating…" : `Update all (${writableWithValue.length})`}
                       </Button>
@@ -2406,7 +2450,7 @@ function AppPageContent() {
                                   Sample ({entityWritable.length})
                                 </Button>
                               </Hint>
-                              <Hint text={entityWritable.length === 0
+                              <Hint text={readOnly ? writeOffHint : entityWritable.length === 0
                                     ? groupReason(entries, "update")
                                     : entityWithValue.length === 0
                                       ? "Sample or type a value first"
@@ -2415,7 +2459,7 @@ function AppPageContent() {
                                   variant="secondary"
                                   size="sm"
                                   onClick={() => void updateAllUpdaters(entityType)}
-                                  disabled={updatingAll || entityWithValue.length === 0}
+                                  disabled={readOnly || updatingAll || entityWithValue.length === 0}
                                 >
                                   Update ({entityWithValue.length})
                                 </Button>
@@ -2543,15 +2587,17 @@ function AppPageContent() {
                                       };
                                     })}
                                   />
-                                  <Button
-                                    variant="secondary"
-                                    size="sm"
-                                    className="update-row-submit"
-                                    onClick={() => executeUpdate(updater)}
-                                    disabled={!detected}
-                                  >
-                                    Update
-                                  </Button>
+                                  <Hint text={readOnly ? writeOffHint : undefined}>
+                                    <Button
+                                      variant="secondary"
+                                      size="sm"
+                                      className="update-row-submit"
+                                      onClick={() => executeUpdate(updater)}
+                                      disabled={readOnly || !detected}
+                                    >
+                                      Update
+                                    </Button>
+                                  </Hint>
                                   <IconButton
                                     variant="secondary"
                                     size="sm"
@@ -2559,7 +2605,8 @@ function AppPageContent() {
                                     label="Update"
                                     icon={<Send />}
                                     onClick={() => executeUpdate(updater)}
-                                    disabled={!detected}
+                                    disabled={readOnly || !detected}
+                                    disabledReason={readOnly ? writeOffHint : undefined}
                                   />
                                 </div>
                               </div>

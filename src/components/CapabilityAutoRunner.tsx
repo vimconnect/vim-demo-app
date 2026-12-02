@@ -66,6 +66,8 @@ type CapabilityAutoRunnerProps = {
   /** An already-initialized SDK session — the host page owns OAuth/init. */
   sdk: VimSDK;
   manifest: AppManifest;
+  /** The account's Read only setting: writebacks and disruptive calls refuse, and the Offscreen worker, which this page cannot gate, is off. */
+  readOnly?: boolean;
   /** Switch back to the classic demo. When set, a control renders in the header. */
   onSwitchMode?: () => void;
 };
@@ -76,6 +78,7 @@ type RunnerChrome = {
   mode: RunnerMode;
   onModeChange: (mode: RunnerMode) => void;
   offscreenUnavailable: string | null;
+  readOnly: boolean;
   onSwitchMode?: () => void;
 };
 
@@ -89,7 +92,7 @@ function writeFieldsHint(entry: OperationEntry | undefined): string {
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export function CapabilityAutoRunner({ sdk, manifest, onSwitchMode }: CapabilityAutoRunnerProps) {
+export function CapabilityAutoRunner({ sdk, manifest, readOnly = false, onSwitchMode }: CapabilityAutoRunnerProps) {
   const [mode, setMode] = useState<RunnerMode>('app');
   const plan = useMemo(() => buildAutoRunnerPlan(manifest), [manifest]);
   const chrome: RunnerChrome = {
@@ -97,14 +100,17 @@ export function CapabilityAutoRunner({ sdk, manifest, onSwitchMode }: Capability
     plan,
     mode,
     onModeChange: setMode,
-    offscreenUnavailable: sdk.appEvents ? null : 'This extension does not support appEvents, so the UI App cannot reach its Worker App',
+    readOnly,
+    offscreenUnavailable: readOnly
+      ? 'Actions are off for this account, and the Worker App cannot be limited to reads'
+      : sdk.appEvents ? null : 'This extension does not support appEvents, so the UI App cannot reach its Worker App',
     onSwitchMode,
   };
-  return mode === 'app' ? <AppAutoRunner sdk={sdk} {...chrome} /> : <OffscreenAutoRunner sdk={sdk} {...chrome} />;
+  return mode === 'app' || readOnly ? <AppAutoRunner sdk={sdk} {...chrome} /> : <OffscreenAutoRunner sdk={sdk} {...chrome} />;
 }
 
 function AppAutoRunner({ sdk, ...chrome }: RunnerChrome & { sdk: VimSDK }) {
-  const runner = useAppAutoRunner(sdk, chrome.plan);
+  const runner = useAppAutoRunner(sdk, chrome.plan, chrome.readOnly);
   return <AutoRunnerView runner={runner} {...chrome} />;
 }
 
@@ -115,16 +121,16 @@ function OffscreenAutoRunner({ sdk, ...chrome }: RunnerChrome & { sdk: VimSDK })
   );
 }
 
-function useAppAutoRunner(sdk: VimSDK, plan: AutoRunnerPlan): AutoRunner {
+function useAppAutoRunner(sdk: VimSDK, plan: AutoRunnerPlan, readOnly: boolean): AutoRunner {
   const [state, setState] = useState(initialAutoRunnerState);
   const engineRef = useRef<AutoRunnerEngine | null>(null);
 
   useEffect(() => {
-    const engine = createAutoRunnerEngine(plan, createAppSurface(sdk), setState);
+    const engine = createAutoRunnerEngine(plan, createAppSurface(sdk, { readOnly }), setState);
     engineRef.current = engine;
     engine.start();
     return () => engine.stop();
-  }, [sdk, plan]);
+  }, [sdk, plan, readOnly]);
 
   const actions = useMemo<AutoRunnerActions>(
     () => ({

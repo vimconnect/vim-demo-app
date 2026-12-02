@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getServerConfig } from '@/lib/config';
+import { AccountSettingsStore } from '@/lib/account-settings';
+import { issueSettingsSessionToken } from '@/lib/settings-session-token';
 import { SettingsTokenError, verifySettingsToken, type SettingsSession } from '@/lib/settings-token';
 
 /** What the Console sends when VITE_APP_SETTINGS_MOCK points it at this page. */
@@ -21,16 +23,21 @@ export async function POST(request: NextRequest) {
   }
 
   const mocked = mockSession(idToken);
-  if (mocked) return NextResponse.json(mocked);
+  const { clientId, clientSecret, vimBackendUrl } = getServerConfig();
+  const answer = (session: SettingsSession) => NextResponse.json({
+    session,
+    sessionToken: issueSettingsSessionToken(session.accountId, clientSecret),
+    settings: AccountSettingsStore.get(session.accountId),
+  });
+  if (mocked) return answer(mocked);
 
-  const { clientId, vimBackendUrl } = getServerConfig();
   try {
     const session = await verifySettingsToken(idToken, {
       jwksUrl: `${vimBackendUrl}/app-auth/.well-known/jwks.json`,
       clientId,
       issuer: process.env.VIM_TOKEN_ISSUER || undefined,
     });
-    return NextResponse.json(session);
+    return answer(session);
   } catch (error) {
     if (error instanceof SettingsTokenError) {
       console.warn('[settings] id token rejected', { reason: error.message });

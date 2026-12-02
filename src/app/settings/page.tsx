@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Button, Card, RadioGroup } from '@vim-connect/ui';
 import { Notice } from '@/components/Notice';
+import { SettingsPreview } from '@/components/SettingsPreview';
+import { HEX_COLOR, parseAccountSettings, type AccountAccess, type AccountSettings } from '@/lib/account-settings';
 import type { SettingsSession } from '@/lib/settings-token';
 
 /** Must match the Console's `SETTINGS_READY_MESSAGE` and `SETTINGS_ERROR_MESSAGE`. */
@@ -30,11 +33,41 @@ function parentOrigin(): string | null {
   }
 }
 
+type SettingKey = 'brandColor' | 'access';
+type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
+
+const PRESET_COLORS: Array<[hex: string, name: string]> = [
+  ['#2ba8e0', 'Vim cyan'],
+  ['#0e7490', 'Teal'],
+  ['#6366f1', 'Indigo'],
+  ['#d56767', 'Coral'],
+  ['#f59e0b', 'Amber'],
+  ['#16a34a', 'Green'],
+  ['#111827', 'Ink'],
+];
+
+const ACCESS_OPTIONS: Array<{ value: AccountAccess; label: string; description: string }> = [
+  { value: 'read-only', label: 'Read only', description: 'Users can view data. Actions are turned off.' },
+  { value: 'all', label: 'All access', description: 'Users can view data and use every action.' },
+];
+
+function SaveRow({ dirty, status, disabled, label, onSave }: { dirty: boolean; status: SaveStatus; disabled: boolean; label: string; onSave: () => void }) {
+  return (
+    <div className="settings-foot">
+      <Button variant="primary" onClick={onSave} disabled={disabled || !dirty || status === 'saving'}>{label}</Button>
+      {dirty && status === 'idle' && <span className="settings-muted">Unsaved change</span>}
+      {status === 'saving' && <span className="settings-muted" role="status">Saving…</span>}
+      {status === 'saved' && !dirty && <span className="settings-ok">✓ Saved</span>}
+      {status === 'failed' && <span className="settings-error" role="alert">Couldn&apos;t save. Check your connection and try again.</span>}
+    </div>
+  );
+}
+
 type PageState =
   | { status: 'checking' }
   | { status: 'no-token' }
   | { status: 'rejected'; reason: string }
-  | { status: 'verified'; session: SettingsSession };
+  | { status: 'verified'; session: SettingsSession; sessionToken: string; saved: AccountSettings };
 
 /** One check per page load: the token is single-use, and a re-run of the effect must reuse this result. */
 let verification: Promise<PageState> | null = null;
@@ -55,7 +88,7 @@ function verifyOnce(): Promise<PageState> {
         return { status: 'rejected', reason: body.error ?? `HTTP ${res.status}` };
       }
       tellConsole({ type: SETTINGS_READY_MESSAGE });
-      return { status: 'verified', session: body as SettingsSession };
+      return { status: 'verified', session: body.session, sessionToken: body.sessionToken, saved: body.settings };
     } catch {
       tellConsole({ type: SETTINGS_ERROR_MESSAGE, reason: 'server_unreachable' });
       return { status: 'rejected', reason: 'Could not reach the server' };
@@ -72,24 +105,119 @@ function verifyOnce(): Promise<PageState> {
  */
 export default function SettingsPage() {
   const [state, setState] = useState<PageState>({ status: 'checking' });
+  const [draft, setDraft] = useState<AccountSettings | null>(null);
+  const [colorText, setColorText] = useState('');
+  const [saveStatus, setSaveStatus] = useState<Record<SettingKey, SaveStatus>>({ brandColor: 'idle', access: 'idle' });
+
+  async function save(key: SettingKey) {
+    if (state.status !== 'verified' || !draft) return;
+    setSaveStatus((prev) => ({ ...prev, [key]: 'saving' }));
+    try {
+      const res = await fetch('/api/settings/account', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${state.sessionToken}` },
+        body: JSON.stringify({ [key]: draft[key] }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const saved = parseAccountSettings(await res.json());
+      if (!saved) throw new Error('Unexpected response');
+      setState((current) => (current.status === 'verified' ? { ...current, saved } : current));
+      setSaveStatus((prev) => ({ ...prev, [key]: 'saved' }));
+    } catch {
+      setSaveStatus((prev) => ({ ...prev, [key]: 'failed' }));
+    }
+  }
+
+  function edit(change: Partial<AccountSettings>) {
+    if (!draft) return;
+    setDraft({ ...draft, ...change });
+    setSaveStatus({ brandColor: 'idle', access: 'idle' });
+  }
+
+  function typeColor(text: string) {
+    const value = text.startsWith('#') ? text : `#${text}`;
+    setColorText(value);
+    if (HEX_COLOR.test(value)) edit({ brandColor: value.toLowerCase() });
+    else setSaveStatus({ brandColor: 'idle', access: 'idle' });
+  }
+
+  function pickColor(hex: string) {
+    setColorText(hex);
+    edit({ brandColor: hex });
+  }
 
   useEffect(() => {
     let mounted = true;
-    verifyOnce().then((next) => { if (mounted) setState(next); });
+    verifyOnce().then((next) => {
+      if (!mounted) return;
+      setState(next);
+      if (next.status === 'verified') {
+        setDraft(next.saved);
+        setColorText(next.saved.brandColor);
+      }
+    });
     return () => { mounted = false; };
   }, []);
 
   return (
-    <main style={{ padding: 'var(--space-lg, 24px)' }}>
-      <h1>Demo app settings</h1>
+    <main style={{ padding: 'var(--space-md, 16px)' }}>
       {state.status === 'checking' && <Notice>Checking your access…</Notice>}
       {state.status === 'no-token' && <Notice tone="error">Open this page from the app&apos;s Settings in the Vim Console.</Notice>}
       {state.status === 'rejected' && <Notice tone="error">Access check failed: {state.reason}</Notice>}
-      {state.status === 'verified' && (
-        <Notice>
-          Verified. Account {state.session.accountId}, user {state.session.userId}
-          {state.session.surface ? `, opened from ${state.session.surface}` : ''}.
-        </Notice>
+      {state.status === 'verified' && draft && (
+        <div className="settings-layout">
+          <div className="settings-stack">
+          <Card className="settings-card">
+            <h2>Brand color</h2>
+            <p className="settings-muted">The color your clinic&apos;s users see across the demo app in your EHR.</p>
+            <div className="settings-hexrow">
+              <input type="color" aria-label="Pick a color" value={draft.brandColor} onChange={(e) => pickColor(e.target.value)} />
+              <input
+                className="settings-hex"
+                aria-label="Brand color hex"
+                aria-invalid={!HEX_COLOR.test(colorText)}
+                maxLength={7}
+                spellCheck={false}
+                value={colorText}
+                onChange={(e) => typeColor(e.target.value.trim())}
+              />
+            </div>
+            {!HEX_COLOR.test(colorText) && <p className="settings-error" role="alert">Enter a 6-digit hex colour, like #2ba8e0.</p>}
+            <div className="settings-chips">
+              {PRESET_COLORS.map(([hex, name]) => (
+                <button key={hex} type="button" title={name} aria-label={`Use ${name} (${hex})`} style={{ background: hex }} onClick={() => pickColor(hex)} />
+              ))}
+            </div>
+            <SaveRow
+              label="Save color"
+              dirty={draft.brandColor !== state.saved.brandColor}
+              status={saveStatus.brandColor}
+              disabled={!HEX_COLOR.test(colorText)}
+              onSave={() => save('brandColor')}
+            />
+          </Card>
+          <Card className="settings-card">
+            <h2>User permissions</h2>
+            <p className="settings-muted">What your users can do in the demo app.</p>
+            <RadioGroup
+              variant="card"
+              aria-label="User permissions"
+              options={ACCESS_OPTIONS}
+              value={draft.access}
+              onChange={(access) => edit({ access })}
+              columns="1fr"
+            />
+            <SaveRow
+              label="Save permissions"
+              dirty={draft.access !== state.saved.access}
+              status={saveStatus.access}
+              disabled={false}
+              onSave={() => save('access')}
+            />
+          </Card>
+          </div>
+          <SettingsPreview settings={state.saved} />
+        </div>
       )}
     </main>
   );

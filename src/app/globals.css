@@ -1956,3 +1956,33 @@ body:not(.light-mode) .xp-state-error { color: var(--color-error-light); }
     grid-area: 1 / 2;
   }
 }
+/* Settings page (rendered inside the Vim Console) */
+.settings-muted { color: var(--color-text-muted); font-size: var(--text-sm); }
+.settings-ok { color: var(--color-success-text, var(--color-text-secondary)); font-size: var(--text-sm); font-weight: 600; }
+.settings-error { color: var(--color-error-text, var(--color-text-secondary)); font-size: var(--text-sm); font-weight: 600; }
+.settings-foot { display: flex; align-items: center; gap: var(--space-sm, 8px); margin-top: 4px; min-height: 32px; }
+.settings-hexrow { display: flex; gap: var(--space-sm, 8px); align-items: center; }
+.settings-hexrow input[type='color'] { width: 36px; height: 36px; padding: 0; border: 1px solid var(--color-border-medium); border-radius: var(--radius-md, 9px); background: none; cursor: pointer; }
+.settings-hex { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--color-border-medium); border-radius: var(--radius-md, 9px); background: var(--color-bg-field, var(--color-bg-card)); color: var(--color-text-primary); }
+.settings-hex[aria-invalid='true'] { border-color: var(--color-error-text, currentColor); }
+.settings-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.settings-chips button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--color-bg-card); box-shadow: 0 0 0 1px var(--color-border-medium); cursor: pointer; padding: 0; }
+.settings-stack { display: grid; gap: var(--space-sm, 12px); }
+.settings-card { display: grid; gap: 8px; padding: var(--space-md, 16px); }
+.settings-card h2 { margin: 0; }
+.settings-card p { margin: 0; }
+.settings-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md, 16px); align-items: start; padding: 0; }
+@media (max-width: 600px) { .settings-layout { grid-template-columns: minmax(0, 1fr); } }
+.settings-layout > :last-child { position: sticky; top: var(--space-md, 16px); }
+.settings-preview-heading { margin: 0 0 8px; font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
+.settings-preview { zoom: 0.8; border: 1px solid var(--color-border-medium); border-radius: var(--radius-lg, 12px); overflow: hidden; font-size: var(--text-sm); color: var(--color-text-primary); background: radial-gradient(ellipse 80% 40% at 15% 0, var(--color-cyan-15), transparent 70%), radial-gradient(ellipse 70% 40% at 90% 100%, var(--color-cyan-10), transparent 70%), var(--color-bg-secondary); }
+.settings-preview small { display: block; color: var(--color-text-muted); }
+.settings-preview-cards { padding: 10px; display: grid; gap: 8px; }
+.settings-preview-body { display: grid; gap: 10px; padding: 0 var(--space-md, 16px) var(--space-md, 16px); }
+.settings-preview-updaters { background: var(--color-cyan-05); border-radius: var(--radius-md, 9px); padding: 12px; display: grid; gap: 14px; }
+.settings-preview-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.settings-preview-actions { display: inline-flex; align-items: center; gap: 6px; }
+.settings-preview-input { border: 1px solid var(--color-border-medium); border-radius: var(--radius-sm, 6px); padding: 6px 8px; background: var(--color-bg-field, var(--color-bg-card)); }
+.settings-preview-mode { display: inline-flex; border: 1px solid var(--color-border-medium); border-radius: var(--radius-sm, 7px); overflow: hidden; font-weight: 600; }
+.settings-preview-mode span { padding: 4px 8px; }
+.settings-preview-mode .is-active { background: var(--color-cyan-15); color: var(--color-cyan-text); }
