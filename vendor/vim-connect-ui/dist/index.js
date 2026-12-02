@@ -23,6 +23,7 @@ export { IconButton } from './IconButton.js';
 export { ExpandingIconButton } from './ExpandingIconButton.js';
 export { TextLink, textLinkVariants } from './TextLink.js';
 export { FilterChip, filterChipVariants, filterChipCountClasses } from './FilterChip.js';
+export { RemovableChip, removableChipVariants, removableChipRemoveClasses } from './RemovableChip.js';
 export { FilterBar } from './FilterBar.js';
 export { filterBarVariants } from './filterBarShared.js';
 export { HorizontalScroller } from './HorizontalScroller.js';

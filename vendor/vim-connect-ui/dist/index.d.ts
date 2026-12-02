@@ -36,6 +36,8 @@ export { TextLink, textLinkVariants } from './TextLink.js';
 export type { TextLinkProps, TextLinkVariant } from './TextLink.js';
 export { FilterChip, filterChipVariants, filterChipCountClasses } from './FilterChip.js';
 export type { FilterChipProps, FilterChipActive } from './FilterChip.js';
+export { RemovableChip, removableChipVariants, removableChipRemoveClasses } from './RemovableChip.js';
+export type { RemovableChipProps, RemovableChipVariant } from './RemovableChip.js';
 export { FilterBar } from './FilterBar.js';
 export { filterBarVariants } from './filterBarShared.js';
 export type { FilterBarProps, FilterBarOption, FilterBarFlushTop, FilterBarStackedBelowTabs, } from './FilterBar.js';
