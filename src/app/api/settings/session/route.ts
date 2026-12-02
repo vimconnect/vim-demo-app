@@ -1,0 +1,42 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { getServerConfig } from '@/lib/config';
+import { SettingsTokenError, verifySettingsToken, type SettingsSession } from '@/lib/settings-token';
+
+/** What the Console sends when VITE_APP_SETTINGS_MOCK points it at this page. */
+const MOCK_ID_TOKEN = 'mock-id-token';
+
+/** Console UI work without a backend: SETTINGS_ACCEPT_MOCK_TOKEN=true accepts the mock token, never in production. */
+function mockSession(idToken: string): SettingsSession | null {
+  const enabled = process.env.SETTINGS_ACCEPT_MOCK_TOKEN === 'true' && process.env.NODE_ENV !== 'production';
+  if (!enabled || idToken !== MOCK_ID_TOKEN) return null;
+  return { userId: 'mock-user', accountId: 'mock-account', appId: 'mock-app', surface: 'app_page' };
+}
+
+// POST /api/settings/session — the settings page hands over the id token from its
+// URL fragment; this verifies it server side and answers who and which account.
+export async function POST(request: NextRequest) {
+  const { idToken } = (await request.json().catch(() => ({}))) as { idToken?: unknown };
+  if (typeof idToken !== 'string' || !idToken) {
+    return NextResponse.json({ error: 'idToken is required' }, { status: 400 });
+  }
+
+  const mocked = mockSession(idToken);
+  if (mocked) return NextResponse.json(mocked);
+
+  const { clientId, vimBackendUrl } = getServerConfig();
+  try {
+    const session = await verifySettingsToken(idToken, {
+      jwksUrl: `${vimBackendUrl}/app-auth/.well-known/jwks.json`,
+      clientId,
+      issuer: process.env.VIM_TOKEN_ISSUER || undefined,
+    });
+    return NextResponse.json(session);
+  } catch (error) {
+    if (error instanceof SettingsTokenError) {
+      console.warn('[settings] id token rejected', { reason: error.message });
+      return NextResponse.json({ error: error.message }, { status: 401 });
+    }
+    console.error('[settings] id token verification failed', error);
+    return NextResponse.json({ error: 'Verification failed' }, { status: 500 });
+  }
+}
