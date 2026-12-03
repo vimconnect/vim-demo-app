@@ -12,15 +12,26 @@ const TOP_BAR_CSS = `
   [data-ui='top-bar'] [data-ui='account-menu'] [data-ui='account-menu-info'] { display: none; }
 }
 `;
+// The zone cancels the bar's --space-xl left padding so it starts at the bar's edge, and never shrinks
+// below its padding + the slot's floor + the hairline, so the field can't run past the hairline.
+const ACCOUNT_ZONE = [
+    '[--top-bar-account-min:120px] flex flex-[0_1_auto] items-center self-stretch',
+    'min-w-[calc(var(--space-xl)+var(--top-bar-account-min)+var(--space-lg)+1px)]',
+    'ml-[calc(-1*var(--space-xl))] pl-[var(--space-xl)] pr-[var(--space-lg)]',
+    'border-0 border-r border-solid [border-color:var(--color-border-light)]',
+].join(' ');
+const ACCOUNT_SLOT = 'w-[220px] min-w-[var(--top-bar-account-min)] shrink';
 /**
  * Top bar (DS → App shell): the bar above the content column. `--color-bg-primary` with a
  * `--color-border-light` hairline below, `--space-xl` side padding, children from the left (search,
  * a title) and `actions` at the right. It fills its slot's height (`AppShell` gives it 64px) and is a
  * size container named `topbar`, so what's in it can drop detail as the bar narrows: an Account Menu chip
  * hides its muted detail under 680px of bar and its text under 520px, leaving avatar and chevron.
+ * `accountSwitcher` goes first, in its own zone up to a full-height `--color-border-light` hairline
+ * (DS → App shell, top bar layout).
  *
- * Hooks: `data-ui="top-bar"`, `top-bar-actions`.
+ * Hooks: `data-ui="top-bar"`, `top-bar-account`, `top-bar-account-slot`, `top-bar-actions`.
  */
-export function TopBar({ actions, className, children, ...rest }) {
-    return (_jsxs(_Fragment, { children: [_jsxs("header", { ...rest, "data-ui": "top-bar", className: cn('flex h-full items-center gap-[var(--space-lg)] px-[var(--space-xl)] [container:topbar/inline-size]', '[background:var(--color-bg-primary)] border-0 border-b border-solid [border-color:var(--color-border-light)]', '[font-family:var(--font-sans)]', className), children: [children, actions && (_jsx("div", { "data-ui": "top-bar-actions", className: "ml-auto flex shrink-0 items-center gap-[var(--space-xs)]", children: actions }))] }), _jsx("style", { href: "vc-top-bar-narrow", precedence: "default", children: TOP_BAR_CSS })] }));
+export function TopBar({ actions, accountSwitcher, className, children, ...rest }) {
+    return (_jsxs(_Fragment, { children: [_jsxs("header", { ...rest, "data-ui": "top-bar", className: cn('flex h-full items-center gap-[var(--space-lg)] px-[var(--space-xl)] [container:topbar/inline-size]', '[background:var(--color-bg-primary)] border-0 border-b border-solid [border-color:var(--color-border-light)]', '[font-family:var(--font-sans)]', className), children: [accountSwitcher && (_jsx("div", { "data-ui": "top-bar-account", className: ACCOUNT_ZONE, children: _jsx("div", { "data-ui": "top-bar-account-slot", className: ACCOUNT_SLOT, children: accountSwitcher }) })), children, actions && (_jsx("div", { "data-ui": "top-bar-actions", className: "ml-auto flex shrink-0 items-center gap-[var(--space-xs)]", children: actions }))] }), _jsx("style", { href: "vc-top-bar-narrow", precedence: "default", children: TOP_BAR_CSS })] }));
 }
