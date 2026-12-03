@@ -27,7 +27,8 @@ function takeIdTokenFromFragment(): string | null {
 /** The Console that framed this page; the ready message goes only there. */
 function parentOrigin(): string | null {
   try {
-    return document.referrer ? new URL(document.referrer).origin : null;
+    if (document.referrer) return new URL(document.referrer).origin;
+    return window.location.ancestorOrigins?.[0] ?? null;
   } catch {
     return null;
   }
