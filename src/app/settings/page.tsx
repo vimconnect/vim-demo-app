@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Button, Card, RadioGroup } from '@vim-connect/ui';
+import { Button, Card, CardHeader, RadioGroup } from '@vim-connect/ui';
 import { Notice } from '@/components/Notice';
 import { SettingsPreview } from '@/components/SettingsPreview';
 import { HEX_COLOR, parseAccountSettings, type AccountAccess, type AccountSettings } from '@/lib/account-settings';
@@ -169,8 +169,8 @@ export default function SettingsPage() {
         <div className="settings-layout">
           <div className="settings-stack">
           <Card className="settings-card">
-            <h2>Brand color</h2>
-            <p className="settings-muted">The color your clinic&apos;s users see across the demo app in your EHR.</p>
+            <CardHeader title="Brand color" hint="The color your clinic's users see across the demo app in your EHR." />
+            <div className="settings-card-body">
             <div className="settings-hexrow">
               <input type="color" aria-label="Pick a color" value={draft.brandColor} onChange={(e) => pickColor(e.target.value)} />
               <input
@@ -196,10 +196,11 @@ export default function SettingsPage() {
               disabled={!HEX_COLOR.test(colorText)}
               onSave={() => save('brandColor')}
             />
+            </div>
           </Card>
           <Card className="settings-card">
-            <h2>User permissions</h2>
-            <p className="settings-muted">What your users can do in the demo app.</p>
+            <CardHeader title="User permissions" hint="What your users can do in the demo app." />
+            <div className="settings-card-body">
             <RadioGroup
               variant="card"
               aria-label="User permissions"
@@ -215,6 +216,7 @@ export default function SettingsPage() {
               disabled={false}
               onSave={() => save('access')}
             />
+            </div>
           </Card>
           </div>
           <SettingsPreview settings={state.saved} />

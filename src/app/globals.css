@@ -1968,9 +1968,10 @@ body:not(.light-mode) .xp-state-error { color: var(--color-error-light); }
 .settings-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
 .settings-chips button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--color-bg-card); box-shadow: 0 0 0 1px var(--color-border-medium); cursor: pointer; padding: 0; }
 .settings-stack { display: grid; gap: var(--space-sm, 12px); }
-.settings-card { display: grid; gap: 8px; padding: var(--space-md, 16px); }
-.settings-card h2 { margin: 0; }
-.settings-card p { margin: 0; }
+.settings-card { padding: var(--space-md, 16px); }
+/* CardHeader keeps its shared --space-lg gap below it; the body rows sit 8px apart. */
+.settings-card-body { display: grid; gap: 8px; }
+.settings-card-body > p { margin: 0; }
 .settings-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md, 16px); align-items: start; padding: 0; }
 @media (max-width: 600px) { .settings-layout { grid-template-columns: minmax(0, 1fr); } }
 .settings-layout > :last-child { position: sticky; top: var(--space-md, 16px); }
