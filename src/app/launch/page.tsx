@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getVimBackendUrl, getAppUrl } from '@/lib/sdk-config';
 import { getConfig } from '@/lib/client-config';
+import { LAUNCH_SCOPE } from '@/lib/userinfo';
 import { ErrorScreen } from '@/components/ErrorScreen';
 import { BlueprintLoader } from '@/components/BlueprintLoader';
 
@@ -72,7 +73,7 @@ function LaunchPageContent() {
     authorizeUrl.searchParams.set('response_type', 'code');
     authorizeUrl.searchParams.set('client_id', clientId!);
     authorizeUrl.searchParams.set('launch', launchId);
-    authorizeUrl.searchParams.set('scope', 'launch openid');
+    authorizeUrl.searchParams.set('scope', LAUNCH_SCOPE);
     authorizeUrl.searchParams.set('redirect_uri', `${appUrl}/app`);
     authorizeUrl.searchParams.set('state', stateParam);
 

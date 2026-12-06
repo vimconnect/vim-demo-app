@@ -13,7 +13,7 @@ const LABELS: Record<string, string> = {
 const ORDER = Object.keys(LABELS);
 
 /** "fooBarId" → "Foo bar ID", for a field the SDK added after this list was written. */
-function humanize(key: string): string {
+export function humanize(key: string): string {
   const words = key
     .split('.')
     .flatMap((part) => part.replace(/([a-z0-9])([A-Z])/g, '$1 $2').split(/\s+/))

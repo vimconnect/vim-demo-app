@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { VimSDK } from '@vimconnect/app-sdk';
 import { SectionHeader } from '@/components/SectionHeader';
 import { Hint } from '@/components/Hint';
@@ -8,6 +8,7 @@ import { Notice } from '@/components/Notice';
 import { ShieldCheck } from 'lucide-react';
 import { claimLabel, decodeJwtClaims, formatClaim } from '@/lib/jwt-claims';
 import { sessionContextRows } from '@/lib/session-context-rows';
+import { userinfoRows } from '@/lib/userinfo';
 import { Button, Card, CopyButton, KeyValue, KeyValueList } from '@vim-connect/ui';
 
 type SessionContext = NonNullable<VimSDK['sessionContext']>;
@@ -22,6 +23,11 @@ type IdTokenState =
   | { status: 'idle' | 'pending' }
   | { status: 'ok'; token: string; claims: Record<string, unknown> | null }
   | { status: 'error'; code: string };
+
+type UserinfoState =
+  | { status: 'idle' | 'pending' }
+  | { status: 'ok'; info: Record<string, unknown> }
+  | { status: 'error'; message: string };
 
 function KvRows({ rows }: { rows: { label: string; hint?: string | null; title?: string; value: string }[] }) {
   return (
@@ -49,12 +55,13 @@ function KvRows({ rows }: { rows: { label: string; hint?: string | null; title?:
 export function SessionContextPanel({ sessionContext, addLog }: SessionContextPanelProps) {
   const [collapsed, setCollapsed] = useState(true);
   const [idToken, setIdToken] = useState<IdTokenState>({ status: 'idle' });
+  const [userinfo, setUserinfo] = useState<UserinfoState>({ status: 'idle' });
 
   // Resolves only on the token endpoint flow: an app that passed accessToken to
   // initVimSDK(), or whose token endpoint omitted id_token, has none captured
   // and gets ID_TOKEN_UNAVAILABLE.
-  async function fetchIdToken() {
-    if (!sessionContext || idToken.status === 'pending') return;
+  async function fetchIdToken(): Promise<string | null> {
+    if (!sessionContext || idToken.status === 'pending') return null;
     setIdToken({ status: 'pending' });
     try {
       const { idToken: token } = await sessionContext.getIdToken();
@@ -65,20 +72,54 @@ export function SessionContextPanel({ sessionContext, addLog }: SessionContextPa
         `getIdToken() resolved — ${token.length}-char JWT${claims ? `, ${Object.keys(claims).length} claims` : ''}. Send it to your backend, verify it, then issue your own session.`,
         'success',
       );
+      return token;
     } catch (err: unknown) {
       const e = err as { code?: string; message?: string };
       const code = e?.code ?? e?.message ?? String(err);
       setIdToken({ status: 'error', code });
       addLog(`getIdToken() rejected: ${code}`, 'error');
+      return null;
     }
   }
+
+  // The demo app's server captured /userinfo when it exchanged the launch code; the ID token proves the launch.
+  async function fetchUserinfo(knownToken?: string) {
+    if (!sessionContext || userinfo.status === 'pending') return;
+    setUserinfo({ status: 'pending' });
+    try {
+      const token = knownToken ?? (await sessionContext.getIdToken()).idToken;
+      const response = await fetch('/api/userinfo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: token }),
+      });
+      if (!response.ok) throw new Error(response.status === 404 ? 'No /userinfo answer for this launch — relaunch the app' : `HTTP ${response.status}`);
+      const info = (await response.json()) as Record<string, unknown>;
+      setUserinfo({ status: 'ok', info });
+      addLog(`/userinfo returned ${Object.keys(info).length} fields.`, 'success');
+    } catch (err: unknown) {
+      const message = (err as { code?: string; message?: string })?.code ?? (err as Error)?.message ?? String(err);
+      setUserinfo({ status: 'error', message });
+      addLog(`/userinfo unavailable: ${message}`, 'error');
+    }
+  }
+
+  useEffect(() => {
+    if (!sessionContext) return;
+    void (async () => {
+      const token = await fetchIdToken();
+      if (token) await fetchUserinfo(token);
+    })();
+    // Once per session context: a refresh is the button's job.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionContext]);
 
   const rows = sessionContextRows(sessionContext);
 
   return (
     <Card as="section" className="section-collapsible">
       <SectionHeader
-        title={`Session Context${sessionContext ? ` (${rows.length})` : ''}`}
+        title="Account and user info"
         collapsed={collapsed}
         onToggle={() => setCollapsed(!collapsed)}
         docsHref="/docs/app-sdk/authentication/"
@@ -88,7 +129,11 @@ export function SessionContextPanel({ sessionContext, addLog }: SessionContextPa
       <div className={`section-content ${collapsed ? 'collapsed' : ''}`}>
         <div className="section-inner">
           {sessionContext ? (
-            <Card className="session-card">
+            <>
+              <div className="id-token-bar id-token-bar-first">
+                <span className="demo-card-label">Session context</span>
+              </div>
+              <Card className="session-card">
               <KeyValueList className="session-ids">
                 {rows.map(({ key, label, value }) => (
                   // `session-id` has no styles: e2e helpers find a row by it.
@@ -97,7 +142,8 @@ export function SessionContextPanel({ sessionContext, addLog }: SessionContextPa
                   </KeyValue>
                 ))}
               </KeyValueList>
-            </Card>
+              </Card>
+            </>
           ) : (
             <div className="empty-state" style={{ margin: 0 }}>
               No session context — older extension builds send none.
@@ -113,14 +159,10 @@ export function SessionContextPanel({ sessionContext, addLog }: SessionContextPa
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={fetchIdToken}
+                  onClick={() => fetchIdToken()}
                   disabled={!sessionContext || idToken.status === 'pending'}
                 >
-                  {idToken.status === 'pending'
-                    ? 'Fetching…'
-                    : idToken.status === 'ok'
-                      ? 'Refresh ID Token'
-                      : 'Get ID Token'}
+                  {idToken.status === 'pending' ? 'Fetching…' : 'Refresh ID Token'}
                 </Button>
               </Hint>
             </div>
@@ -145,6 +187,34 @@ export function SessionContextPanel({ sessionContext, addLog }: SessionContextPa
                 The token isn&apos;t a JWT, so it has no claims to show.
               </p>
             ))}
+          <div className="id-token-bar">
+            <span className="demo-card-label">User info</span>
+            <div className="id-token-actions">
+              <Hint text="Returned by /app-auth/userinfo for the scopes this app asked for">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => fetchUserinfo()}
+                  disabled={!sessionContext || userinfo.status === 'pending'}
+                >
+                  {userinfo.status === 'pending' ? 'Fetching…' : 'Refresh user info'}
+                </Button>
+              </Hint>
+            </div>
+          </div>
+          {userinfo.status === 'error' && <Notice tone="error">User info unavailable: {userinfo.message}</Notice>}
+          {userinfo.status === 'ok' && (
+            <div className="session-panel">
+              <KvRows
+                rows={userinfoRows(userinfo.info).map(({ key, label, scope, value }) => ({
+                  label,
+                  hint: scope ? `scope: ${scope}` : null,
+                  title: key,
+                  value,
+                }))}
+              />
+            </div>
+          )}
         </div>
       </div>
     </Card>

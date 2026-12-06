@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -28,7 +28,7 @@ const renderPanel = (ctx: any, addLog = vi.fn()) => {
 };
 
 const getIdTokenButton = () =>
-  screen.getByRole('button', { name: /get id token|fetching|refresh id token/i });
+  screen.getByRole('button', { name: /fetching|refresh id token/i });
 
 describe('SessionContextPanel', () => {
   beforeEach(() => {
@@ -69,7 +69,7 @@ describe('SessionContextPanel', () => {
       screen
         .getAllByRole('button')
         .filter((b) => !b.classList.contains('info-tip') && !/^(Expand|Collapse) /.test(b.getAttribute('aria-label') ?? '')),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
   });
 
   describe('with no session context', () => {
@@ -80,28 +80,76 @@ describe('SessionContextPanel', () => {
       );
     });
 
-    it('disables Get ID Token', () => {
+    it('disables Refresh ID Token', () => {
       renderPanel(null);
       expect(getIdTokenButton()).toBeDisabled();
     });
   });
 
-  describe('Get ID Token', () => {
+  describe('user info', () => {
+    const b64url = (value: unknown) =>
+      btoa(JSON.stringify(value)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const jwt = `${b64url({ alg: 'RS256' })}.${b64url({ sub: 'user-1' })}.signature`;
+    const ctxWithJwt = () => sessionContext({ getIdToken: vi.fn().mockResolvedValue({ idToken: jwt }) });
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('loads on its own and shows each field, with the scope that gates it', async () => {
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ sub: 'user-1', system_username: 'dr.smith', teams: [{ name: 'Cardio' }], npi: null }),
+      });
+      vi.stubGlobal('fetch', fetchMock);
+      renderPanel(ctxWithJwt());
+
+      expect(await screen.findByText('dr.smith')).toBeInTheDocument();
+      expect(screen.getByText('Cardio')).toBeInTheDocument();
+      expect(screen.getByText('Not set')).toBeInTheDocument();
+      expect(screen.getByText('scope: system_identity')).toBeInTheDocument();
+      expect(screen.getByText('scope: teams')).toBeInTheDocument();
+      expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ idToken: jwt });
+    });
+
+    it('says so when the server has no answer for the launch', async () => {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
+      renderPanel(ctxWithJwt());
+      expect(await screen.findByText(/No \/userinfo answer for this launch/)).toBeInTheDocument();
+    });
+
+    it('refreshes on Refresh user info', async () => {
+      const user = userEvent.setup();
+      const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ sub: 'info-user' }) });
+      vi.stubGlobal('fetch', fetchMock);
+      renderPanel(ctxWithJwt());
+      await screen.findByText('info-user');
+
+      await user.click(screen.getByRole('button', { name: 'Refresh user info' }));
+      await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    });
+
+    it('is disabled with no session context', () => {
+      renderPanel(null);
+      expect(screen.getByRole('button', { name: 'Refresh user info' })).toBeDisabled();
+    });
+  });
+
+  describe('ID token', () => {
     const b64url = (value: unknown) =>
       btoa(JSON.stringify(value)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const jwt = `${b64url({ alg: 'RS256' })}.${b64url({ sub: 'user-1', aud: 'demo', exp: 0 })}.signature`;
 
-    it('shows the decoded claims and logs the length, never the token', async () => {
-      const user = userEvent.setup();
+    beforeEach(() => {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('loads on its own, shows the decoded claims and logs the length, never the token', async () => {
       const writeText = spyClipboard();
       const ctx = sessionContext({ getIdToken: vi.fn().mockResolvedValue({ idToken: jwt }) });
       const addLog = renderPanel(ctx);
 
-      await user.click(getIdTokenButton());
-
       await waitFor(() => expect(screen.getByText('ID token claims')).toBeInTheDocument());
       expect(screen.getByText('sub')).toBeInTheDocument();
-      expect(screen.getAllByText('User ID').length).toBeGreaterThan(1);
       expect(screen.getByText('user-1')).toBeInTheDocument();
       expect(screen.getByText('demo')).toBeInTheDocument();
       expect(screen.getByText(`0 (${new Date(0).toLocaleString()})`)).toBeInTheDocument();
@@ -117,7 +165,6 @@ describe('SessionContextPanel', () => {
       const writeText = spyClipboard();
       renderPanel(sessionContext({ getIdToken: vi.fn().mockResolvedValue({ idToken: jwt }) }));
 
-      await user.click(getIdTokenButton());
       await user.click(await screen.findByRole('button', { name: 'Copy token' }));
 
       expect(writeText).toHaveBeenCalledWith(jwt);
@@ -125,49 +172,29 @@ describe('SessionContextPanel', () => {
     });
 
     it('says a non-JWT token has no claims', async () => {
-      const user = userEvent.setup();
       renderPanel(sessionContext());
-
-      await user.click(getIdTokenButton());
-
       await waitFor(() => expect(screen.getByText(/isn.t a JWT/)).toBeInTheDocument());
     });
 
     it('shows and logs the SDK error code on rejection', async () => {
-      const user = userEvent.setup();
-      const ctx = sessionContext({
-        getIdToken: vi.fn().mockRejectedValue({ code: 'ID_TOKEN_UNAVAILABLE' }),
-      });
+      const ctx = sessionContext({ getIdToken: vi.fn().mockRejectedValue({ code: 'ID_TOKEN_UNAVAILABLE' }) });
       const addLog = renderPanel(ctx);
 
-      await user.click(getIdTokenButton());
-
-      await waitFor(() => expect(addLog).toHaveBeenCalledTimes(1));
+      await waitFor(() => expect(screen.getByText(/rejected: ID_TOKEN_UNAVAILABLE/)).toBeInTheDocument());
       expect(addLog.mock.calls[0][0]).toContain('ID_TOKEN_UNAVAILABLE');
       expect(addLog.mock.calls[0][1]).toBe('error');
-      expect(screen.getByText(/rejected: ID_TOKEN_UNAVAILABLE/)).toBeInTheDocument();
       expect(screen.queryByText('ID token claims')).not.toBeInTheDocument();
     });
 
-    it('relabels and ignores a second click while the call is in flight', async () => {
+    it('fetches once on load and again only on Refresh ID Token', async () => {
       const user = userEvent.setup();
-      let settle: (v: { idToken: string }) => void = () => {};
-      const getIdToken = vi.fn().mockReturnValue(
-        new Promise<{ idToken: string }>((resolve) => {
-          settle = resolve;
-        }),
-      );
+      const getIdToken = vi.fn().mockResolvedValue({ idToken: jwt });
       renderPanel(sessionContext({ getIdToken }));
-
-      await user.click(getIdTokenButton());
-      await waitFor(() => expect(getIdTokenButton()).toHaveTextContent('Fetching…'));
-      expect(getIdTokenButton()).toBeDisabled();
-
-      await user.click(getIdTokenButton());
+      await waitFor(() => expect(getIdTokenButton()).toHaveTextContent('Refresh ID Token'));
       expect(getIdToken).toHaveBeenCalledTimes(1);
 
-      settle({ idToken: jwt });
-      await waitFor(() => expect(getIdTokenButton()).toHaveTextContent('Refresh ID Token'));
+      await user.click(getIdTokenButton());
+      await waitFor(() => expect(getIdToken).toHaveBeenCalledTimes(2));
     });
   });
 });

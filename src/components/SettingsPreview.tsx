@@ -14,7 +14,7 @@ const noop = () => {};
 
 const COLLAPSED_CARDS = [
   { title: 'Hub Controls', subtitle: "Your app's icon, badges and notifications in the hub", icon: <Bell size={12} /> },
-  { title: 'Session Context (6)', subtitle: 'Who is signed in, and where this session runs', icon: <ShieldCheck size={12} /> },
+  { title: 'Account and user info', subtitle: 'Who is signed in, and where this session runs', icon: <ShieldCheck size={12} /> },
   { title: 'Worker App', subtitle: 'Work that keeps running when the panel is closed', icon: <Cpu size={12} /> },
 ];
 

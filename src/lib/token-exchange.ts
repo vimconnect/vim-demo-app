@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerConfig } from '@/lib/config';
+import { captureLaunchUserinfo } from '@/lib/launch-userinfo';
 
 /**
  * Exchange an OAuth authorization code for an access token via the Vim backend.
@@ -48,6 +49,7 @@ export async function exchangeAuthCode(request: NextRequest): Promise<NextRespon
 
     const tokenData = await tokenResponse.json();
     console.log('Token exchange successful');
+    await captureLaunchUserinfo(vimBackendUrl, tokenData.access_token, tokenData.id_token);
 
     return NextResponse.json(
       {
