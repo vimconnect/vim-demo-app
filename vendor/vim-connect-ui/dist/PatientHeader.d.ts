@@ -6,6 +6,8 @@ export interface PatientHeaderProps {
     dateOfBirth?: string | null;
     /** Sex or gender as the source gives it; shown in sentence case. */
     sex?: string | null;
+    /** Where the patient lives, shown compactly as "City, ST zip". A string is shown as written. */
+    address?: PatientAddress | string | null;
     /** More items for the detail line, after sex (e.g. "MRN 004512"). */
     details?: string[];
     /** Right side: badges, source icons, an `ActionMenu`. */
@@ -18,11 +20,21 @@ export interface PatientHeaderProps {
     today?: Date;
     className?: string;
 }
+export interface PatientAddress {
+    city?: string | null;
+    state?: string | null;
+    zip?: string | null;
+}
+/** "City, ST zip" from whichever parts are known; a string is shown as written. Empty when nothing is. */
+export declare function formatPatientAddress(address: PatientAddress | string | null | undefined): string;
+/** The avatar's figure: a woman, a man, or the plain person glyph when sex is missing or anything else. */
+export declare function patientFigure(sex: unknown): 'female' | 'male' | 'unknown';
 /** The "DOB · age · sex · …" items. Exported for surfaces that show the same line elsewhere. */
 export declare function patientDetails({ dateOfBirth, sex, details, today, }: Pick<PatientHeaderProps, 'dateOfBirth' | 'sex' | 'details' | 'today'>): string[];
 /**
- * Patient Header (DS → Patient Header): who the screen is about — a person glyph,
- * the patient's name, and "DOB · age · sex" — above an app or a patient page.
+ * Patient Header (DS → Patient Header): who the screen is about — a woman, man or person
+ * figure, the patient's name, "DOB · age · sex" and "City, ST zip" — above an app or a
+ * patient page. Compact puts the address at the end of the detail line; default gives it a line.
  * The fields are PHI: nothing here logs, tracks or stores them.
  */
-export declare function PatientHeader({ name, dateOfBirth, sex, details, aside, size, headingLevel, today, className, }: PatientHeaderProps): import("react/jsx-runtime").JSX.Element;
+export declare function PatientHeader({ name, dateOfBirth, sex, address, details, aside, size, headingLevel, today, className, }: PatientHeaderProps): import("react/jsx-runtime").JSX.Element;

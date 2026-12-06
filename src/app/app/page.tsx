@@ -71,7 +71,8 @@ import {
   type AppThemeChoice,
   type ColorScheme,
 } from "@/lib/color-scheme";
-import { Accordion, AccordionItem, Badge, Button, Card, CopyButton, IconButton, Input, KeyValue, KeyValueList, List, ListRow, Modal, SegmentedControl, StatusDot, TabPanel, Tooltip, buttonVariants } from "@vim-connect/ui";
+import { Accordion, AccordionItem, Badge, Button, Card, CopyButton, IconButton, Input, KeyValue, KeyValueList, List, ListRow, Modal, PatientHeader, SegmentedControl, StatusDot, TabPanel, Tooltip, buttonVariants } from "@vim-connect/ui";
+import { patientHeaderOf } from "@/lib/patient-header";
 
 type LogEntry = {
   timestamp: string;
@@ -346,6 +347,8 @@ function AppPageContent() {
   const [subscriptionRefusals, setSubscriptionRefusals] = useState<Map<string, string>>(new Map());
   // Subscribed context keys whose entity is currently open in the EHR.
   const [openContextKeys, setOpenContextKeys] = useState<Set<string>>(new Set());
+  // The open patient's payload, for the in-app Patient Header. Shown only while "patient" is open.
+  const [patientContext, setPatientContext] = useState<unknown>(null);
   const [redirectCopy, setRedirectCopy] = useState<{
     target: "command";
     ok: boolean;
@@ -1048,6 +1051,7 @@ function AppPageContent() {
                 ? "changed"
                 : "closed";
           addLog(`Context ${changeType}: ${contextKey}`, "success");
+          if (contextKey === "patient") setPatientContext(currentData ?? null);
           setOpenContextKeys((prev) => {
             const next = new Set(prev);
             if (currentData) next.add(contextKey);
@@ -2146,6 +2150,8 @@ function AppPageContent() {
     </div>
   );
 
+  const openPatient = openContextKeys.has("patient") ? patientHeaderOf(patientContext) : null;
+
   const statusLine = `Connected via OAuth · SDK ${manifest?.version || "unknown"} · Manifest ${formatManifestVersion(vimSDK?.manifestVersion ?? null)}`;
 
   return (
@@ -2153,6 +2159,15 @@ function AppPageContent() {
       {vimSDK && manifest && (
         <>
           <div className="app-topbar" ref={topbarRef}>
+            {openPatient && (
+              <PatientHeader
+                size="compact"
+                name={openPatient.name}
+                dateOfBirth={openPatient.dateOfBirth}
+                sex={openPatient.sex}
+                address={openPatient.address}
+              />
+            )}
             <NavTabs view={view} onNavigate={setView} />
             <InPageSearch rootSelector="#demo-search-root" open={searchOpen} onOpenChange={setSearchOpen} />
           </div>

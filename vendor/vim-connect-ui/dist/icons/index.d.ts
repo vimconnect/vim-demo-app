@@ -192,6 +192,7 @@ export { LockIcon } from './LockIcon';
 export { LongTimeIcon } from './LongTimeIcon';
 export { MagicIcon } from './MagicIcon';
 export { MailIcon } from './MailIcon';
+export { MaleIcon } from './MaleIcon';
 export { MapIcon } from './MapIcon';
 export { MarketplaceIcon } from './MarketplaceIcon';
 export { MedIcon } from './MedIcon';

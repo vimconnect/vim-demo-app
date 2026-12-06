@@ -16,6 +16,10 @@
     "./date-of-birth": {
       "types": "./dist/date-of-birth.d.ts",
       "import": "./dist/date-of-birth.js"
+    },
+    "./patient-display": {
+      "types": "./dist/patient-display.d.ts",
+      "import": "./dist/patient-display.js"
     }
   }
 }
