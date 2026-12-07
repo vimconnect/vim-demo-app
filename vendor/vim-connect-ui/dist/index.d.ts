@@ -123,7 +123,7 @@ export type { TipMarkProps } from './TipMark.js';
 export { ActionMenu } from './ActionMenu.js';
 export { ACTION_MENU_DIVIDER } from './actionMenuShared.js';
 export type { ActionMenuProps, ActionMenuItem, ActionMenuEntry } from './ActionMenu.js';
-export { PatientHeader, patientDetails, patientFigure, formatPatientAddress } from './PatientHeader.js';
+export { PatientHeader, patientDetails, patientSex, patientInitials, formatPatientAddress } from './PatientHeader.js';
 export type { PatientHeaderProps, PatientAddress } from './PatientHeader.js';
 export { patientDisplayOf, patientDisplayName } from '@vim-connect/runtime-types/patient-display';
 export type { PatientDisplay, PatientDisplayAddress } from '@vim-connect/runtime-types/patient-display';

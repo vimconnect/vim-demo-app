@@ -167,6 +167,15 @@ const entity = () =>
     requestPermission: async () => granted,
   });
 
+/** A made-up patient for `&patient=1`: no real person, nothing reaches an EHR. */
+const PREVIEW_PATIENT = {
+  identifier: { type: "existing", id: "preview-patient" },
+  fields: {
+    demographics: { firstName: "Alice", middleName: "Marie", lastName: "Johnson", dateOfBirth: "1985-03-15", gender: "female" },
+    address: { city: "Springfield", state: "IL", zipCode: "62704" },
+  },
+};
+
 export function createPreviewSDK(): VimSDK {
   return overlay({
     manifestVersion: { version: 1, status: "in_review" },
@@ -182,7 +191,12 @@ export function createPreviewSDK(): VimSDK {
         },
       }),
       context: overlay({
-        onChange: () => () => {},
+        // `&patient=1` opens a sample patient, so the in-app Patient Header renders.
+        onChange: (contextKey: string, cb: (previous: unknown, current: unknown) => void) => {
+          if (contextKey !== "patient" || new URLSearchParams(window.location.search).get("patient") !== "1") return () => {};
+          const timer = setTimeout(() => cb(null, PREVIEW_PATIENT), 0);
+          return () => clearTimeout(timer);
+        },
         patient: entity(),
         encounter: entity(),
         referral: entity(),

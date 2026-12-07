@@ -2161,7 +2161,7 @@ function AppPageContent() {
           <div className="app-topbar" ref={topbarRef}>
             {openPatient && (
               <PatientHeader
-                size="compact"
+                size="inline"
                 name={openPatient.name}
                 dateOfBirth={openPatient.dateOfBirth}
                 sex={openPatient.sex}

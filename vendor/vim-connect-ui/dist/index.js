@@ -70,7 +70,7 @@ export { Tip } from './Tip.js';
 export { TipMark } from './TipMark.js';
 export { ActionMenu } from './ActionMenu.js';
 export { ACTION_MENU_DIVIDER } from './actionMenuShared.js';
-export { PatientHeader, patientDetails, patientFigure, formatPatientAddress } from './PatientHeader.js';
+export { PatientHeader, patientDetails, patientSex, patientInitials, formatPatientAddress } from './PatientHeader.js';
 export { patientDisplayOf, patientDisplayName } from '@vim-connect/runtime-types/patient-display';
 export { HubNotification } from './HubNotification.js';
 export { useHoverPanel, useKeyedHoverPanel } from './useHoverPanel.js';

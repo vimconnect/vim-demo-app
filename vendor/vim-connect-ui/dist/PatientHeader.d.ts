@@ -8,12 +8,15 @@ export interface PatientHeaderProps {
     sex?: string | null;
     /** Where the patient lives, shown compactly as "City, ST zip". A string is shown as written. */
     address?: PatientAddress | string | null;
-    /** More items for the detail line, after sex (e.g. "MRN 004512"). */
+    /** More items for the detail line, after sex (e.g. "MRN 004512"). `inline` has no detail line and ignores them. */
     details?: string[];
     /** Right side: badges, source icons, an `ActionMenu`. */
     aside?: React.ReactNode;
-    /** `compact` for a narrow side panel; `default` for a page. */
-    size?: 'default' | 'compact';
+    /**
+     * `inline` for an app's own header: one row — initials, name, "N yrs" (DOB on hover), the sex
+     * letter (the word on hover), then the address. `compact` for a narrow side panel; `default` for a page.
+     */
+    size?: 'default' | 'compact' | 'inline';
     /** Render the name as a heading at this level (a page's patient header); otherwise plain text. */
     headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
     /** The date `age` is counted to. Default today. */
@@ -27,13 +30,15 @@ export interface PatientAddress {
 }
 /** "City, ST zip" from whichever parts are known; a string is shown as written. Empty when nothing is. */
 export declare function formatPatientAddress(address: PatientAddress | string | null | undefined): string;
-/** The avatar's figure: a woman, a man, or the plain person glyph when sex is missing or anything else. */
-export declare function patientFigure(sex: unknown): 'female' | 'male' | 'unknown';
+/** How sex reads: female, male, or unknown (shown as the source wrote it). */
+export declare function patientSex(sex: unknown): 'female' | 'male' | 'unknown';
+/** The patient's initials: first and last name's first letters ("Alice Marie Johnson" → "AJ"). */
+export declare function patientInitials(name: string): string;
 /** The "DOB · age · sex · …" items. Exported for surfaces that show the same line elsewhere. */
 export declare function patientDetails({ dateOfBirth, sex, details, today, }: Pick<PatientHeaderProps, 'dateOfBirth' | 'sex' | 'details' | 'today'>): string[];
 /**
- * Patient Header (DS → Patient Header): who the screen is about — a woman, man or person
- * figure, the patient's name, "DOB · age · sex" and "City, ST zip" — above an app or a
+ * Patient Header (DS → Patient Header): who the screen is about — the person glyph (initials
+ * in `inline`), the patient's name, "DOB · age · sex" and "City, ST zip" — above an app or a
  * patient page. Compact puts the address at the end of the detail line; default gives it a line.
  * The fields are PHI: nothing here logs, tracks or stores them.
  */
