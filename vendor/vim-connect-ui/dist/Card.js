@@ -6,7 +6,7 @@ import { SectionIconBadge } from './SectionIconBadge.js';
 /**
  * Design-system card — vim-ai `Design System.html` → Cards.
  *
- * Three flavours: `default` (solid card surface + hairline border), `gradient`
+ * Every flavour rests on `--color-border-medium` and `--shadow-sm`. Three flavours: `default` (solid card surface), `gradient`
  * (highlights) and `extractor` (cyan left rule, inline data callouts).
  * Hover: `lift` (DS default: cyan border, card glow, 2px lift) for a card that
  * is one clickable thing; `shadow` (glow only) for a static container the
@@ -21,7 +21,7 @@ import { SectionIconBadge } from './SectionIconBadge.js';
  * only and no `!` important marker.
  */
 const cardVariants = cva([
-    'block border border-solid [border-color:var(--color-border-light)]',
+    'block border border-solid [border-color:var(--color-border-medium)] [box-shadow:var(--shadow-sm)]',
     '[font-family:var(--font-sans)] [color:var(--color-text-primary)]',
     '[transition:transform_var(--transition-base),box-shadow_var(--transition-base),border-color_var(--transition-base)]',
 ].join(' '), {

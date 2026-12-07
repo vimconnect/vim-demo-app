@@ -3,7 +3,7 @@ import { type VariantProps } from 'class-variance-authority';
 /**
  * Design-system card — vim-ai `Design System.html` → Cards.
  *
- * Three flavours: `default` (solid card surface + hairline border), `gradient`
+ * Every flavour rests on `--color-border-medium` and `--shadow-sm`. Three flavours: `default` (solid card surface), `gradient`
  * (highlights) and `extractor` (cyan left rule, inline data callouts).
  * Hover: `lift` (DS default: cyan border, card glow, 2px lift) for a card that
  * is one clickable thing; `shadow` (glow only) for a static container the
