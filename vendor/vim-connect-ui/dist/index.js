@@ -67,7 +67,7 @@ export { AnchoredPanel } from './AnchoredPanel.js';
 export { zFloatingPanel } from './floatingLayersShared.js';
 export { Popover } from './Popover.js';
 export { Tip } from './Tip.js';
-export { TipMark } from './TipMark.js';
+export { TipMark, TIP_MARK_KINDS } from './TipMark.js';
 export { ActionMenu } from './ActionMenu.js';
 export { ACTION_MENU_DIVIDER } from './actionMenuShared.js';
 export { PatientHeader, patientDetails, patientSex, patientInitials, formatPatientAddress } from './PatientHeader.js';
