@@ -67,6 +67,7 @@ export type { NoticeProps, NoticeVariant } from './Notice.js';
 export { OptionRow } from './OptionRow.js';
 export type { OptionRowProps } from './OptionRow.js';
 export { Select } from './Select.js';
+export { selectTriggerClassName } from './selectTrigger.js';
 export type { SelectOption, SelectProps } from './Select.js';
 export { computeDropdownRect } from './dropdownRect.js';
 export type { DropdownRect } from './dropdownRect.js';

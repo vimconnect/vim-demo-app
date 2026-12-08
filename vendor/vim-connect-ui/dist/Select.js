@@ -3,6 +3,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState, useRef, useEffect, useLayoutEffect, useId, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from './cn.js';
+import { TRIGGER, TRIGGER_SM, TRIGGER_OPEN } from './selectTrigger.js';
 import { OptionRow } from './OptionRow.js';
 import { markLabellable } from './labellable.js';
 import { computeDropdownRect } from './dropdownRect.js';
@@ -55,17 +56,6 @@ const CLEAR_SIZE = { default: 20, sm: 16 };
 const DROPDOWN_PADDING_Y = 4;
 /** Past this many options a Select is searchable unless `searchable={false}` (DS: past ~8). */
 export const SEARCHABLE_FROM = 9;
-const TRIGGER = [
-    'select-trigger flex items-center justify-between gap-[var(--space-sm)] w-full h-[32px] px-[13px] m-0',
-    'cursor-pointer text-left outline-none rounded-[var(--radius-full)]',
-    '[background:var(--color-bg-field)] border border-solid [border-color:var(--color-border-field)]',
-    '[color:var(--color-text-primary)] [font-family:var(--font-sans)] text-[length:var(--text-base)]',
-    '[transition:box-shadow_var(--transition-base),border-color_var(--transition-base)]',
-    'focus:[border-color:var(--color-cyan-40)] focus:[box-shadow:var(--shadow-focus)]',
-    'disabled:opacity-[0.55] disabled:cursor-not-allowed',
-].join(' ');
-const TRIGGER_SM = 'h-[24px] px-[10px] gap-[6px] text-[length:var(--text-xs)] [background:var(--color-bg-primary)] [border-color:var(--color-border-medium)]';
-const TRIGGER_OPEN = '[border-color:var(--color-cyan-40)] [box-shadow:var(--shadow-focus)]';
 // A selected option with a `labelNode` (text + pills) grows up to two lines instead of clipping.
 const TRIGGER_RICH = 'h-auto min-h-[32px] py-[4px]';
 const PANEL = [

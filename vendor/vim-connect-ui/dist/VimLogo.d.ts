@@ -1,10 +1,10 @@
 import React from 'react';
-export type VimLogoVariant = 'wordmark' | 'heart' | 'connect' | 'console' | 'console-icon' | 'hub' | 'practice-os' | 'control-tower' | 'brain' | 'sandbox-ehr' | 'care-collaboration' | 'care-insights' | 'cde' | 'vim-direct' | 'marketplace' | 'scribe';
+export type VimLogoVariant = 'wordmark' | 'heart' | 'connect' | 'connect-icon' | 'console' | 'console-icon' | 'hub' | 'practice-os' | 'control-tower' | 'brain' | 'sandbox-ehr' | 'care-collaboration' | 'care-insights' | 'cde' | 'vim-direct' | 'marketplace' | 'scribe';
 export type VimLogoMotion = 'breathe' | 'pulse' | 'radar' | 'reveal' | 'transmit' | 'think';
 export interface VimLogoProps extends Omit<React.SVGProps<SVGSVGElement>, 'children'> {
     /**
      * `wordmark` the Vim logo (min 90px wide); `heart` the mark alone (app icon, avatar, under 90px);
-     * `connect` the Vim Connect product lockup; `console` the Console lockup (icon + "Console") and
+     * `connect` the Vim Connect product lockup and `connect-icon` its mark alone (the side panel header); `console` the Console lockup (icon + "Console") and
      * `console-icon` its icon;
      * `hub` the extension's outlined mark (hub launcher); `practice-os`, `control-tower`, `brain`,
      * `sandbox-ehr` the product marks; `care-collaboration`, `care-insights`, `cde`, `vim-direct`,
