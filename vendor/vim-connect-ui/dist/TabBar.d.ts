@@ -8,10 +8,11 @@ export declare const tabButtonId: (idPrefix: string, tabId: string) => string;
 export declare const tabPanelId: (idPrefix: string, tabId: string) => string;
 /**
  * Sticky underline-tab strip — vim-ai `Design System.html` → Tab Bar.
- * Renders a `role="tablist"` of `TabButton`s from a declarative `tabs` array
- * and wires matching `id` / `aria-controls` pairs via `tabButtonId` /
- * `tabPanelId`. `tab-nav` and its modifiers stay as unstyled hooks for product
- * CSS; the look is Tailwind on DS tokens.
+ * Renders a `role="tablist"` of `TabButton`s (or expanding tab buttons when
+ * `expanding`) from a declarative `tabs` array and wires matching `id` /
+ * `aria-controls` pairs via `tabButtonId` / `tabPanelId`. `tab-nav` and its
+ * modifiers stay as unstyled hooks for product CSS; the look is Tailwind on
+ * DS tokens.
  *
  * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens
  * only and no `!` important marker.
@@ -69,9 +70,17 @@ export interface TabBarProps<T extends string> {
     flush?: boolean;
     /** No bottom margin — strip immediately followed by a FilterBar. */
     noGap?: boolean;
+    /**
+     * Render each tab as `ExpandingIconButton variant="tab"` (icon-only until
+     * open) instead of `TabButton`. Count / adornment are ignored. Pass
+     * `expanded` to keep every label open (e.g. a wide hub).
+     */
+    expanding?: boolean;
+    /** With `expanding`, force every label open. Selected still stays open when false. */
+    expanded?: boolean;
     className?: string;
 }
-export declare function TabBar<T extends string>({ tabs, activeTab, onSelect, ariaLabel, idPrefix, id, compact, flush, noGap, className, }: TabBarProps<T>): import("react/jsx-runtime").JSX.Element;
+export declare function TabBar<T extends string>({ tabs, activeTab, onSelect, ariaLabel, idPrefix, id, compact, flush, noGap, expanding, expanded, className, }: TabBarProps<T>): import("react/jsx-runtime").JSX.Element;
 export interface TabPanelProps {
     /** Same prefix given to the TabBar this panel belongs to. */
     idPrefix: string;

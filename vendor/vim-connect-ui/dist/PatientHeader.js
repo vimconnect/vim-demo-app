@@ -3,6 +3,7 @@ import { User } from 'lucide-react';
 import { ageInYears, calendarDateOfBirth, formatDateOfBirth } from '@vim-connect/runtime-types/date-of-birth';
 import { cn } from './cn.js';
 import { Tooltip } from './Tooltip.js';
+import { TruncatedText } from './TruncatedText.js';
 /** Longer than any date an EHR renders: a scraping accident must not stretch the header. */
 const MAX_UNREAD_DOB_LENGTH = 32;
 /** Longer than any compact address: a scraping accident must not stretch the header. */
@@ -125,14 +126,17 @@ export function PatientHeader({ name, dateOfBirth, sex, address, details, aside,
     const tile = (_jsx("span", { "aria-hidden": "true", className: cn('inline-flex shrink-0 items-center justify-center rounded-[var(--radius-full)] [background:var(--color-cyan-15)]', initials
             ? '[color:var(--color-cyan-text)] [font-family:var(--font-title)] [font-weight:var(--font-bold)] text-[length:var(--text-2xs)] leading-none tracking-[0.02em]'
             : '[color:var(--color-text-secondary)]', s.tile), children: initials || _jsx(User, {}) }));
+    // The name ellipsizes in every size; cut off, it shows the whole name on hover and focus.
+    const nameText = cn('leading-[1.2] [font-weight:var(--font-semibold)]', s.name);
+    const nameEl = (_jsx(TruncatedText, { text: shownName, className: "truncate rounded-[var(--radius-sm)] outline-none focus-visible:[box-shadow:var(--shadow-focus)]" }));
     const asideSlot = aside && _jsx("div", { className: "flex shrink-0 items-center gap-[var(--space-sm)]", children: aside });
     if (inline) {
         const f = inlineFacts(dateOfBirth, sex, today);
         const meta = cn('leading-[1.4] [color:var(--color-text-secondary)]', s.meta);
-        return (_jsxs("div", { "data-ui": "patient-header", "data-size": "inline", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsxs("div", { className: "flex min-w-0 flex-1 items-baseline gap-[6px]", children: [_jsx(Name, { className: cn('m-0 min-w-0 shrink truncate leading-[1.2] [font-weight:var(--font-semibold)]', s.name), children: shownName }), f.age && _jsx(Fact, { short: f.age, full: f.born ? `${f.age}, born ${f.born}` : f.age, className: meta }), !f.age && f.born && _jsx("span", { className: cn('shrink-0', meta), children: f.born }), f.sexShort && (_jsxs(_Fragment, { children: [(f.age || f.born) && _jsx("span", { "aria-hidden": "true", className: meta, children: "\u00B7" }), f.sexShort === f.sexWord ? (_jsx("span", { className: cn('shrink-0', meta), children: f.sexWord })) : (_jsx(Fact, { short: f.sexShort, full: f.sexWord, className: meta }))] })), place && (_jsx("span", { "data-ui": "patient-address", className: cn('min-w-0 truncate leading-[1.4] [color:var(--color-text-muted)]', s.address), children: place }))] }), asideSlot] }));
+        return (_jsxs("div", { "data-ui": "patient-header", "data-size": "inline", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsxs("div", { className: "flex min-w-0 flex-1 items-baseline gap-[6px]", children: [_jsx(Name, { className: cn('m-0 min-w-0 shrink', nameText), children: nameEl }), f.age && _jsx(Fact, { short: f.age, full: f.born ? `${f.age}, born ${f.born}` : f.age, className: meta }), !f.age && f.born && _jsx("span", { className: cn('shrink-0', meta), children: f.born }), f.sexShort && (_jsxs(_Fragment, { children: [(f.age || f.born) && _jsx("span", { "aria-hidden": "true", className: meta, children: "\u00B7" }), f.sexShort === f.sexWord ? (_jsx("span", { className: cn('shrink-0', meta), children: f.sexWord })) : (_jsx(Fact, { short: f.sexShort, full: f.sexWord, className: meta }))] })), place && (_jsx("span", { "data-ui": "patient-address", className: "min-w-0", children: _jsx(TruncatedText, { text: place, className: cn('truncate rounded-[var(--radius-sm)] leading-[1.4] [color:var(--color-text-muted)] outline-none focus-visible:[box-shadow:var(--shadow-focus)]', s.address) }) }))] }), asideSlot] }));
     }
     const items = patientDetails({ dateOfBirth, sex, details, today });
     if (size === 'compact' && place)
         items.push(place);
-    return (_jsxs("div", { "data-ui": "patient-header", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col gap-[2px]", children: [_jsx(Name, { className: cn('m-0 truncate leading-[1.2] [font-weight:var(--font-semibold)]', s.name), children: shownName }), items.length > 0 && (_jsx("div", { className: cn('truncate leading-[1.4] [color:var(--color-text-secondary)]', s.meta), children: items.join(' · ') })), size === 'default' && place && (_jsx("div", { "data-ui": "patient-address", className: cn('truncate leading-[1.4] [color:var(--color-text-muted)]', s.address), children: place }))] }), asideSlot] }));
+    return (_jsxs("div", { "data-ui": "patient-header", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col gap-[2px]", children: [_jsx(Name, { className: cn('m-0 min-w-0', nameText), children: nameEl }), items.length > 0 && (_jsx("div", { className: cn('truncate leading-[1.4] [color:var(--color-text-secondary)]', s.meta), children: items.join(' · ') })), size === 'default' && place && (_jsx("div", { "data-ui": "patient-address", className: cn('truncate leading-[1.4] [color:var(--color-text-muted)]', s.address), children: place }))] }), asideSlot] }));
 }

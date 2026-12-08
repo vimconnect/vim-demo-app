@@ -223,6 +223,12 @@ const HIDDEN_CONTEXT_KEYS: ReadonlySet<string> = new Set([
   "referral_save:referral",
 ]);
 
+/** A context key that carries the open patient. The live SDK names it `<event>:patient`
+ *  (chart_open:patient); the dev preview SDK uses the bare `patient`. */
+function isPatientContextKey(contextKey: string): boolean {
+  return contextKey === "patient" || contextKey.endsWith(":patient");
+}
+
 /**
  * Main App Page Content - OAuth Callback + Full SDK Demo
  */
@@ -1051,7 +1057,7 @@ function AppPageContent() {
                 ? "changed"
                 : "closed";
           addLog(`Context ${changeType}: ${contextKey}`, "success");
-          if (contextKey === "patient") setPatientContext(currentData ?? null);
+          if (isPatientContextKey(contextKey)) setPatientContext(currentData ?? null);
           setOpenContextKeys((prev) => {
             const next = new Set(prev);
             if (currentData) next.add(contextKey);
@@ -2150,7 +2156,11 @@ function AppPageContent() {
     </div>
   );
 
-  const openPatient = openContextKeys.has("patient") ? patientHeaderOf(patientContext) : null;
+  // A patient is open even when the manifest grants none of its fields: the header then shows
+  // the DS "Unknown patient" fallback instead of disappearing.
+  const openPatient = [...openContextKeys].some(isPatientContextKey)
+    ? (patientHeaderOf(patientContext) ?? { name: "" })
+    : null;
 
   const statusLine = `Connected via OAuth · SDK ${manifest?.version || "unknown"} · Manifest ${formatManifestVersion(vimSDK?.manifestVersion ?? null)}`;
 

@@ -1,5 +1,9 @@
 import React from 'react';
 import { type VariantProps } from 'class-variance-authority';
+/** Icon→label gap on a Tab Button; ExpandingIconButton `variant="tab"` pads the label by the same amount. */
+export declare const TAB_BUTTON_ICON_GAP_CLASS = "gap-[6px]";
+/** Label inset when ExpandingIconButton collapses TabButton's gap into padding. */
+export declare const TAB_BUTTON_LABEL_INSET_CLASS = "pl-[6px]";
 /**
  * One underline tab — vim-ai `Design System.html` → Tab Bar.
  * Optional leading icon, label, `CountBadge` (`accent` when active), and an

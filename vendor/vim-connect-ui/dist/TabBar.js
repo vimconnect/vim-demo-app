@@ -1,6 +1,7 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import React from 'react';
 import { cva } from 'class-variance-authority';
+import { ExpandingIconButton } from './ExpandingIconButton.js';
 import { TabButton } from './TabButton.js';
 import { cn } from './cn.js';
 /**
@@ -11,10 +12,11 @@ export const tabButtonId = (idPrefix, tabId) => `${idPrefix}-tab-${tabId}`;
 export const tabPanelId = (idPrefix, tabId) => `${idPrefix}-panel-${tabId}`;
 /**
  * Sticky underline-tab strip — vim-ai `Design System.html` → Tab Bar.
- * Renders a `role="tablist"` of `TabButton`s from a declarative `tabs` array
- * and wires matching `id` / `aria-controls` pairs via `tabButtonId` /
- * `tabPanelId`. `tab-nav` and its modifiers stay as unstyled hooks for product
- * CSS; the look is Tailwind on DS tokens.
+ * Renders a `role="tablist"` of `TabButton`s (or expanding tab buttons when
+ * `expanding`) from a declarative `tabs` array and wires matching `id` /
+ * `aria-controls` pairs via `tabButtonId` / `tabPanelId`. `tab-nav` and its
+ * modifiers stay as unstyled hooks for product CSS; the look is Tailwind on
+ * DS tokens.
  *
  * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens
  * only and no `!` important marker.
@@ -49,9 +51,18 @@ const tabBarVariants = cva([
     },
     defaultVariants: { flush: false, noGap: false, compact: false },
 });
-export function TabBar({ tabs, activeTab, onSelect, ariaLabel, idPrefix, id, compact = false, flush = false, noGap = false, className, }) {
-    return (_jsx("div", { id: id, role: "tablist", "aria-label": ariaLabel, "data-ui": "tab-bar", "data-compact": compact ? '' : undefined, "data-flush": flush ? '' : undefined, "data-no-gap": noGap ? '' : undefined, className: cn(tabBarVariants({ compact, flush, noGap }), 'space-x-2', className), children: tabs.map(({ id: tabId, label, count, showZero, icon, adornment, wrap, testId, buttonProps }) => {
-            const button = (_jsx(TabButton, { ...buttonProps, label: label, icon: icon, count: count ?? 0, showZero: showZero ?? count !== undefined, active: activeTab === tabId, onClick: () => onSelect(tabId), adornment: adornment, id: tabButtonId(idPrefix, tabId), "aria-controls": activeTab === tabId ? tabPanelId(idPrefix, tabId) : undefined, "data-testid": testId ?? tabButtonId(idPrefix, tabId) }));
+export function TabBar({ tabs, activeTab, onSelect, ariaLabel, idPrefix, id, compact = false, flush = false, noGap = false, expanding = false, expanded = false, className, }) {
+    return (_jsx("div", { id: id, role: "tablist", "aria-label": ariaLabel, "data-ui": "tab-bar", "data-compact": compact ? '' : undefined, "data-flush": flush ? '' : undefined, "data-no-gap": noGap ? '' : undefined, "data-expanding": expanding ? '' : undefined, className: cn(tabBarVariants({ compact, flush, noGap }), 'space-x-2', className), children: tabs.map(({ id: tabId, label, count, showZero, icon: Icon, adornment, wrap, testId, buttonProps }) => {
+            const selected = activeTab === tabId;
+            const shared = {
+                id: tabButtonId(idPrefix, tabId),
+                // Active tab only: aria-controls must reference an element that
+                // exists, and a page rendering one panel at a time would otherwise
+                // leave every inactive tab dangling.
+                'aria-controls': selected ? tabPanelId(idPrefix, tabId) : undefined,
+                'data-testid': testId ?? tabButtonId(idPrefix, tabId),
+            };
+            const button = expanding ? (_jsx(ExpandingIconButton, { ...buttonProps, label: label, icon: Icon ? _jsx(Icon, { "aria-hidden": "true" }) : null, variant: "tab", role: "tab", selected: selected, expanded: expanded, onClick: () => onSelect(tabId), ...shared })) : (_jsx(TabButton, { ...buttonProps, label: label, icon: Icon, count: count ?? 0, showZero: showZero ?? count !== undefined, active: selected, onClick: () => onSelect(tabId), adornment: adornment, ...shared }));
             return (_jsx(React.Fragment, { children: wrap ? wrap(button) : button }, tabId));
         }) }));
 }

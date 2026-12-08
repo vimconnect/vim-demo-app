@@ -3,6 +3,10 @@ import React from 'react';
 import { cva } from 'class-variance-authority';
 import { CountBadge } from './CountBadge.js';
 import { cn } from './cn.js';
+/** Icon→label gap on a Tab Button; ExpandingIconButton `variant="tab"` pads the label by the same amount. */
+export const TAB_BUTTON_ICON_GAP_CLASS = 'gap-[6px]';
+/** Label inset when ExpandingIconButton collapses TabButton's gap into padding. */
+export const TAB_BUTTON_LABEL_INSET_CLASS = 'pl-[6px]';
 /**
  * One underline tab — vim-ai `Design System.html` → Tab Bar.
  * Optional leading icon, label, `CountBadge` (`accent` when active), and an
@@ -14,7 +18,7 @@ import { cn } from './cn.js';
  * only and no `!` important marker.
  */
 const tabButtonVariants = cva([
-    'tab-item inline-flex items-center gap-[6px] px-[18px] py-[10px]',
+    `tab-item inline-flex items-center ${TAB_BUTTON_ICON_GAP_CLASS} px-[18px] py-[10px]`,
     '[font-family:var(--font-sans)] text-[length:var(--text-base)] [font-weight:var(--font-medium)]',
     'border-0 border-b-2 border-solid [border-bottom-color:transparent]',
     '[color:var(--tab-fg)] bg-transparent',
