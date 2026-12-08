@@ -13,8 +13,9 @@ export interface PatientHeaderProps {
     /** Right side: badges, source icons, an `ActionMenu`. */
     aside?: React.ReactNode;
     /**
-     * `inline` for an app's own header: one row — initials, name, "N yrs" (DOB on hover), the sex
-     * letter (the word on hover), then the address. `compact` for a narrow side panel; `default` for a page.
+     * `inline` above or inside an app (the side panel, an app's own header, a chart modal): one row —
+     * initials, name, "N yrs" (DOB on hover), the sex letter (the word on hover), then the address.
+     * `compact` where the full detail line must stay on screen; `default` for a page.
      */
     size?: 'default' | 'compact' | 'inline';
     /** Render the name as a heading at this level (a page's patient header); otherwise plain text. */
