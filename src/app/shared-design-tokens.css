@@ -211,6 +211,9 @@
      both themes. App icons are flat art drawn for a light backdrop; the DS rule
      is to show them as-is, never inverted or recoloured. */
   --app-icon-plate: #ffffff;
+  /* App icon corner: a share of the icon's width, so every size (and the
+     extension hub's 32px plate, 10px corner) has the same shape. */
+  --radius-app-icon: 31.25%;
 
   /* Spacing */
   --space-xs: 4px;

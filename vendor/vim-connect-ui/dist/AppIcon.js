@@ -18,8 +18,8 @@ import { appIconVariants } from './appIconShared.js';
  * most app icons are flat art drawn on a transparent canvas for a light
  * backdrop, and the DS rule is to show them as-is — never inverted or recoloured.
  *
- * Six sizes, each with its own radius so the shape stays an app tile, not a
- * circle, when small. `ring` adds a 2px ring in the card colour, for icons that
+ * Six sizes, all rounded by the same share of their width (`--radius-app-icon`,
+ * 31.25%: the extension hub's plate), so the icon is one shape everywhere. `ring` adds a 2px ring in the card colour, for icons that
  * overlap in a stack.
  *
  * Decorative by default (`aria-hidden`), since the app's name almost always sits

@@ -2,15 +2,17 @@ import { cva } from 'class-variance-authority';
 /**
  * Each step's box: size and radius. The one source for the icon's own size
  * variants and for anything that must sit level with an icon of that step (a
- * "+N" badge beside a strip), via `appIconBox`.
+ * "+N" badge beside a strip), via `appIconBox`. Every step rounds by the same
+ * share of its width, `--radius-app-icon` (31.25%, the extension hub's 10px on
+ * its 32px plate), so an app's icon is the same shape at every size and in the hub.
  */
 const BOX = {
-    xs: 'size-[16px] rounded-[var(--radius-sm)]',
-    sm: 'size-[24px] rounded-[var(--radius-base)]',
-    md: 'size-[32px] rounded-[var(--radius-md)]',
-    lg: 'size-[44px] rounded-[var(--radius-lg)]',
-    xl: 'size-[64px] rounded-[var(--radius-2xl)]',
-    '2xl': 'size-[88px] rounded-[var(--radius-2xl)]',
+    xs: 'size-[16px] rounded-[var(--radius-app-icon,31.25%)]',
+    sm: 'size-[24px] rounded-[var(--radius-app-icon,31.25%)]',
+    md: 'size-[32px] rounded-[var(--radius-app-icon,31.25%)]',
+    lg: 'size-[44px] rounded-[var(--radius-app-icon,31.25%)]',
+    xl: 'size-[64px] rounded-[var(--radius-app-icon,31.25%)]',
+    '2xl': 'size-[88px] rounded-[var(--radius-app-icon,31.25%)]',
 };
 /** The size and radius classes of an App Icon step, for an element that must match it. */
 export function appIconBox(size) {
