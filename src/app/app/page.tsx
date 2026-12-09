@@ -1,8 +1,8 @@
 "use client";
 
-import { Fragment, Suspense, useEffect, useState, useRef } from "react";
+import { Fragment, Suspense, useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { initVimSDK, type VimSDK, type AppManifest, type WorkflowEvent, type AppOpenStatus, type ContextKey, type ContextKeyEntityMap, type EventType } from "@vimconnect/app-sdk";
+import { initVimSDK, type VimSDK, type AppManifest, type WorkflowEvent, type AppOpenStatus, type ContextKey, type ContextKeyEntityMap, type EventType, type PatientApi } from "@vimconnect/app-sdk";
 import { ErrorScreen } from "@/components/ErrorScreen";
 import { CapabilityAutoRunner } from "@/components/CapabilityAutoRunner";
 import { READ_ONLY_HINT, ReadOnlyBadge } from "@/components/ReadOnlyBadge";
@@ -72,7 +72,7 @@ import {
   type ColorScheme,
 } from "@/lib/color-scheme";
 import { Accordion, AccordionItem, Badge, Button, Card, CopyButton, IconButton, Input, KeyValue, KeyValueList, List, ListRow, Modal, PatientHeader, SegmentedControl, StatusDot, TabPanel, Tooltip, buttonVariants } from "@vim-connect/ui";
-import { patientHeaderOf } from "@/lib/patient-header";
+import { fetchPatientHeader, needsPatientLookup, openPatientHeader, patientSourceOf, type PatientHeaderData, type PatientSource } from "@/lib/patient-header";
 
 type LogEntry = {
   timestamp: string;
@@ -223,12 +223,6 @@ const HIDDEN_CONTEXT_KEYS: ReadonlySet<string> = new Set([
   "referral_save:referral",
 ]);
 
-/** A context key that carries the open patient. The live SDK names it `<event>:patient`
- *  (chart_open:patient); the dev preview SDK uses the bare `patient`. */
-function isPatientContextKey(contextKey: string): boolean {
-  return contextKey === "patient" || contextKey.endsWith(":patient");
-}
-
 /**
  * Main App Page Content - OAuth Callback + Full SDK Demo
  */
@@ -353,8 +347,11 @@ function AppPageContent() {
   const [subscriptionRefusals, setSubscriptionRefusals] = useState<Map<string, string>>(new Map());
   // Subscribed context keys whose entity is currently open in the EHR.
   const [openContextKeys, setOpenContextKeys] = useState<Set<string>>(new Set());
-  // The open patient's payload, for the in-app Patient Header. Shown only while "patient" is open.
-  const [patientContext, setPatientContext] = useState<unknown>(null);
+  // The patient each open context names, oldest first, for the in-app Patient Header.
+  const [patientSources, setPatientSources] = useState<Map<string, PatientSource>>(new Map());
+  // Successful getPatient results by patient id; a failed read is retried when the patient reopens.
+  const [patientLookups, setPatientLookups] = useState<Map<string, PatientHeaderData>>(new Map());
+  const patientLookupsInFlight = useRef<Set<string>>(new Set());
   const [redirectCopy, setRedirectCopy] = useState<{
     target: "command";
     ok: boolean;
@@ -453,6 +450,33 @@ function AppPageContent() {
     setSubscribedWorkflowEvents(new Set(subscribedEventIds));
     setSubscribedContexts(new Set(subscribedCtxKeys));
   }, [vimSDK, manifest]);
+
+  const openPatient = useMemo(
+    () => openPatientHeader([...patientSources.values()].reverse(), patientLookups),
+    [patientSources, patientLookups],
+  );
+  const openPatientId = openPatient?.id ?? null;
+  const openPatientNeedsLookup = !!openPatient && needsPatientLookup(openPatient.fromContext);
+
+  // Fills the header parts the open contexts lack; one getPatient per patient id.
+  useEffect(() => {
+    if (!vimSDK || !openPatientId || !openPatientNeedsLookup) return;
+    if (patientLookups.has(openPatientId) || patientLookupsInFlight.current.has(openPatientId)) return;
+    const patientId = openPatientId;
+    patientLookupsInFlight.current.add(patientId);
+    const api = (vimSDK.ehr.api as { patient?: Pick<PatientApi, "getPatient"> }).patient;
+    void fetchPatientHeader(api, patientId)
+      .then((header) => {
+        if (header) setPatientLookups((prev) => new Map(prev).set(patientId, header));
+        else addLog("Patient header: getPatient returned no patient", "error");
+      })
+      .catch((err: unknown) => {
+        addLog(`Patient header: getPatient threw: ${err instanceof Error ? err.message : String(err)}`, "error");
+      })
+      .finally(() => {
+        patientLookupsInFlight.current.delete(patientId);
+      });
+  }, [vimSDK, openPatientId, openPatientNeedsLookup, patientLookups]);
 
   function addLog(
     message: string,
@@ -1057,7 +1081,14 @@ function AppPageContent() {
                 ? "changed"
                 : "closed";
           addLog(`Context ${changeType}: ${contextKey}`, "success");
-          if (isPatientContextKey(contextKey)) setPatientContext(currentData ?? null);
+          const patientSource = currentData ? patientSourceOf(contextKey, currentData) : null;
+          setPatientSources((prev) => {
+            if (!patientSource && !prev.has(contextKey)) return prev;
+            const next = new Map(prev);
+            next.delete(contextKey);
+            if (patientSource) next.set(contextKey, patientSource);
+            return next;
+          });
           setOpenContextKeys((prev) => {
             const next = new Set(prev);
             if (currentData) next.add(contextKey);
@@ -1139,6 +1170,7 @@ function AppPageContent() {
       contextUnsubscribeRefs.current.clear();
       setSubscribedContexts(new Set());
       setOpenContextKeys(new Set());
+      setPatientSources(new Map());
     }
     addLog(`${on ? "Subscribed to" : "Unsubscribed from"} all context events`, "info");
   }
@@ -1153,6 +1185,12 @@ function AppPageContent() {
       contextUnsubscribeRefs.current.delete(contextKey);
       setOpenContextKeys((prev) => {
         const next = new Set(prev);
+        next.delete(contextKey);
+        return next;
+      });
+      setPatientSources((prev) => {
+        if (!prev.has(contextKey)) return prev;
+        const next = new Map(prev);
         next.delete(contextKey);
         return next;
       });
@@ -2156,12 +2194,6 @@ function AppPageContent() {
     </div>
   );
 
-  // A patient is open even when the manifest grants none of its fields: the header then shows
-  // the DS "Unknown patient" fallback instead of disappearing.
-  const openPatient = [...openContextKeys].some(isPatientContextKey)
-    ? (patientHeaderOf(patientContext) ?? { name: "" })
-    : null;
-
   const statusLine = `Connected via OAuth · SDK ${manifest?.version || "unknown"} · Manifest ${formatManifestVersion(vimSDK?.manifestVersion ?? null)}`;
 
   return (
@@ -2172,10 +2204,10 @@ function AppPageContent() {
             {openPatient && (
               <PatientHeader
                 size="inline"
-                name={openPatient.name}
-                dateOfBirth={openPatient.dateOfBirth}
-                sex={openPatient.sex}
-                address={openPatient.address}
+                name={openPatient.header.name}
+                dateOfBirth={openPatient.header.dateOfBirth}
+                sex={openPatient.header.sex}
+                address={openPatient.header.address}
               />
             )}
             <NavTabs view={view} onNavigate={setView} />
