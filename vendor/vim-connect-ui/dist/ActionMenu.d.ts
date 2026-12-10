@@ -4,8 +4,8 @@ import { ACTION_MENU_DIVIDER } from './actionMenuShared.js';
 export interface ActionMenuItem {
     label: string;
     onSelect: () => void;
-    /** A Lucide icon component. */
-    icon?: LucideIcon;
+    /** A Lucide or custom SVG icon component. */
+    icon?: LucideIcon | React.ComponentType<React.SVGProps<SVGSVGElement>>;
     /** Destructive (delete, remove, revoke): red text and icon. */
     danger?: boolean;
     disabled?: boolean;

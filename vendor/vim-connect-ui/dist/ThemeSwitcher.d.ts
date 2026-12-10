@@ -13,12 +13,14 @@ export interface ThemeSwitcherProps {
      * current one checked, for a header of round icon buttons.
      */
     variant?: 'segmented' | 'menu';
+    /** Keep all three options always visible in `segmented` mode; the floating label still shows only on hover. */
+    expanded?: boolean;
     /** The `menu` trigger's size and variant, to match the icon buttons beside it. */
     size?: IconButtonProps['size'];
     triggerVariant?: IconButtonProps['variant'];
     className?: string;
 }
-export declare function ThemeSwitcher({ value, onChange, systemTheme, ariaLabel, variant, size, triggerVariant, className, }: ThemeSwitcherProps): import("react/jsx-runtime").JSX.Element;
+export declare function ThemeSwitcher({ value, onChange, systemTheme, ariaLabel, variant, expanded, size, triggerVariant, className, }: ThemeSwitcherProps): import("react/jsx-runtime").JSX.Element;
 export interface UseThemePreferenceOptions {
     /** localStorage key for the choice. Written only when the user picks. */
     storageKey: string;

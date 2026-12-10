@@ -1,0 +1,5 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+/** System theme while the OS is dark — monitor with a moon on the screen. */
+export function MonitorMoonIcon({ width = 24, height = 24, ...props }) {
+    return (_jsx("svg", { width: width, height: height, viewBox: "0 0 24 24", fill: "currentColor", xmlns: "http://www.w3.org/2000/svg", "aria-hidden": true, "data-ui": "monitor-moon-icon", ...props, children: _jsx("path", { d: "M2 1h20v1h-20zM1 2h22v1h-22zM1 3h2v1h-2zM21 3h2v1h-2zM1 4h2v1h-2zM10 4h1v1h-1zM21 4h2v1h-2zM1 5h2v1h-2zM8 5h4v1h-4zM21 5h2v1h-2zM1 6h2v1h-2zM7 6h4v1h-4zM21 6h2v1h-2zM1 7h2v1h-2zM7 7h4v1h-4zM21 7h2v1h-2zM1 8h2v1h-2zM6 8h5v1h-5zM21 8h2v1h-2zM1 9h2v1h-2zM6 9h5v1h-5zM21 9h2v1h-2zM1 10h2v1h-2zM6 10h6v1h-6zM16 10h1v1h-1zM21 10h2v1h-2zM1 11h2v1h-2zM6 11h12v1h-12zM21 11h2v1h-2zM1 12h2v1h-2zM7 12h10v1h-10zM21 12h2v1h-2zM1 13h2v1h-2zM7 13h10v1h-10zM21 13h2v1h-2zM1 14h2v1h-2zM8 14h8v1h-8zM21 14h2v1h-2zM1 15h2v1h-2zM10 15h4v1h-4zM21 15h2v1h-2zM1 16h2v1h-2zM21 16h2v1h-2zM1 17h22v1h-22zM2 18h20v1h-20zM11 19h2v1h-2zM11 20h2v1h-2zM7 21h10v1h-10zM7 22h10v1h-10z" }) }));
+}

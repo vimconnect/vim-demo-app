@@ -75,7 +75,9 @@ export interface AccountMenuThemeProps {
     theme: Theme;
     /** The row's label. Default "Appearance". */
     label?: string;
+    /** Keep all three theme options always visible; floating label shows only on hover. */
+    expanded?: boolean;
 }
 /** The Appearance row: a sun or moon, the label and the DS `ThemeSwitcher`. */
-export declare function AccountMenuTheme({ value, onChange, systemTheme, theme, label }: AccountMenuThemeProps): import("react/jsx-runtime").JSX.Element;
+export declare function AccountMenuTheme({ value, onChange, systemTheme, theme, label, expanded }: AccountMenuThemeProps): import("react/jsx-runtime").JSX.Element;
 export {};

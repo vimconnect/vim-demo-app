@@ -204,6 +204,8 @@ export { MicroscopeIcon } from './MicroscopeIcon';
 export { MinimumIcon } from './MinimumIcon';
 export { Minus1Icon } from './Minus1Icon';
 export { MinusIcon } from './MinusIcon';
+export { MonitorMoonIcon } from './MonitorMoonIcon';
+export { MonitorSunIcon } from './MonitorSunIcon';
 export { MoveIcon } from './MoveIcon';
 export { MultiSourceIcon } from './MultiSourceIcon';
 export { MuteIcon } from './MuteIcon';
