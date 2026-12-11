@@ -80,7 +80,7 @@ export interface TabBarProps<T extends string> {
     expanded?: boolean;
     className?: string;
 }
-export declare function TabBar<T extends string>({ tabs, activeTab, onSelect, ariaLabel, idPrefix, id, compact, flush, noGap, expanding, expanded, className, }: TabBarProps<T>): import("react/jsx-runtime").JSX.Element;
+export declare function TabBar<T extends string>({ tabs, activeTab, onSelect, ariaLabel, idPrefix, id, compact, flush, noGap, expanding, expanded, className, }: TabBarProps<T>): React.JSX.Element;
 export interface TabPanelProps {
     /** Same prefix given to the TabBar this panel belongs to. */
     idPrefix: string;

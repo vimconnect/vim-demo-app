@@ -36,7 +36,7 @@ export interface EmptyStateBlueprintProps {
     className?: string;
 }
 /** One DS blueprint illustration on its own (decorative). */
-export declare function EmptyStateBlueprint({ name, size, transparent, className }: EmptyStateBlueprintProps): import("react/jsx-runtime").JSX.Element;
+export declare function EmptyStateBlueprint({ name, size, transparent, className }: EmptyStateBlueprintProps): React.JSX.Element;
 export interface EmptyStateProps {
     /** One of the 15 DS blueprint illustrations. */
     blueprint?: EmptyStateBlueprintName;
@@ -61,7 +61,7 @@ export interface EmptyStateProps {
 /** Accent one word or phrase of a title in brand cyan, e.g. `No invitations <EmptyStateAccent>yet</EmptyStateAccent>`. */
 export declare function EmptyStateAccent({ children }: {
     children: React.ReactNode;
-}): import("react/jsx-runtime").JSX.Element;
-export declare function EmptyState({ blueprint, blueprintSize, blueprintTransparent, icon, illustration, title, description, action, bare, className, }: EmptyStateProps): import("react/jsx-runtime").JSX.Element;
+}): React.JSX.Element;
+export declare function EmptyState({ blueprint, blueprintSize, blueprintTransparent, icon, illustration, title, description, action, bare, className, }: EmptyStateProps): React.JSX.Element;
 export { BLUEPRINTS as EMPTY_STATE_BLUEPRINTS };
 export type { EmptyStateBlueprintName };

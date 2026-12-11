@@ -20,7 +20,7 @@ export interface ThemeSwitcherProps {
     triggerVariant?: IconButtonProps['variant'];
     className?: string;
 }
-export declare function ThemeSwitcher({ value, onChange, systemTheme, ariaLabel, variant, expanded, size, triggerVariant, className, }: ThemeSwitcherProps): import("react/jsx-runtime").JSX.Element;
+export declare function ThemeSwitcher({ value, onChange, systemTheme, ariaLabel, variant, expanded, size, triggerVariant, className, }: ThemeSwitcherProps): import("react").JSX.Element;
 export interface UseThemePreferenceOptions {
     /** localStorage key for the choice. Written only when the user picks. */
     storageKey: string;

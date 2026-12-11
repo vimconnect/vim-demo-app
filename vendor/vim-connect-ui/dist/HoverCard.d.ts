@@ -59,4 +59,4 @@ export interface HoverCardProps {
  * well as hover, and Tab from it enters an open card. `panelRole="tooltip"`
  * turns the card into the trigger's description (a definition).
  */
-export declare function HoverCard({ label, content, children, width, disabled, className, panelClassName, onOpenChange, panelLabel, opaque, asChild, openOnFocus, panelRole, }: HoverCardProps): import("react/jsx-runtime").JSX.Element;
+export declare function HoverCard({ label, content, children, width, disabled, className, panelClassName, onOpenChange, panelLabel, opaque, asChild, openOnFocus, panelRole, }: HoverCardProps): React.JSX.Element;

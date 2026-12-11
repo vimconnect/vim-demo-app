@@ -42,4 +42,4 @@ export interface ActionMenuProps {
  * of actions on `Popover` with `panelRole="menu"` (its menu keyboard model). Choosing
  * an item closes it and returns focus to the trigger, then runs the item.
  */
-export declare function ActionMenu({ items, label, trigger, size, align, width, disabled, }: ActionMenuProps): import("react/jsx-runtime").JSX.Element;
+export declare function ActionMenu({ items, label, trigger, size, align, width, disabled, }: ActionMenuProps): React.JSX.Element;

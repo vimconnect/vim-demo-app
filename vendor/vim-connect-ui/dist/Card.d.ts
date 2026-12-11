@@ -64,5 +64,5 @@ export interface CardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
     size?: 'default' | 'compact';
 }
 export declare const CARD_TITLE_CLASSES = "m-0 [font-family:var(--font-sans)] [font-weight:var(--font-semibold)] leading-[1.3] [color:var(--color-text-primary)] text-[length:var(--text-xl)]";
-export declare function CardHeader({ title, icon, hint, actions, size, className, ...rest }: CardHeaderProps): import("react/jsx-runtime").JSX.Element;
+export declare function CardHeader({ title, icon, hint, actions, size, className, ...rest }: CardHeaderProps): React.JSX.Element;
 export { cardVariants };

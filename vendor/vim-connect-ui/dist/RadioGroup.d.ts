@@ -59,5 +59,5 @@ export type RadioGroupProps<T extends string> = RadioGroupBaseProps<T> & ({
  * Hooks: `data-ui="radio-group"` (+ `data-variant`), `radio-option` (+ `data-checked`,
  * `data-disabled`) on each option, `radio-option-content` for what opens under the picked one.
  */
-export declare function RadioGroup<T extends string>({ options, value, onChange, name, variant, orientation, columns, help, error, optional, required, disabled, className, style, ...labelling }: RadioGroupProps<T>): import("react/jsx-runtime").JSX.Element;
+export declare function RadioGroup<T extends string>({ options, value, onChange, name, variant, orientation, columns, help, error, optional, required, disabled, className, style, ...labelling }: RadioGroupProps<T>): React.JSX.Element;
 export {};

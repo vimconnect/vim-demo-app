@@ -24,4 +24,4 @@ export interface EmptyTabProps {
     className?: string;
     'data-testid'?: string;
 }
-export declare function EmptyTab({ icon: Icon, illustration, title, body, bare, size, className, 'data-testid': testId }: EmptyTabProps): import("react/jsx-runtime").JSX.Element;
+export declare function EmptyTab({ icon: Icon, illustration, title, body, bare, size, className, 'data-testid': testId }: EmptyTabProps): React.JSX.Element;

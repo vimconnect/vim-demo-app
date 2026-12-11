@@ -11,4 +11,4 @@ export interface SectionIconBadgeProps {
  * The icon in front of a heading's text. Decorative: the heading says what the
  * section is. An icon that stands on its own (a stat, an empty state) is an `IconTile`.
  */
-export declare function SectionIconBadge({ icon, size, className }: SectionIconBadgeProps): import("react/jsx-runtime").JSX.Element;
+export declare function SectionIconBadge({ icon, size, className }: SectionIconBadgeProps): React.JSX.Element;

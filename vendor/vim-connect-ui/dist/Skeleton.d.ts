@@ -19,7 +19,7 @@ export interface SkeletonListPageProps {
     rows?: number;
 }
 /** A list page's first load: the page header, then card rows (icon, two lines, two pills). */
-export declare function SkeletonListPage({ rows }: SkeletonListPageProps): import("react/jsx-runtime").JSX.Element;
+export declare function SkeletonListPage({ rows }: SkeletonListPageProps): React.JSX.Element;
 export interface SkeletonGridPageProps {
     /** How many cards; default 6. */
     cards?: number;
@@ -29,9 +29,9 @@ export interface SkeletonGridPageProps {
     showFilter?: boolean;
 }
 /** A grid page's first load (app cards): optional header and filter bar, then 1/2/3-column cards. */
-export declare function SkeletonGridPage({ cards, showHeader, showFilter }: SkeletonGridPageProps): import("react/jsx-runtime").JSX.Element;
+export declare function SkeletonGridPage({ cards, showHeader, showFilter }: SkeletonGridPageProps): React.JSX.Element;
 /** A detail page's first load: back link, icon and title, a status pill, three section cards. */
-export declare function SkeletonDetailPage(): import("react/jsx-runtime").JSX.Element;
+export declare function SkeletonDetailPage(): React.JSX.Element;
 export interface SkeletonTablePageProps {
     /** Columns; default 5. */
     cols?: number;
@@ -39,4 +39,4 @@ export interface SkeletonTablePageProps {
     rows?: number;
 }
 /** A table page's first load: the page header, then a card with a filter bar, column headings and rows. */
-export declare function SkeletonTablePage({ cols, rows }: SkeletonTablePageProps): import("react/jsx-runtime").JSX.Element;
+export declare function SkeletonTablePage({ cols, rows }: SkeletonTablePageProps): React.JSX.Element;

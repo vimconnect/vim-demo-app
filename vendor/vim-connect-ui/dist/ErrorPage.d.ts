@@ -26,4 +26,4 @@ export interface ErrorPageProps extends Omit<React.HTMLAttributes<HTMLElement>, 
  * no connection. The Empty State look with the page's own heading, a plain
  * sentence on what to do, and the action that gets the user out.
  */
-export declare function ErrorPage({ kind, title, description, actions, details, fullScreen, blueprintTransparent, className, ...rest }: ErrorPageProps): import("react/jsx-runtime").JSX.Element;
+export declare function ErrorPage({ kind, title, description, actions, details, fullScreen, blueprintTransparent, className, ...rest }: ErrorPageProps): React.JSX.Element;

@@ -30,4 +30,4 @@ export interface LoadingSpinnerProps {
  * Loading Spinner (DS → Skeleton / Loading Spinner): the cyan ring, centred,
  * with an optional message. Prefer a skeleton when the page's shape is known.
  */
-export declare function LoadingSpinner({ message, size, fullScreen, className }: LoadingSpinnerProps): import("react/jsx-runtime").JSX.Element;
+export declare function LoadingSpinner({ message, size, fullScreen, className }: LoadingSpinnerProps): React.JSX.Element;

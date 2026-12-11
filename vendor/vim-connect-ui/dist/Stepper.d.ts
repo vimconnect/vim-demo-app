@@ -34,4 +34,4 @@ export declare function stepStatus(index: number, current: number, reached?: num
  * steps still to come are muted. Going back is a click on a reached step;
  * going forward is the flow's own Next button.
  */
-export declare function Stepper({ steps, current, reached, onStepClick, orientation, tone, caption, 'aria-label': ariaLabel, className, }: StepperProps): import("react/jsx-runtime").JSX.Element;
+export declare function Stepper({ steps, current, reached, onStepClick, orientation, tone, caption, 'aria-label': ariaLabel, className, }: StepperProps): React.JSX.Element;

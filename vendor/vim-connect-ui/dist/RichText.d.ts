@@ -15,4 +15,4 @@ export interface RichTextProps extends VariantProps<typeof richTextVariants> {
  * place a product puts stored rich text into the DOM, so there is one sanitizer to audit.
  * Renders nothing for an empty value; the caller says what an empty one means.
  */
-export declare function RichText({ value, size, className, 'data-testid': testId }: RichTextProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function RichText({ value, size, className, 'data-testid': testId }: RichTextProps): import("react").JSX.Element | null;

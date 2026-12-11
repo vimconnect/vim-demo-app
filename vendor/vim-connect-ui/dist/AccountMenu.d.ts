@@ -36,9 +36,9 @@ export interface AccountMenuProps {
  * `account-menu-detail` on the hairline + detail. The shared `TopBar` drops the detail, then the text, as
  * the bar narrows, by these hooks, so rename none of them.
  */
-export declare function AccountMenu({ name, email, avatarSrc, chipName, chipDetail, tooltip, label, side, align, width, children, className, }: AccountMenuProps): import("react/jsx-runtime").JSX.Element;
+export declare function AccountMenu({ name, email, avatarSrc, chipName, chipDetail, tooltip, label, side, align, width, children, className, }: AccountMenuProps): React.JSX.Element;
 /** One group of rows in the Account Menu panel; a hairline separates it from the one before. */
-export declare function AccountMenuSection({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>): import("react/jsx-runtime").JSX.Element;
+export declare function AccountMenuSection({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element;
 type ItemBase = {
     /** A 16px glyph before the label. */
     icon?: React.ReactNode;
@@ -65,7 +65,7 @@ export type AccountMenuItemProps = ItemBase & (({
  * A row in the Account Menu panel: a button, a plain link (`href`), or the caller's own link
  * element (`render`, e.g. a router `Link`), with an optional icon. `danger` for Sign out.
  */
-export declare function AccountMenuItem(props: AccountMenuItemProps): import("react/jsx-runtime").JSX.Element;
+export declare function AccountMenuItem(props: AccountMenuItemProps): React.JSX.Element;
 export interface AccountMenuThemeProps {
     value: ThemePreference;
     onChange: (preference: ThemePreference) => void;
@@ -79,5 +79,5 @@ export interface AccountMenuThemeProps {
     expanded?: boolean;
 }
 /** The Appearance row: a sun or moon, the label and the DS `ThemeSwitcher`. */
-export declare function AccountMenuTheme({ value, onChange, systemTheme, theme, label, expanded }: AccountMenuThemeProps): import("react/jsx-runtime").JSX.Element;
+export declare function AccountMenuTheme({ value, onChange, systemTheme, theme, label, expanded }: AccountMenuThemeProps): React.JSX.Element;
 export {};

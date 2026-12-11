@@ -20,7 +20,7 @@ export interface SideNavScopeProps {
  * Sticky groups are not supported here: their stuck observer needs
  * `data-ui="side-nav-scroll"` from `SideNav`.
  */
-export declare function SideNavScope({ collapsed, linkComponent, children }: SideNavScopeProps): import("react/jsx-runtime").JSX.Element;
+export declare function SideNavScope({ collapsed, linkComponent, children }: SideNavScopeProps): React.JSX.Element;
 export interface SideNavProps {
     /** The product lockup. On the rail it is clipped to its first 40px, so the icon comes first. */
     brand: React.ReactNode;
@@ -48,7 +48,7 @@ export interface SideNavProps {
  *
  * Hooks: `data-ui="side-nav"` (+ `data-collapsed`), `side-nav-scroll`, `side-nav-footer`.
  */
-export declare function SideNav({ brand, collapsed: collapsedProp, onCollapsedChange, linkComponent, 'aria-label': ariaLabel, accessory, footer, className, children, }: SideNavProps): import("react/jsx-runtime").JSX.Element;
+export declare function SideNav({ brand, collapsed: collapsedProp, onCollapsedChange, linkComponent, 'aria-label': ariaLabel, accessory, footer, className, children, }: SideNavProps): React.JSX.Element;
 export interface SideNavItemProps {
     /** A 18px icon component (lucide). */
     icon: React.ComponentType<{
@@ -77,7 +77,7 @@ export interface SideNavItemProps {
     'data-testid'?: string;
 }
 /** One destination in a `SideNav`: icon, label, the active state. On the rail, the icon with a tooltip. */
-export declare function SideNavItem({ icon: Icon, label, href, external, active: activeProp, onClick, action, badge, disabled, 'data-testid': testId, }: SideNavItemProps): import("react/jsx-runtime").JSX.Element;
+export declare function SideNavItem({ icon: Icon, label, href, external, active: activeProp, onClick, action, badge, disabled, 'data-testid': testId, }: SideNavItemProps): React.JSX.Element;
 export interface SideNavGroupProps {
     label: string;
     /** Stands for the group on the rail, where its items open in a flyout. */
@@ -102,7 +102,7 @@ export interface SideNavGroupProps {
  *
  * Hooks: `data-ui="side-nav-group"` (+ `data-open`, `data-stuck`).
  */
-export declare function SideNavGroup({ label, icon: Icon, active, open: openProp, defaultOpen, onOpenChange, sticky, 'data-testid': testId, children, }: SideNavGroupProps): import("react/jsx-runtime").JSX.Element;
+export declare function SideNavGroup({ label, icon: Icon, active, open: openProp, defaultOpen, onOpenChange, sticky, 'data-testid': testId, children, }: SideNavGroupProps): React.JSX.Element;
 export interface SideNavFooterItemProps {
     icon: SideNavItemProps['icon'];
     label: string;
@@ -117,4 +117,4 @@ export interface SideNavFooterItemProps {
     iconClassName?: string;
 }
 /** A small action in the `SideNav` footer (help, what's new): `--text-xs`, a 15px icon. Icon-only with a tooltip on the rail. */
-export declare function SideNavFooterItem({ icon: Icon, label, href, onClick, indicator, className, iconClassName }: SideNavFooterItemProps): import("react/jsx-runtime").JSX.Element;
+export declare function SideNavFooterItem({ icon: Icon, label, href, onClick, indicator, className, iconClassName }: SideNavFooterItemProps): React.JSX.Element;

@@ -42,7 +42,7 @@ export interface SidePanelProps {
  * The exit slide only runs while the caller keeps rendering `<SidePanel isOpen={false} />`;
  * mounting it only while open still slides in.
  */
-export declare function SidePanel({ isOpen, onClose, children, width, showBackdrop, closeOnEscape, topOffset, role, ariaLabel, panelClassName, panelStyle, contained, }: SidePanelProps): import("react/jsx-runtime").JSX.Element;
+export declare function SidePanel({ isOpen, onClose, children, width, showBackdrop, closeOnEscape, topOffset, role, ariaLabel, panelClassName, panelStyle, contained, }: SidePanelProps): React.JSX.Element;
 export interface SidePanelHeaderProps {
     title: React.ReactNode;
     /** One line under the title. */
@@ -64,8 +64,8 @@ export interface SidePanelHeaderProps {
  * The Side Panel header: title (+ subtitle and an addon beside it), optional actions, and the
  * ghost close button with its tooltip. The title names the panel unless the panel has `ariaLabel`.
  */
-export declare function SidePanelHeader({ title, subtitle, titleAddon, actions, onClose, closeLabel, className, }: SidePanelHeaderProps): import("react/jsx-runtime").JSX.Element;
+export declare function SidePanelHeader({ title, subtitle, titleAddon, actions, onClose, closeLabel, className, }: SidePanelHeaderProps): React.JSX.Element;
 /** The Side Panel's scrolling body, between the header and an optional footer. */
-export declare function SidePanelBody({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>): import("react/jsx-runtime").JSX.Element;
+export declare function SidePanelBody({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element;
 /** The Side Panel footer, pinned under the body: actions right-aligned, main action last. */
-export declare function SidePanelFooter({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>): import("react/jsx-runtime").JSX.Element;
+export declare function SidePanelFooter({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element;

@@ -31,4 +31,4 @@ export interface CopyButtonProps {
  * fail it reports `false` to `onCopy`, where a product can tell the user (the
  * Console toasts).
  */
-export declare function CopyButton({ value, label, onCopy, showLabel, text, variant, shortcut, copied: copiedElsewhere, size, disabled, className, 'data-testid': testId, }: CopyButtonProps): import("react/jsx-runtime").JSX.Element;
+export declare function CopyButton({ value, label, onCopy, showLabel, text, variant, shortcut, copied: copiedElsewhere, size, disabled, className, 'data-testid': testId, }: CopyButtonProps): import("react").JSX.Element;

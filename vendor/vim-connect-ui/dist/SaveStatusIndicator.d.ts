@@ -15,4 +15,4 @@ export interface SaveStatusIndicatorProps {
  * caller can mount it unconditionally. A polite live region, so a screen reader hears
  * "Saved" or "Failed" without moving focus.
  */
-export declare function SaveStatusIndicator({ status, onRetry, className }: SaveStatusIndicatorProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function SaveStatusIndicator({ status, onRetry, className }: SaveStatusIndicatorProps): import("react").JSX.Element | null;

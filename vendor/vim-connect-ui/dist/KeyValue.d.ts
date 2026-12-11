@@ -8,7 +8,7 @@ export type KeyValueListProps = React.HTMLAttributes<HTMLDListElement>;
  *
  * Hooks: `data-ui="key-value-list"`, `key-value` on each row.
  */
-export declare function KeyValueList({ className, children, ...rest }: KeyValueListProps): import("react/jsx-runtime").JSX.Element;
+export declare function KeyValueList({ className, children, ...rest }: KeyValueListProps): React.JSX.Element;
 export interface KeyValueProps {
     label: React.ReactNode;
     children: React.ReactNode;
@@ -17,4 +17,4 @@ export interface KeyValueProps {
     'data-testid'?: string;
 }
 /** One row of a `KeyValueList`: a muted label and its value. */
-export declare function KeyValue({ label, children, className, 'data-testid': testId }: KeyValueProps): import("react/jsx-runtime").JSX.Element;
+export declare function KeyValue({ label, children, className, 'data-testid': testId }: KeyValueProps): React.JSX.Element;

@@ -13,13 +13,13 @@ export interface FormSectionHeaderProps {
     level?: 2 | 3 | 4;
     className?: string;
 }
-export declare function FormSectionHeader({ icon, title, description, required, titleId, level, className, }: FormSectionHeaderProps): import("react/jsx-runtime").JSX.Element;
+export declare function FormSectionHeader({ icon, title, description, required, titleId, level, className, }: FormSectionHeaderProps): React.JSX.Element;
 export interface FormSectionProps extends Omit<FormSectionHeaderProps, 'titleId' | 'className'> {
     children: React.ReactNode;
     className?: string;
 }
 /** A section of a long form: header, then its `FormRow`s. Consecutive sections space themselves. */
-export declare function FormSection({ children, className, ...header }: FormSectionProps): import("react/jsx-runtime").JSX.Element;
+export declare function FormSection({ children, className, ...header }: FormSectionProps): React.JSX.Element;
 export interface FormRowProps {
     label: React.ReactNode;
     /** The control (or controls). One element is wired to the label automatically. */
@@ -44,4 +44,4 @@ export interface FormRowProps {
     wire?: boolean;
     className?: string;
 }
-export declare function FormRow({ label, children, description, error, required, optional, adornment, htmlFor, wire: autoWire, className, }: FormRowProps): import("react/jsx-runtime").JSX.Element;
+export declare function FormRow({ label, children, description, error, required, optional, adornment, htmlFor, wire: autoWire, className, }: FormRowProps): React.JSX.Element;

@@ -32,4 +32,4 @@ export interface FieldProps {
     countFrom?: number;
     className?: string;
 }
-export declare function Field({ label, children, help, error, optional, id, maxLength, countFrom, className }: FieldProps): import("react/jsx-runtime").JSX.Element;
+export declare function Field({ label, children, help, error, optional, id, maxLength, countFrom, className }: FieldProps): React.JSX.Element;

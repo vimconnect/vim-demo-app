@@ -30,4 +30,4 @@ export interface TimelineProps {
  *
  * Hooks: `data-ui="timeline"`, `timeline-item` (+ `data-tone`, `data-in-flight`).
  */
-export declare function Timeline({ items, 'aria-label': ariaLabel, limit, className }: TimelineProps): import("react/jsx-runtime").JSX.Element;
+export declare function Timeline({ items, 'aria-label': ariaLabel, limit, className }: TimelineProps): React.JSX.Element;

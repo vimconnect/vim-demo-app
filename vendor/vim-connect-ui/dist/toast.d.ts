@@ -34,7 +34,7 @@ export interface ToastIconProps {
     children: React.ReactNode;
 }
 /** 20px tinted circle with a glyph, the DS toast icon. */
-export declare function ToastIcon({ accent, children }: ToastIconProps): import("react/jsx-runtime").JSX.Element;
+export declare function ToastIcon({ accent, children }: ToastIconProps): React.JSX.Element;
 /** Structurally matches react-hot-toast's `DefaultToastOptions` without importing it. */
 export interface ToastThemeOptions {
     style: React.CSSProperties;

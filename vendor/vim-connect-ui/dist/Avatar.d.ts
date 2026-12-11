@@ -17,4 +17,4 @@ export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLSpanElement>,
     loading?: 'lazy' | 'eager';
 }
 /** Avatar (DS → Avatar): a person's photo, or their initials on `--gradient-primary`. Apps use `AppIcon`. */
-export declare function Avatar({ name, email, src, size, ring, label, loading, className, ...rest }: AvatarProps): import("react/jsx-runtime").JSX.Element;
+export declare function Avatar({ name, email, src, size, ring, label, loading, className, ...rest }: AvatarProps): React.JSX.Element;

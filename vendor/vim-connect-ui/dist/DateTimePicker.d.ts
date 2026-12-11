@@ -15,4 +15,4 @@ export interface DateTimePickerProps {
     /** Inclusive latest pickable calendar day (`YYYY-MM-DD`). Later days are disabled; Today is blocked past it. */
     max?: string;
 }
-export declare function DateTimePicker({ value, onChange, placeholder, id, className, 'aria-label': ariaLabel, 'aria-describedby': ariaDescribedBy, showTime, max, }: DateTimePickerProps): import("react/jsx-runtime").JSX.Element;
+export declare function DateTimePicker({ value, onChange, placeholder, id, className, 'aria-label': ariaLabel, 'aria-describedby': ariaDescribedBy, showTime, max, }: DateTimePickerProps): import("react").JSX.Element;

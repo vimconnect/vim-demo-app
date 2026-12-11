@@ -49,4 +49,4 @@ export interface TipProps {
  * `autoFocus` moves focus onto the card, `secondary` adds a second button for a step's own action. One tip at a
  * time, each pointing at the real element.
  */
-export declare function Tip({ anchorRef, open, onDismiss, title, children, mark, actionLabel, spotlight, width, radius, step, onSkip, onLeave, autoFocus, skipLabel, secondary, }: TipProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function Tip({ anchorRef, open, onDismiss, title, children, mark, actionLabel, spotlight, width, radius, step, onSkip, onLeave, autoFocus, skipLabel, secondary, }: TipProps): React.JSX.Element | null;

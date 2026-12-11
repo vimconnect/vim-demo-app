@@ -11,4 +11,4 @@ export interface CollapsibleChipListProps<T> {
  * Wrapping chip row that shows the first `limit` and hides the rest behind
  * "+N more ▾" / "Show less ▴". Cap is on item count, not measured height.
  */
-export declare function CollapsibleChipList<T>({ items, limit, children, className, }: CollapsibleChipListProps<T>): import("react/jsx-runtime").JSX.Element;
+export declare function CollapsibleChipList<T>({ items, limit, children, className, }: CollapsibleChipListProps<T>): React.JSX.Element;

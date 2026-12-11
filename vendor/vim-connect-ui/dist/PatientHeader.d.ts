@@ -43,4 +43,4 @@ export declare function patientDetails({ dateOfBirth, sex, details, today, }: Pi
  * patient page. Compact puts the address at the end of the detail line; default gives it a line.
  * The fields are PHI: nothing here logs, tracks or stores them.
  */
-export declare function PatientHeader({ name, dateOfBirth, sex, address, details, aside, size, headingLevel, today, className, }: PatientHeaderProps): import("react/jsx-runtime").JSX.Element;
+export declare function PatientHeader({ name, dateOfBirth, sex, address, details, aside, size, headingLevel, today, className, }: PatientHeaderProps): React.JSX.Element;

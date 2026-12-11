@@ -30,7 +30,7 @@ export interface ConfirmDialogProps {
  * `ConfirmDialogProvider` and `await confirm({...})` from `useConfirmDialog()`,
  * a drop-in for `window.confirm()` that resolves to a boolean.
  */
-export declare function ConfirmDialog({ open, title, message, confirmLabel, cancelLabel, variant, loading, onConfirm, onCancel, }: ConfirmDialogProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function ConfirmDialog({ open, title, message, confirmLabel, cancelLabel, variant, loading, onConfirm, onCancel, }: ConfirmDialogProps): React.JSX.Element | null;
 export type ConfirmOptions = Omit<ConfirmDialogProps, 'open' | 'loading' | 'onConfirm' | 'onCancel'>;
 type Confirm = (options: ConfirmOptions) => Promise<boolean>;
 export interface ConfirmDialogProviderProps {
@@ -42,7 +42,7 @@ export interface ConfirmDialogProviderProps {
     resetKey?: unknown;
 }
 /** Hosts one confirm dialog for the tree below; `useConfirmDialog()` opens it. */
-export declare function ConfirmDialogProvider({ children, resetKey }: ConfirmDialogProviderProps): import("react/jsx-runtime").JSX.Element;
+export declare function ConfirmDialogProvider({ children, resetKey }: ConfirmDialogProviderProps): React.JSX.Element;
 /** `await confirm({ title, message, variant })` resolves true on confirm, false otherwise. */
 export declare function useConfirmDialog(): Confirm;
 /** Null outside a provider, for hooks that also render without one. */

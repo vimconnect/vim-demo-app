@@ -39,4 +39,4 @@ export interface BreadcrumbsProps {
     /** Classes for the `<nav>` (e.g. `mb-0` when the trail shares a row with another control). */
     className?: string;
 }
-export declare function Breadcrumbs({ items, renderLink, className }: BreadcrumbsProps): import("react/jsx-runtime").JSX.Element;
+export declare function Breadcrumbs({ items, renderLink, className }: BreadcrumbsProps): React.JSX.Element;

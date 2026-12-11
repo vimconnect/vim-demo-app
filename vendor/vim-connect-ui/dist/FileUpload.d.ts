@@ -80,5 +80,5 @@ export interface FileItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     actions?: React.ReactNode;
 }
 /** A picked or uploaded file: thumbnail, name, size, actions. */
-export declare function FileItem({ name, size, meta, preview, icon, onRemove, removeLabel, uploading, disabled, actions, className, ...rest }: FileItemProps): import("react/jsx-runtime").JSX.Element;
+export declare function FileItem({ name, size, meta, preview, icon, onRemove, removeLabel, uploading, disabled, actions, className, ...rest }: FileItemProps): React.JSX.Element;
 export {};

@@ -33,4 +33,4 @@ export interface HubNotificationProps {
  * up to two footer actions, and a top bar that drains while it waits.
  * For Console previews of the card; the extension draws its own on the EHR page.
  */
-export declare function HubNotification({ appName, appIcon, imageUrl, title, text, type, buttons, onDismiss, onOpen, timeoutMs, className, }: HubNotificationProps): import("react/jsx-runtime").JSX.Element;
+export declare function HubNotification({ appName, appIcon, imageUrl, title, text, type, buttons, onDismiss, onOpen, timeoutMs, className, }: HubNotificationProps): import("react").JSX.Element;

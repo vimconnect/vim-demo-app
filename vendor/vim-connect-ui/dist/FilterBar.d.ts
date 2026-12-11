@@ -46,4 +46,4 @@ export interface FilterBarProps<T extends string = string> {
  * Presentational: "All" + one chip per option; parent owns selection.
  * Owns layout, stuck state, scroller, and optional trailing slot.
  */
-export declare function FilterBar<T extends string>({ options, totalCount, allLabel, selectedValue, onSelect, ariaLabel, trailing, stackedBelowTabs, className, }: FilterBarProps<T>): import("react/jsx-runtime").JSX.Element | null;
+export declare function FilterBar<T extends string>({ options, totalCount, allLabel, selectedValue, onSelect, ariaLabel, trailing, stackedBelowTabs, className, }: FilterBarProps<T>): React.JSX.Element | null;

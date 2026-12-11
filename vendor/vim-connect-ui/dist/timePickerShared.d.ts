@@ -20,5 +20,5 @@ interface TimeColumnsProps {
     hourListRef?: Ref<HTMLDivElement>;
     minuteListRef?: Ref<HTMLDivElement>;
 }
-export declare function TimeColumns({ hour, minute, onPickHour, onPickMinute, buttonDataUi, className, hourListRef, minuteListRef, }: TimeColumnsProps): import("react/jsx-runtime").JSX.Element;
+export declare function TimeColumns({ hour, minute, onPickHour, onPickMinute, buttonDataUi, className, hourListRef, minuteListRef, }: TimeColumnsProps): import("react").JSX.Element;
 export {};

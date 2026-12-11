@@ -13,7 +13,7 @@ export interface AccordionProps {
  * right) over its content. `single` keeps at most one open. An item given `open` is
  * controlled from outside (see `AccordionItemProps.open`).
  */
-export declare function Accordion({ children, single, defaultOpen, className }: AccordionProps): import("react/jsx-runtime").JSX.Element;
+export declare function Accordion({ children, single, defaultOpen, className }: AccordionProps): React.JSX.Element;
 interface AccordionItemBaseProps {
     /** Stable id within the accordion (also used by `defaultOpen`). */
     id: string;
@@ -52,5 +52,5 @@ export type AccordionItemProps = AccordionItemBaseProps & ({
     expandable: false;
     children?: React.ReactNode;
 });
-export declare function AccordionItem({ id, title, count, hint, aside, actions, open: openProp, onOpenChange, expandable, children, className, 'data-testid': testId, }: AccordionItemProps): import("react/jsx-runtime").JSX.Element;
+export declare function AccordionItem({ id, title, count, hint, aside, actions, open: openProp, onOpenChange, expandable, children, className, 'data-testid': testId, }: AccordionItemProps): React.JSX.Element;
 export {};

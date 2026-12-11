@@ -66,4 +66,4 @@ export interface SelectProps {
 }
 /** Past this many options a Select is searchable unless `searchable={false}` (DS: past ~8). */
 export declare const SEARCHABLE_FROM = 9;
-export declare function Select({ options, value, onChange, placeholder, required, disabled, className, id, ariaLabel, 'aria-describedby': describedBy, 'aria-labelledby': labelledBy, 'data-testid': testId, size, searchable: searchableProp, searchPlaceholder, onSearchChange, loading, emptyMessage, clearable, clearLabel, disabledReason, }: SelectProps): import("react/jsx-runtime").JSX.Element;
+export declare function Select({ options, value, onChange, placeholder, required, disabled, className, id, ariaLabel, 'aria-describedby': describedBy, 'aria-labelledby': labelledBy, 'data-testid': testId, size, searchable: searchableProp, searchPlaceholder, onSearchChange, loading, emptyMessage, clearable, clearLabel, disabledReason, }: SelectProps): React.JSX.Element;

@@ -42,4 +42,4 @@ export interface AppIconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>
  * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens only
  * and no `!` important marker.
  */
-export declare function AppIcon({ name, appId, src, size, ring, label, loading, className, style, ...rest }: AppIconProps): import("react/jsx-runtime").JSX.Element;
+export declare function AppIcon({ name, appId, src, size, ring, label, loading, className, style, ...rest }: AppIconProps): React.JSX.Element;

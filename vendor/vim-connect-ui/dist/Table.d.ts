@@ -123,7 +123,7 @@ export interface TableProps<T> {
     /** Tighter rows and smaller text, for dense data such as log records. */
     dense?: boolean;
 }
-export declare function Table<T>({ columns, rows, getRowKey, onRowClick, rowClassName, empty, footer, ariaLabel, id, rowProps, className, header, bare, rowTestId, rowAriaLabel, scrollClassName, isRowSelected, renderExpanded, isRowExpanded, fullWidthRow, stickyHeader, isRowExpandable, isRowClickable, scrollRef, virtualize, dense, }: TableProps<T>): import("react/jsx-runtime").JSX.Element;
+export declare function Table<T>({ columns, rows, getRowKey, onRowClick, rowClassName, empty, footer, ariaLabel, id, rowProps, className, header, bare, rowTestId, rowAriaLabel, scrollClassName, isRowSelected, renderExpanded, isRowExpanded, fullWidthRow, stickyHeader, isRowExpandable, isRowClickable, scrollRef, virtualize, dense, }: TableProps<T>): React.JSX.Element;
 export interface TablePaginationProps {
     /** What `usePagination` returned, or a server-paged object of the same shape. */
     pagination: Pick<UsePaginationResult<unknown>, 'page' | 'setPage' | 'pageSize' | 'setPageSize' | 'totalPages' | 'start' | 'total'>;
@@ -134,4 +134,4 @@ export interface TablePaginationProps {
     /** Overrides the size list (8 / 15 / 25 / 50 / 100). */
     pageSizeOptions?: readonly number[];
 }
-export declare function TablePagination({ pagination, itemLabel, idPrefix, pageSizeOptions }: TablePaginationProps): import("react/jsx-runtime").JSX.Element;
+export declare function TablePagination({ pagination, itemLabel, idPrefix, pageSizeOptions }: TablePaginationProps): React.JSX.Element;

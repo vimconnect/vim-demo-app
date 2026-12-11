@@ -20,4 +20,4 @@ export interface TopBarProps extends React.HTMLAttributes<HTMLElement> {
  *
  * Hooks: `data-ui="top-bar"`, `top-bar-account`, `top-bar-account-slot`, `top-bar-actions`.
  */
-export declare function TopBar({ actions, accountSwitcher, className, children, ...rest }: TopBarProps): import("react/jsx-runtime").JSX.Element;
+export declare function TopBar({ actions, accountSwitcher, className, children, ...rest }: TopBarProps): React.JSX.Element;

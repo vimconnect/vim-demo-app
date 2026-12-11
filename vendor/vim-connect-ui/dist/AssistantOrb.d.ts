@@ -14,4 +14,4 @@ export interface AssistantOrbProps {
  * then it springs back. Still under `prefers-reduced-motion`. Colours come from the `--orb-*`
  * tokens, which follow the theme.
  */
-export declare function AssistantOrb({ size, thinking, className }: AssistantOrbProps): import("react/jsx-runtime").JSX.Element;
+export declare function AssistantOrb({ size, thinking, className }: AssistantOrbProps): import("react").JSX.Element;

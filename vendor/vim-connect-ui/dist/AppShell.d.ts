@@ -25,4 +25,4 @@ export interface AppShellProps {
  *
  * Hooks: `data-ui="app-shell"` (+ `data-nav-collapsed`), `app-shell-main`.
  */
-export declare function AppShell({ sideNav, navCollapsed, topBar, backdrop, banner, mainId, className, children }: AppShellProps): import("react/jsx-runtime").JSX.Element;
+export declare function AppShell({ sideNav, navCollapsed, topBar, backdrop, banner, mainId, className, children }: AppShellProps): React.JSX.Element;

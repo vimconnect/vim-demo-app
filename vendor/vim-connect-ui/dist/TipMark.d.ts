@@ -1,3 +1,4 @@
+import React from 'react';
 /** Every mark: `tip` is the slab stack (the default); the others are the dashboard tour's steps. */
 export declare const TIP_MARK_KINDS: readonly ["tip", "extension", "link-ehr", "sandbox-ehr", "first-app", "team", "request", "build", "users", "apps", "tasks"];
 export type TipMarkKind = (typeof TIP_MARK_KINDS)[number];
@@ -14,4 +15,4 @@ export interface TipMarkProps {
  * the same stage and the same 10s grey → colour → grey loop, each with one gesture. Under
  * `prefers-reduced-motion` a mark shows its settled colours and never moves. Decorative, so `aria-hidden`.
  */
-export declare function TipMark({ className, kind }: TipMarkProps): import("react/jsx-runtime").JSX.Element;
+export declare function TipMark({ className, kind }: TipMarkProps): React.JSX.Element;

@@ -22,4 +22,4 @@ export declare const characterCountShows: (value: string, max: number, showFrom?
  * nears the limit, muted while under it, readable red past it. Polite live region, so a screen
  * reader hears the count once it matters, not on every keystroke from the first one.
  */
-export declare function CharacterCount({ value, max, showFrom, id, className, 'data-testid': testId }: CharacterCountProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function CharacterCount({ value, max, showFrom, id, className, 'data-testid': testId }: CharacterCountProps): import("react").JSX.Element | null;

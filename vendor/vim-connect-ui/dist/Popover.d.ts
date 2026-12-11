@@ -33,4 +33,4 @@ export interface PopoverProps extends Omit<React.HTMLAttributes<HTMLElement>, 'c
  * for settings, a short form or a few actions. Hover detail is a `HoverCard`; a
  * blocking task is a `Modal`.
  */
-export declare function Popover({ children, content, label, width, align, side, flush, open: openProp, defaultOpen, onOpenChange, panelClassName, panelRole, ref: outerRef, ...passThrough }: PopoverProps): import("react/jsx-runtime").JSX.Element;
+export declare function Popover({ children, content, label, width, align, side, flush, open: openProp, defaultOpen, onOpenChange, panelClassName, panelRole, ref: outerRef, ...passThrough }: PopoverProps): React.JSX.Element;

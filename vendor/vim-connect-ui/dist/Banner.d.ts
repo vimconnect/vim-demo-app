@@ -25,5 +25,5 @@ export interface BannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
  *
  * Hooks: `data-ui="banner"` (+ `data-tone`).
  */
-export declare function Banner({ tone, icon, title, action, onDismiss, dismissLabel, className, children, ...rest }: BannerProps): import("react/jsx-runtime").JSX.Element;
+export declare function Banner({ tone, icon, title, action, onDismiss, dismissLabel, className, children, ...rest }: BannerProps): React.JSX.Element;
 export {};

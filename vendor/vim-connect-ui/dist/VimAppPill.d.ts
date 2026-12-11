@@ -14,7 +14,7 @@ export interface VimAppPillProps {
  * `card` is Badge `neutral` so it reads as one row with a category chip.
  * Legacy `vim-app-pill*` classes stay so Console hero selectors keep matching.
  */
-export declare function VimAppPill({ size, className }: VimAppPillProps): import("react/jsx-runtime").JSX.Element;
+export declare function VimAppPill({ size, className }: VimAppPillProps): import("react").JSX.Element;
 export declare namespace VimAppPill {
     var displayName: string;
 }

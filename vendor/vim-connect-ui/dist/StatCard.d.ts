@@ -37,4 +37,4 @@ export interface StatCardProps {
     pressed?: boolean;
     className?: string;
 }
-export declare function StatCard({ icon: Icon, label, value, tone, valueTone, onClick, pressed, className, }: StatCardProps): import("react/jsx-runtime").JSX.Element;
+export declare function StatCard({ icon: Icon, label, value, tone, valueTone, onClick, pressed, className, }: StatCardProps): React.JSX.Element;

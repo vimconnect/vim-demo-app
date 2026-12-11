@@ -14,7 +14,7 @@ export interface MissingFieldsPanelProps {
     /** Heading and bullet colour, a CSS colour (usually a DS token var). */
     accent?: string;
 }
-export declare function MissingFieldsPanel({ labels, anchorRef, onDismiss, heading, onKeepOpen, onSeeAll, seeAllLabel, accent, }: MissingFieldsPanelProps): import("react/jsx-runtime").JSX.Element;
+export declare function MissingFieldsPanel({ labels, anchorRef, onDismiss, heading, onKeepOpen, onSeeAll, seeAllLabel, accent, }: MissingFieldsPanelProps): React.JSX.Element;
 export interface MissingFieldsHoverProps {
     labels: string[];
     heading?: string;
@@ -28,4 +28,4 @@ export interface MissingFieldsHoverProps {
     children: React.ReactNode;
 }
 /** Wraps a trigger so hovering it opens its missing-fields panel. */
-export declare function MissingFieldsHover({ labels, heading, onSeeAll, seeAllLabel, accent, cursor, children }: MissingFieldsHoverProps): import("react/jsx-runtime").JSX.Element;
+export declare function MissingFieldsHover({ labels, heading, onSeeAll, seeAllLabel, accent, cursor, children }: MissingFieldsHoverProps): React.JSX.Element;

@@ -11,4 +11,4 @@ export interface TimeFieldProps {
     /** Forwarded onto the trigger for `Field` / `FormRow`. */
     'aria-describedby'?: string;
 }
-export declare function TimeField({ value, onChange, placeholder, id, className, 'aria-label': ariaLabel, 'aria-describedby': ariaDescribedBy, }: TimeFieldProps): import("react/jsx-runtime").JSX.Element;
+export declare function TimeField({ value, onChange, placeholder, id, className, 'aria-label': ariaLabel, 'aria-describedby': ariaDescribedBy, }: TimeFieldProps): import("react").JSX.Element;
