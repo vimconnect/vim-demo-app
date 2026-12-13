@@ -18,6 +18,12 @@ describe('userinfoRows', () => {
     expect(userinfoRows({ teams: [] })[0].value).toBe('No teams');
   });
 
+  it('lists clinical role labels, and says when there are none', () => {
+    const roles = [{ key: 'nurse', label: 'Nurse', type: 'standard' }, { key: null, label: 'Scribe lead', type: 'custom' }];
+    expect(userinfoRows({ clinical_roles: roles })[0]).toMatchObject({ label: 'Clinical roles', scope: 'clinical_roles', value: 'Nurse, Scribe lead' });
+    expect(userinfoRows({ clinical_roles: [] })[0].value).toBe('No clinical roles');
+  });
+
   it('appends a field it does not know, humanized', () => {
     const [row] = userinfoRows({ some_new_field: true });
     expect(row).toMatchObject({ key: 'some_new_field', value: 'true', scope: null });

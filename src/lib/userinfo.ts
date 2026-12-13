@@ -2,9 +2,9 @@ import { humanize } from '@/lib/session-context-rows';
 
 /**
  * What the launch pages ask `/app-auth/authorize` for. `launch openid` alone leaves the EHR login,
- * teams and NPI off `/userinfo`: each of those three has its own scope.
+ * teams, NPI and clinical roles off `/userinfo`: each of those has its own scope.
  */
-export const LAUNCH_SCOPE = 'launch openid system_identity teams npi';
+export const LAUNCH_SCOPE = 'launch openid system_identity teams npi clinical_roles';
 
 /** The ID token claim that names the launch a token belongs to. */
 export const LAUNCH_ID_CLAIM = 'https://getvim.ai/launch_id';
@@ -29,6 +29,7 @@ const FIELDS: Field[] = [
   { key: 'system_instance_id', label: 'EHR instance ID', scope: 'system_identity' },
   { key: 'system_type', label: 'EHR system type', scope: 'system_identity' },
   { key: 'teams', label: 'Teams', scope: 'teams' },
+  { key: 'clinical_roles', label: 'Clinical roles', scope: 'clinical_roles' },
   { key: 'npi', label: 'NPI', scope: 'npi' },
   { key: 'npi_verification_status', label: 'NPI verification', scope: 'npi' },
 ];
@@ -38,6 +39,10 @@ function formatValue(key: string, value: unknown): string {
   if (key === 'teams' && Array.isArray(value)) {
     const names = value.map((team) => (team as { name?: unknown } | null)?.name).filter((name): name is string => typeof name === 'string');
     return names.length > 0 ? names.join(', ') : 'No teams';
+  }
+  if (key === 'clinical_roles' && Array.isArray(value)) {
+    const labels = value.map((role) => (role as { label?: unknown } | null)?.label).filter((label): label is string => typeof label === 'string');
+    return labels.length > 0 ? labels.join(', ') : 'No clinical roles';
   }
   return typeof value === 'string' ? value : JSON.stringify(value);
 }
