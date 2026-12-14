@@ -1958,12 +1958,17 @@ body:not(.light-mode) .xp-state-error { color: var(--color-error-light); }
   }
 }
 /* Settings page (rendered inside the Vim Console) */
+body.settings-page { background: var(--color-bg-primary); }
 .settings-muted { color: var(--color-text-muted); font-size: var(--text-sm); }
 .settings-ok { color: var(--color-success-text, var(--color-text-secondary)); font-size: var(--text-sm); font-weight: 600; }
 .settings-error { color: var(--color-error-text, var(--color-text-secondary)); font-size: var(--text-sm); font-weight: 600; }
 .settings-foot { display: flex; align-items: center; gap: var(--space-sm, 8px); margin-top: 4px; min-height: 32px; }
 .settings-hexrow { display: flex; gap: var(--space-sm, 8px); align-items: center; }
-.settings-hexrow input[type='color'] { width: 36px; height: 36px; padding: 0; border: 1px solid var(--color-border-medium); border-radius: var(--radius-md, 9px); background: none; cursor: pointer; }
+.settings-hexrow input[type='color'] { width: 36px; height: 36px; padding: 0; border: 1px solid var(--color-border-medium); border-radius: var(--radius-md, 9px); background: none; cursor: pointer; overflow: hidden; -webkit-appearance: none; appearance: none; }
+/* The colour fills the whole box: drop the browser's inner padding and swatch border. */
+.settings-hexrow input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+.settings-hexrow input[type='color']::-webkit-color-swatch { border: none; border-radius: 0; }
+.settings-hexrow input[type='color']::-moz-color-swatch { border: none; border-radius: 0; }
 .settings-hex { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--color-border-medium); border-radius: var(--radius-md, 9px); background: var(--color-bg-field, var(--color-bg-card)); color: var(--color-text-primary); }
 .settings-hex[aria-invalid='true'] { border-color: var(--color-error-text, currentColor); }
 .settings-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }

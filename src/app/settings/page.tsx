@@ -6,6 +6,9 @@ import { Notice } from '@/components/Notice';
 import { SettingsPreview } from '@/components/SettingsPreview';
 import { HEX_COLOR, parseAccountSettings, type AccountAccess, type AccountSettings } from '@/lib/account-settings';
 import type { SettingsSession } from '@/lib/settings-token';
+import { applyColorScheme } from '@/lib/color-scheme';
+import { getConfig } from '@/lib/client-config';
+import { CONSOLE_ORIGINS, consoleColorScheme } from '@/lib/settings-frame';
 
 /** Must match the Console's `SETTINGS_READY_MESSAGE` and `SETTINGS_ERROR_MESSAGE`. */
 const SETTINGS_READY_MESSAGE = 'vim-settings-ready';
@@ -146,6 +149,22 @@ export default function SettingsPage() {
     setColorText(hex);
     edit({ brandColor: hex });
   }
+
+  // The page sits on the Console's card: a plain page colour, in the Console's theme. The first
+  // paint takes it from the URL (vim_color_scheme); a later switch arrives as a message.
+  useEffect(() => {
+    document.body.classList.add('settings-page');
+    const consoleOrigins = CONSOLE_ORIGINS[getConfig().env];
+    const onMessage = (event: MessageEvent) => {
+      const scheme = consoleColorScheme(event, window.parent, consoleOrigins);
+      if (scheme) applyColorScheme(scheme);
+    };
+    window.addEventListener('message', onMessage);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      document.body.classList.remove('settings-page');
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;

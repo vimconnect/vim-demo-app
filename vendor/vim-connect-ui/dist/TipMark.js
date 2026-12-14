@@ -158,7 +158,7 @@ function plates(kind) {
  * `prefers-reduced-motion` a mark shows its settled colours and never moves. Decorative, so `aria-hidden`.
  */
 export function TipMark({ className, kind = 'tip' }) {
-    return (_jsxs(_Fragment, { children: [_jsx("span", { "aria-hidden": "true", "data-ui": "tip-mark", "data-kind": kind, className: cn('block size-[80px] shrink-0 [perspective:320px]', className), children: _jsx("span", { className: "relative block size-full [transform-style:preserve-3d] [transform:translateX(6px)_rotateX(-22deg)_rotateY(36deg)]", children: kind === 'tip'
+    return (_jsxs(_Fragment, { children: [_jsx("span", { "aria-hidden": "true", "data-ui": "tip-mark", "data-kind": kind, className: cn('block size-[80px] shrink-0 [perspective:320px]', className), children: _jsx("span", { className: "relative block size-full [transform-style:preserve-3d] [transform:translateX(-4px)_rotateX(-22deg)_rotateY(36deg)]", children: kind === 'tip'
                         ? Array.from({ length: SLABS }, (_, i) => (_jsx("span", { className: "vc-slab absolute left-[20px] top-[20px] size-[40px] rounded-[3px] border border-solid border-[rgba(255,255,255,0.75)] [backface-visibility:hidden] [background:var(--c)]", style: {
                                 '--i': i,
                                 '--c': slabColor(i),

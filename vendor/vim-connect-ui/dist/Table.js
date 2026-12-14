@@ -53,9 +53,10 @@ function alignClass(col) {
 }
 // A pinned cell needs its own opaque fill (it slides over the cells beneath it);
 // it follows the row's hover / selection tint by layering that tint over the card colour.
+// A row class that tints the row sets `--row-tint` so the pinned cell follows it too.
 const STICKY_CELL = [
     'sticky right-0 z-[1] self-stretch flex items-center',
-    '[background:var(--color-bg-primary)]',
+    '[background:linear-gradient(var(--row-tint,transparent),var(--row-tint,transparent)),var(--color-bg-primary)]',
     'group-aria-[current=true]:[background:linear-gradient(var(--color-cyan-08),var(--color-cyan-08)),var(--color-bg-primary)]',
     'group-hover:[background:linear-gradient(var(--color-cyan-15),var(--color-cyan-15)),var(--color-bg-primary)]',
 ].join(' ');
