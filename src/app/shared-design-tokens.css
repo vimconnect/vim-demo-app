@@ -14,6 +14,11 @@
      the extension sidepanel — and the compliance badges needed a fifth. Not a new
      colour: the same one those sites were already using by hand. */
   --color-brand-navy: #001C36;
+  /* Brand hues for illustrations (the Tip mark). A skin may remap --color-cyan / --color-blue /
+     --color-purple; these stay the brand colours. */
+  --color-brand-cyan: #6CCDEF;
+  --color-brand-blue: #10ABE4;
+  --color-brand-purple: #B0B5FF;
   --color-purple: #B0B5FF;
   --color-purple-dark: #7400B8;
   --color-magenta: #7400B8;

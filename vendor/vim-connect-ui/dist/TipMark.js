@@ -1,12 +1,16 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { cn } from './cn.js';
 const SLABS = 9;
-/** Front slab (0) cyan → blue at the middle → purple at the back, from the DS brand colours. */
+/** Brand hues from the illustration tokens; falls back to the accent tokens where a product does not define them. */
+const CYAN = 'var(--color-brand-cyan, var(--color-cyan))';
+const BLUE = 'var(--color-brand-blue, var(--color-blue))';
+const PURPLE = 'var(--color-brand-purple, var(--color-purple))';
+/** Front slab (0) cyan → blue at the middle → purple at the back. */
 function slabColor(i) {
     const t = i / (SLABS - 1);
     if (t <= 0.5)
-        return `color-mix(in srgb, var(--color-blue) ${Math.round(t * 200)}%, var(--color-cyan))`;
-    return `color-mix(in srgb, var(--color-purple) ${Math.round((t - 0.5) * 200)}%, var(--color-blue))`;
+        return `color-mix(in srgb, ${BLUE} ${Math.round(t * 200)}%, ${CYAN})`;
+    return `color-mix(in srgb, ${PURPLE} ${Math.round((t - 0.5) * 200)}%, ${BLUE})`;
 }
 /**
  * Keyframes for the slab swing and the step marks (ship with the component, like the Skeleton's). Every mark
@@ -80,11 +84,11 @@ export const TIP_MARK_KINDS = [
     'tasks',
 ];
 const TONE = {
-    cy: 'var(--color-cyan)',
-    cb: 'color-mix(in srgb, var(--color-blue) 50%, var(--color-cyan))',
-    bl: 'var(--color-blue)',
-    bp: 'color-mix(in srgb, var(--color-purple) 50%, var(--color-blue))',
-    pu: 'var(--color-purple)',
+    cy: CYAN,
+    cb: `color-mix(in srgb, ${BLUE} 50%, ${CYAN})`,
+    bl: BLUE,
+    bp: `color-mix(in srgb, ${PURPLE} 50%, ${BLUE})`,
+    pu: PURPLE,
 };
 /** Moves whose resting (reduced-motion) pose is not the plate's plain place, so the class carries it. */
 const POSE_CLASS = { fanL: 'vc-tm-fanL', fanR: 'vc-tm-fanR', pop: 'vc-tm-pop', lift: 'vc-tm-lift', span: 'vc-tm-span' };
@@ -115,21 +119,21 @@ function plates(kind) {
             return (_jsxs(_Fragment, { children: [_jsx(Plate, { x: 16, y: 16, w: 42, h: 48, tone: "pu", z: -4, children: _jsx(Glyph, { d: "M4 27H13L17 17L22 36L26 23H38", viewBox: "0 0 42 48", className: "vc-tm-draw" }) }), _jsx(Plate, { x: 50, y: 46, w: 16, h: 10, tone: "cy", z: 8, move: "plug", children: _jsx(Glyph, { d: "M-2 4H4M-2 10H4", viewBox: "0 0 16 14" }) })] }));
         case 'first-app':
             return (_jsx(_Fragment, { children: [
-                    [23, 23, 'cy', -14, -12, 20],
-                    [40, 23, 'cb', 14, -16, -14],
-                    [23, 40, 'bl', -16, 14, -10],
-                    [40, 40, 'pu', 12, 16, 24],
-                ].map(([x, y, tone, sx, sy, sz]) => (_jsx(Plate, { x: x, y: y, w: 15, h: 15, tone: tone, move: "asm", vars: { '--sx': `${sx}px`, '--sy': `${sy}px`, '--sz': `${sz}px` } }, `${x}-${y}`))) }));
+                    [19, 19, 'cy', -18, -15, 20],
+                    [41, 19, 'cb', 18, -20, -14],
+                    [19, 41, 'bl', -20, 18, -10],
+                    [41, 41, 'pu', 15, 20, 24],
+                ].map(([x, y, tone, sx, sy, sz]) => (_jsx(Plate, { x: x, y: y, w: 20, h: 20, tone: tone, move: "asm", vars: { '--sx': `${sx}px`, '--sy': `${sy}px`, '--sz': `${sz}px` } }, `${x}-${y}`))) }));
         case 'team':
             return (_jsx(_Fragment, { children: [
-                    [9, 30, 'pu', 0],
-                    [31, 24, 'cy', 0.35],
-                    [53.7, 30, 'bl', 0.7],
-                ].map(([x, y, tone, d]) => (_jsx(Plate, { x: x, y: y, w: 18, h: 26, tone: tone, move: "rise", d: d, children: _jsx(Glyph, { d: PERSON }) }, x))) }));
+                    [6, 26, 'pu', 0],
+                    [29, 18, 'cy', 0.35],
+                    [52, 26, 'bl', 0.7],
+                ].map(([x, y, tone, d]) => (_jsx(Plate, { x: x, y: y, w: 22, h: 32, tone: tone, move: "rise", d: d, children: _jsx(Glyph, { d: PERSON }) }, x))) }));
         case 'request':
             return (_jsxs(_Fragment, { children: [_jsx(Plate, { x: 14, y: 34, w: 52, h: 28, tone: "pu", z: -8, children: _jsx("span", { className: cn(RULE, 'bottom-[7px]') }) }), _jsx(Plate, { x: 22, y: 22, w: 36, h: 24, tone: "bl", z: 2, move: "slide", children: _jsx(Glyph, { d: "M5 7l13 9 13-9", viewBox: "0 0 36 24" }) }), _jsx(Plate, { x: 50, y: 44, w: 16, h: 16, tone: "cy", move: "pop", round: true, children: _jsx(Glyph, { d: CHECK }) })] }));
         case 'build':
-            return (_jsxs(_Fragment, { children: [_jsx(Plate, { x: 10, y: 44, w: 18, h: 18, tone: "cy", move: "rise", children: _jsx(Glyph, { d: "M9 8l-4 4 4 4M15 8l4 4-4 4" }) }), _jsx(Plate, { x: 30, y: 36, w: 18, h: 18, tone: "bl", move: "rise", d: 0.3, children: _jsx(Glyph, { d: CHECK }) }), _jsx(Plate, { x: 50, y: 28, w: 18, h: 18, tone: "pu", move: "hop", d: 0.6, children: _jsx(Glyph, { d: "M12 17V7M8 11l4-4 4 4" }) })] }));
+            return (_jsxs(_Fragment, { children: [_jsx(Plate, { x: 6, y: 44, w: 22, h: 22, tone: "cy", move: "rise", children: _jsx(Glyph, { d: "M9 8l-4 4 4 4M15 8l4 4-4 4" }) }), _jsx(Plate, { x: 29, y: 33, w: 22, h: 22, tone: "bl", move: "rise", d: 0.3, children: _jsx(Glyph, { d: CHECK }) }), _jsx(Plate, { x: 52, y: 22, w: 22, h: 22, tone: "pu", move: "hop", d: 0.6, children: _jsx(Glyph, { d: "M12 17V7M8 11l4-4 4 4" }) })] }));
         case 'users':
             return (_jsxs(_Fragment, { children: [_jsx(Plate, { x: 27, y: 20, w: 26, h: 36, tone: "pu", move: "fanR", children: _jsx(Glyph, { d: "M12 5l6 2.4v4.4c0 3.6-2.6 6-6 7.2-3.4-1.2-6-3.6-6-7.2V7.4z", viewBox: "0 0 24 34" }) }), _jsx(Plate, { x: 27, y: 20, w: 26, h: 36, tone: "bl", move: "fanL", children: _jsx(Glyph, { d: "M9 7a3 3 0 1 1 0 6a3 3 0 1 1 0-6zM11.2 12.2L18 19M15 16l2-2", viewBox: "0 0 24 34" }) }), _jsx(Plate, { x: 27, y: 20, w: 26, h: 36, tone: "cy", z: 6, children: _jsx(Glyph, { d: "M12 7.8a4.2 4.2 0 1 1 0 8.4a4.2 4.2 0 1 1 0-8.4zM4.5 27c0-5 3.4-8 7.5-8s7.5 3 7.5 8", viewBox: "0 0 24 34" }) })] }));
         case 'apps': {
@@ -158,7 +162,11 @@ function plates(kind) {
  * `prefers-reduced-motion` a mark shows its settled colours and never moves. Decorative, so `aria-hidden`.
  */
 export function TipMark({ className, kind = 'tip' }) {
-    return (_jsxs(_Fragment, { children: [_jsx("span", { "aria-hidden": "true", "data-ui": "tip-mark", "data-kind": kind, className: cn('block size-[80px] shrink-0 [perspective:320px]', className), children: _jsx("span", { className: "relative block size-full [transform-style:preserve-3d] [transform:translateX(-4px)_rotateX(-22deg)_rotateY(36deg)]", children: kind === 'tip'
+    return (_jsxs(_Fragment, { children: [_jsx("span", { "aria-hidden": "true", "data-ui": "tip-mark", "data-kind": kind, className: cn('block size-[80px] shrink-0 [perspective:320px]', className), children: _jsx("span", { className: cn('relative block size-full [transform-style:preserve-3d]', 
+                    // Slab stack and step plates use different stage offsets so each rests on the card padding.
+                    kind === 'tip'
+                        ? '[transform:translate(0,5px)_rotateX(-22deg)_rotateY(36deg)]'
+                        : '[transform:translateX(-4px)_rotateX(-22deg)_rotateY(36deg)]'), children: kind === 'tip'
                         ? Array.from({ length: SLABS }, (_, i) => (_jsx("span", { className: "vc-slab absolute left-[20px] top-[20px] size-[40px] rounded-[3px] border border-solid border-[rgba(255,255,255,0.75)] [backface-visibility:hidden] [background:var(--c)]", style: {
                                 '--i': i,
                                 '--c': slabColor(i),
