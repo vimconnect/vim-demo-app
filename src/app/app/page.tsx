@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { initVimSDK, type VimSDK, type AppManifest, type WorkflowEvent, type AppOpenStatus, type ContextKey, type ContextKeyEntityMap, type EventType, type PatientApi } from "@vimconnect/app-sdk";
 import { ErrorScreen } from "@/components/ErrorScreen";
 import { CapabilityAutoRunner } from "@/components/CapabilityAutoRunner";
-import { READ_ONLY_HINT, ReadOnlyBadge } from "@/components/ReadOnlyBadge";
+import { ReadOnlyBadge } from "@/components/ReadOnlyBadge";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { EventPreviewList } from "@/components/EventPreviewList";
@@ -57,7 +57,8 @@ import { Activity, ArrowDownToLine, ArrowUpFromLine, Bell, Cpu, PenLine, Radio, 
 import { formatManifestVersion } from "@/lib/manifest-version-label";
 import { DeviceAccessControls } from "@/components/DeviceAccessControls";
 import { brandThemeVars } from "@/lib/brand-theme";
-import { DEFAULT_ACCOUNT_SETTINGS, isWriteAllowed, parseAccountSettings, type AccountSettings } from "@/lib/account-settings";
+import { DEFAULT_ACCOUNT_SETTINGS, parseAccountSettings, readOnlyHint, type AccountSettings } from "@/lib/account-settings";
+import { fetchLaunchAccess, type LaunchAccess } from "@/lib/launch-access";
 import { InPageSearch } from "@/components/InPageSearch";
 import { entityLabel } from "@/lib/entity-label";
 import { groupUpdatesByEntity, parseUpdaterValue, setPath, type EntityBatch } from "@/lib/batch-updates";
@@ -252,8 +253,21 @@ function AppPageContent() {
       .catch(() => { if (!cancelled) setSettingsFailed(true); });
     return () => { cancelled = true; };
   }, [accountId]);
-  const readOnly = accountId !== null && !isWriteAllowed(accountSettings);
-  const writeOffHint = accountSettings ? READ_ONLY_HINT : settingsFailed ? "Couldn't load your clinic's settings, so actions stay off. Reload to try again." : "Checking your clinic's settings…";
+  // This user's access under the account's role and user rules. Writes stay off until it is known.
+  const [launchAccess, setLaunchAccess] = useState<LaunchAccess | "loading" | "failed">("loading");
+  const sessionContext = vimSDK?.sessionContext ?? null;
+  useEffect(() => {
+    if (!sessionContext || !accountId) return;
+    let cancelled = false;
+    setLaunchAccess("loading");
+    void fetchLaunchAccess(accountId, () => sessionContext.getIdToken()).then((result) => { if (!cancelled) setLaunchAccess(result ?? "failed"); });
+    return () => { cancelled = true; };
+  }, [sessionContext, accountId]);
+  const effectiveAccess = typeof launchAccess === "object" ? launchAccess : null;
+  const readOnly = accountId !== null && effectiveAccess?.access !== "all";
+  const writeOffHint = effectiveAccess ? readOnlyHint(effectiveAccess.reason)
+    : launchAccess === "failed" || settingsFailed ? "Couldn't load your clinic's settings, so actions stay off. Reload to try again."
+    : "Checking your clinic's settings…";
   // On <body>, where `body.light-mode` redeclares the same tokens; an account on the default color keeps the design system's own look.
   const brandColor = accountSettings && accountSettings.brandColor !== DEFAULT_ACCOUNT_SETTINGS.brandColor ? accountSettings.brandColor : null;
   useEffect(() => {
@@ -1263,7 +1277,7 @@ function AppPageContent() {
   /** True, after logging why, when the account's Read only setting turns writes off. */
   function blockedByReadOnly(): boolean {
     if (!readOnly) return false;
-    addLog(accountSettings ? "Read-only mode is on for this account (set in the app's Settings)" : "This account's settings have not loaded, so actions stay off", "error");
+    addLog(effectiveAccess ? `${readOnlyHint(effectiveAccess.reason)} (set in the app's Settings)` : launchAccess === "failed" ? "Couldn't load this account's settings, so actions stay off. Reload to try again" : "This account's settings have not loaded, so actions stay off", "error");
     return true;
   }
 
@@ -2237,7 +2251,7 @@ function AppPageContent() {
       <div id="demo-search-root" className="demo-container">
 
         <div className="demo-content">
-          {readOnly && accountSettings && <ReadOnlyBadge />}
+          {readOnly && effectiveAccess && <ReadOnlyBadge />}
           <OverviewCard
             ehr={vimSDK?.sessionContext?.ehrType ?? null}
             sdkVersion={manifest?.version || "unknown"}

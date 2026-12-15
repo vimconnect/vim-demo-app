@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getServerConfig } from '@/lib/config';
-import { AccountSettingsStore } from '@/lib/account-settings';
+import { AccountSettingsStore } from '@/lib/account-settings-store';
 import { issueSettingsSessionToken } from '@/lib/settings-session-token';
 import { SettingsTokenError, verifySettingsToken, type SettingsSession } from '@/lib/settings-token';
 

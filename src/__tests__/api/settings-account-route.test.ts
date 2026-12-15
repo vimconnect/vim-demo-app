@@ -4,7 +4,7 @@ import { NextRequest } from 'next/server';
 vi.mock('@/lib/config', () => ({ getServerConfig: () => ({ clientSecret: 'test-secret' }) }));
 
 import { GET, PUT } from '@/app/api/settings/account/route';
-import { AccountSettingsStore } from '@/lib/account-settings';
+import { AccountSettingsStore } from '@/lib/account-settings-store';
 import { issueSettingsSessionToken } from '@/lib/settings-session-token';
 
 function put(body: unknown, token?: string) {
@@ -44,5 +44,15 @@ describe('GET /api/settings/account', () => {
     AccountSettingsStore.update('acc-get', { brandColor: '#112233' });
     const res = await GET(new NextRequest('http://localhost/api/settings/account?accountId=acc-get'));
     expect(await res.json()).toMatchObject({ brandColor: '#112233' });
+  });
+});
+
+describe('GET /api/settings/account with rules saved', () => {
+  it('returns the brand color and default only, never the rules', async () => {
+    const token = issueSettingsSessionToken('acc-rules', 'test-secret');
+    await put({ roleAccess: { physician: 'all' }, userAccess: { u1: 'read-only' } }, token);
+    const res = await GET(new NextRequest('http://localhost/api/settings/account?accountId=acc-rules'));
+    expect(await res.json()).toEqual({ brandColor: '#2ba8e0', access: 'all' });
+    expect(AccountSettingsStore.get('acc-rules').userAccess).toEqual({ u1: 'read-only' });
   });
 });

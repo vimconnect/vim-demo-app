@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AccountSettingsStore, DEFAULT_ACCOUNT_SETTINGS, parseAccountSettings, parseAccountSettingsChange } from '@/lib/account-settings';
+import { DEFAULT_ACCOUNT_SETTINGS, parseAccountSettings, parseAccountSettingsChange } from '@/lib/account-settings';
+import { AccountSettingsStore } from '@/lib/account-settings-store';
 import { accountOfSettingsSessionToken, issueSettingsSessionToken } from '@/lib/settings-session-token';
 
 describe('parseAccountSettings', () => {
