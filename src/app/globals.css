@@ -1976,6 +1976,12 @@ body.settings-page { background: var(--color-bg-primary); }
 /* CardHeader keeps its shared --space-lg gap below it; the body rows sit 8px apart. */
 .settings-card-body { display: grid; gap: 8px; }
 .settings-card-body > p { margin: 0; }
+.settings-subhead { font-weight: var(--font-semibold); font-size: var(--text-sm); color: var(--color-text-primary); }
+.settings-rules-accordion { margin-top: var(--space-xs); }
+.settings-rules { display: grid; gap: var(--space-sm); }
+.settings-rules-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.settings-rules-toolbar > :first-child { flex: 1 1 200px; }
+.settings-rules-foot { font-size: var(--text-xs); }
 .settings-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md, 16px); align-items: start; padding: 0; }
 @media (max-width: 600px) { .settings-layout { grid-template-columns: minmax(0, 1fr); } }
 .settings-layout > :last-child { position: sticky; top: var(--space-md, 16px); }

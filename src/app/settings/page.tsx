@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Card, CardHeader, RadioGroup, SaveStatusIndicator } from '@vim-connect/ui';
 import { Notice } from '@/components/Notice';
+import { AccessRules, type MembersState } from '@/components/AccessRules';
 import { SettingsPreview } from '@/components/SettingsPreview';
-import { HEX_COLOR, parseAccountSettings, type AccountAccess, type AccountSettings } from '@/lib/account-settings';
+import { HEX_COLOR, parseAccountSettings, type AccountAccess, type AccountSettings, type RoleAccessRules, type UserAccessRules } from '@/lib/account-settings';
+import { combinedSaveStatus, withRule } from '@/lib/access-rules-view';
+import { parseMembersResponse } from '@/lib/installation-members';
 import type { SettingsSession } from '@/lib/settings-token';
 import { applyColorScheme } from '@/lib/color-scheme';
 import { getConfig } from '@/lib/client-config';
@@ -38,7 +41,7 @@ function parentOrigin(): string | null {
   }
 }
 
-type SettingKey = 'brandColor' | 'access';
+type SettingKey = 'brandColor' | 'access' | 'roleAccess' | 'userAccess';
 
 const TYPING_DELAY_MS = 800;
 /** The color picker fires on every step of a drag. */
@@ -122,6 +125,30 @@ export default function SettingsPage() {
 
   const colorSave = useAutosave<string>((value, { keepalive }) => put('brandColor', value, keepalive));
   const accessSave = useAutosave<AccountAccess>((value, { keepalive }) => put('access', value, keepalive));
+  const roleSave = useAutosave<RoleAccessRules>((value, { keepalive }) => put('roleAccess', value, keepalive));
+  const userSave = useAutosave<UserAccessRules>((value, { keepalive }) => put('userAccess', value, keepalive));
+  const permissionsStatus = combinedSaveStatus([accessSave.status, roleSave.status, userSave.status]);
+  const [members, setMembers] = useState<MembersState>({ status: 'loading' });
+
+  function retryPermissions() {
+    accessSave.retry();
+    roleSave.retry();
+    userSave.retry();
+  }
+
+  function setRoleRule(ruleKey: string, value: string) {
+    if (!draft) return;
+    const roleAccess = withRule(draft.roleAccess, ruleKey, value);
+    setDraft({ ...draft, roleAccess });
+    roleSave.schedule(roleAccess);
+  }
+
+  function setUserRule(userId: string, value: string) {
+    if (!draft) return;
+    const userAccess = withRule(draft.userAccess, userId, value);
+    setDraft({ ...draft, userAccess });
+    userSave.schedule(userAccess);
+  }
 
   function typeColor(text: string) {
     const value = text.startsWith('#') ? text : `#${text}`;
@@ -172,6 +199,13 @@ export default function SettingsPage() {
       setState(next);
       if (next.status === 'verified') {
         sessionToken.current = next.sessionToken;
+        fetch('/api/settings/members', { headers: { Authorization: `Bearer ${next.sessionToken}` } })
+          .then(async (res) => {
+            if (!mounted) return;
+            if (!res.ok) return setMembers({ status: 'unavailable' });
+            setMembers({ status: 'ok', ...parseMembersResponse(await res.json()) });
+          })
+          .catch(() => { if (mounted) setMembers({ status: 'unavailable' }); });
         setDraft(next.saved);
         setColorText(next.saved.brandColor);
       }
@@ -218,17 +252,19 @@ export default function SettingsPage() {
             <CardHeader
               title="User permissions"
               hint="What your users can do in the demo app."
-              actions={<SaveStatusIndicator status={accessSave.status} onRetry={accessSave.retry} />}
+              actions={<SaveStatusIndicator status={permissionsStatus} onRetry={retryPermissions} />}
             />
             <div className="settings-card-body">
+            <p className="settings-subhead">Default for everyone</p>
             <RadioGroup
               variant="card"
-              aria-label="User permissions"
+              aria-label="Default for everyone"
               options={ACCESS_OPTIONS}
               value={draft.access}
               onChange={pickAccess}
               columns="1fr"
             />
+            <AccessRules settings={draft} members={members} onRoleRule={setRoleRule} onUserRule={setUserRule} />
             </div>
           </Card>
           </div>

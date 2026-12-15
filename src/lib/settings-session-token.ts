@@ -13,6 +13,12 @@ export function issueSettingsSessionToken(accountId: string, secret: string, now
 }
 
 /** The account the token was issued for, or null when it is malformed, forged or expired. */
+/** The account of the settings session named in `request`'s `Authorization: Bearer` header, or null. */
+export function accountOfSettingsRequest(request: Request, secret: string): string | null {
+  const token = request.headers.get('authorization')?.replace(/^Bearer /, '') ?? '';
+  return accountOfSettingsSessionToken(token, secret);
+}
+
 export function accountOfSettingsSessionToken(token: string, secret: string, now = Math.floor(Date.now() / 1000)): string | null {
   const [account, exp, signature, ...rest] = token.split('.');
   if (!account || !exp || !signature || rest.length > 0) return null;
