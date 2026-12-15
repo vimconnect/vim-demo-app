@@ -6,9 +6,11 @@
  *  `packages/ui/src/tooltipShared.tsx`), or the bubble renders unstyled. */
 export const TOOLTIP_BUBBLE_CLASS = [
     'fixed z-[var(--z-tooltip,3000)] pointer-events-none',
-    'px-[var(--space-md)] py-[var(--space-sm)] rounded-[var(--radius-md)]',
-    '[background:var(--color-bg-primary)] [color:var(--color-text-primary)]',
-    'border border-solid [border-color:var(--color-border-medium)] [box-shadow:var(--shadow-card-hover-tight)]',
+    // 1px less on top than below, so the letters sit optically centred.
+    'px-[var(--space-md)] pt-[calc(var(--space-sm)_-_1px)] pb-[calc(var(--space-sm)_+_1px)] rounded-[var(--radius-md)]',
+    // Fallbacks for a token sheet without the tooltip tokens.
+    '[background:var(--color-tooltip-bg,var(--color-bg-primary))] [color:var(--color-tooltip-text,var(--color-text-primary))]',
+    'border border-solid [border-color:var(--color-tooltip-bg,var(--color-border-medium))] [box-shadow:var(--shadow-tooltip,var(--shadow-card-hover-tight))]',
     '[font-family:var(--font-sans)] text-[length:var(--text-sm)] leading-[1.4]',
 ].join(' ');
 export const VIEWPORT_MARGIN = 4;
