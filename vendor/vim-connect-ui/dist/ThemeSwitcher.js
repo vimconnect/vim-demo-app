@@ -150,6 +150,9 @@ function SegmentedThemeSwitcher({ value, onChange, systemTheme, ariaLabel, expan
         setPicked(next);
     };
     const onKeyDown = (e) => {
+        // A modified arrow is the browser's (Alt+Left is Back), not a theme pick.
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)
+            return;
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
         if (!step)
             return;
@@ -163,7 +166,10 @@ function SegmentedThemeSwitcher({ value, onChange, systemTheme, ariaLabel, expan
         const Icon = option.icon;
         const isSelected = option.value === value;
         const isPicked = picked === option.value;
-        return (_jsx("button", { "data-ui": "segmented-control-button", type: "button", role: "radio", "aria-checked": isSelected, "aria-label": option.ariaLabel, "data-value": option.value, tabIndex: isSelected ? 0 : -1, onClick: () => pick(option.value), onAnimationEnd: () => setPicked(null), onMouseEnter: () => setHoveredValue(option.value), onMouseLeave: () => setHoveredValue(null), onFocus: () => setHoveredValue(option.value), className: cn(OPTION, `segmented-control__option--motion-${option.iconMotion}`, isSelected && (selectedPaint ? OPTION_SELECTED : OPTION_SELECTED_REST), isPicked && cn('segmented-control__option--picked', MOTION[option.iconMotion])), children: _jsx(Icon, { "aria-hidden": "true" }) }, option.value));
+        return (_jsx("button", { "data-ui": "segmented-control-button", type: "button", role: "radio", "aria-checked": isSelected, "aria-label": option.ariaLabel, "data-value": option.value, tabIndex: isSelected ? 0 : -1, onClick: () => pick(option.value), onAnimationEnd: () => setPicked(null), 
+            // Keep the last hovered option across the track's gaps; clear only when the
+            // pointer leaves the radiogroup (group onMouseLeave).
+            onMouseEnter: () => setHoveredValue(option.value), onFocus: () => setHoveredValue(option.value), className: cn(OPTION, `segmented-control__option--motion-${option.iconMotion}`, isSelected && (selectedPaint ? OPTION_SELECTED : OPTION_SELECTED_REST), isPicked && cn('segmented-control__option--picked', MOTION[option.iconMotion])), children: _jsx(Icon, { "aria-hidden": "true" }) }, option.value));
     };
     if (expanded) {
         return (_jsxs("div", { ref: groupRef, "data-theme-switcher": "segmented", "data-expanded": "", "data-open": "", role: "radiogroup", "aria-label": ariaLabel, className: cn('relative shrink-0', TRACK_OPEN, className), onMouseEnter: () => setHovered(true), onMouseLeave: () => {
