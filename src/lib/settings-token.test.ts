@@ -27,8 +27,8 @@ function baseClaims(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function makeToken(claims: Record<string, unknown>, { alg = 'RS256', key = privateKey, kid = 'k1' } = {}) {
-  const head = b64({ alg, kid });
+function makeToken(claims: Record<string, unknown>, { alg = 'RS256', key = privateKey, kid = 'k1' }: { alg?: string; key?: KeyObject; kid?: string | null } = {}) {
+  const head = b64({ alg, kid: kid ?? undefined });
   const body = b64(claims);
   const signature = sign('RSA-SHA256', Buffer.from(`${head}.${body}`), key).toString('base64url');
   return `${head}.${body}.${signature}`;
@@ -60,6 +60,8 @@ describe('verifySettingsToken', () => {
     ['a malformed token', () => 'not.a.jwt.at.all', 'Malformed token'],
     ['a non-RS256 algorithm', () => makeToken(baseClaims(), { alg: 'HS256' }), 'Unexpected algorithm'],
     ['a bad signature', () => makeToken(baseClaims(), { key: otherKey }), 'Bad signature'],
+    ['a missing signing key ID', () => makeToken(baseClaims(), { kid: null }), 'Missing signing key ID'],
+    ['a blank signing key ID', () => makeToken(baseClaims(), { kid: ' ' }), 'Missing signing key ID'],
     ['an unknown signing key', () => makeToken(baseClaims(), { kid: 'nope' }), 'Unknown signing key'],
     ['an expired token', () => makeToken(baseClaims({ exp: NOW - 1 })), 'Token expired'],
     ['a token with no expiry', () => makeToken(baseClaims({ exp: undefined })), 'Token expired'],

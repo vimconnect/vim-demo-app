@@ -31,7 +31,7 @@ let lastFetchAt = 0;
 
 let cachedKeys: { url: string; keys: Array<JsonWebKey & { kid?: string }> } | null = null;
 
-async function signingKey(jwksUrl: string, kid: string | undefined) {
+async function signingKey(jwksUrl: string, kid: string) {
   const find = () => cachedKeys?.url === jwksUrl ? cachedKeys.keys.find((k) => k.kid === kid) : undefined;
   if (!find() && (cachedKeys?.url !== jwksUrl || Date.now() - lastFetchAt >= JWKS_REFETCH_COOLDOWN_MS)) {
     lastFetchAt = Date.now();
@@ -71,6 +71,7 @@ export async function verifySettingsToken(token: string, { jwksUrl, clientId, is
   const header = decodePart<JwtHeader>(headerPart);
   if (header.alg !== 'RS256') throw new SettingsTokenError('Unexpected algorithm');
 
+  if (typeof header.kid !== 'string' || !header.kid.trim()) throw new SettingsTokenError('Missing signing key ID');
   const key = await signingKey(jwksUrl, header.kid);
   const signedOk = verify('RSA-SHA256', Buffer.from(`${headerPart}.${payloadPart}`), key, Buffer.from(signaturePart, 'base64url'));
   if (!signedOk) throw new SettingsTokenError('Bad signature');
