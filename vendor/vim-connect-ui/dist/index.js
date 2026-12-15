@@ -118,3 +118,7 @@ export { SideNav, SideNavScope, SideNavItem, SideNavGroup, SideNavFooterItem, us
 export { TopBar } from './TopBar.js';
 export { Banner } from './Banner.js';
 export { CountryFlag, useCountryFlagResolver } from './CountryFlag.js';
+export { PermissionChip, PermissionChips } from './PermissionChips.js';
+export { InitiatedByTag } from './InitiatedByTag.js';
+export { WaitingMark } from './WaitingMark.js';
+export { MoreAppsTile } from './MoreAppsTile.js';
