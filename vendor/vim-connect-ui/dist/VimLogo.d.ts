@@ -1,5 +1,5 @@
 import React from 'react';
-export type VimLogoVariant = 'wordmark' | 'heart' | 'connect' | 'connect-icon' | 'console' | 'console-icon' | 'hub' | 'practice-os' | 'control-tower' | 'brain' | 'sandbox-ehr' | 'care-collaboration' | 'care-insights' | 'cde' | 'vim-direct' | 'marketplace' | 'scribe';
+export type VimLogoVariant = 'wordmark' | 'heart' | 'connect' | 'connect-icon' | 'console' | 'console-icon' | 'hub' | 'practice-os' | 'control-tower' | 'brain' | 'sandbox-ehr' | 'markup' | 'care-collaboration' | 'care-insights' | 'cde' | 'vim-direct' | 'marketplace' | 'scribe';
 export type VimLogoMotion = 'breathe' | 'pulse' | 'radar' | 'reveal' | 'transmit' | 'think';
 export interface VimLogoProps extends Omit<React.SVGProps<SVGSVGElement>, 'children'> {
     /**
@@ -7,7 +7,7 @@ export interface VimLogoProps extends Omit<React.SVGProps<SVGSVGElement>, 'child
      * `connect` the Vim Connect product lockup and `connect-icon` its mark alone (the side panel header); `console` the Console lockup (icon + "Console") and
      * `console-icon` its icon;
      * `hub` the extension's outlined mark (hub launcher); `practice-os`, `control-tower`, `brain`,
-     * `sandbox-ehr` the product marks; `care-collaboration`, `care-insights`, `cde`, `vim-direct`,
+     * `sandbox-ehr`, `markup` the product marks; `care-collaboration`, `care-insights`, `cde`, `vim-direct`,
      * `marketplace`, `scribe` the 32px solution icons (line art in `currentColor`).
      */
     variant?: VimLogoVariant;
@@ -15,6 +15,7 @@ export interface VimLogoProps extends Omit<React.SVGProps<SVGSVGElement>, 'child
      * `wordmark`: `color` (2-tone cyan, light backgrounds) or `white` (dark backgrounds).
      * `heart`: `cyan` (default) or `navy` (emphasis on light).
      * `hub`: `color` (default, the cyan-to-lavender gradient), `navy` (light) or `white` (dark).
+     * `markup` ignores `tone` and keeps its own colours on light and dark.
      * Ignored by the rest: product words, the Practice OS ring, Control Tower and the solution icons
      * take `currentColor`
      * (the text colour by default; set `color` to change it).
@@ -34,7 +35,7 @@ export interface VimLogoProps extends Omit<React.SVGProps<SVGSVGElement>, 'child
      */
     motion?: VimLogoMotion;
     /**
-     * Product marks only (`practice-os`, `control-tower`, `brain`, `sandbox-ehr`, `hub`): set the
+     * Product marks only (`practice-os`, `control-tower`, `brain`, `sandbox-ehr`, `markup`, `hub`): set the
      * product's name beside the mark, as its own header does. The text scales with `width`.
      */
     label?: boolean;
