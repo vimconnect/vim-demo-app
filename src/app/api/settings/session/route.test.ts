@@ -52,6 +52,25 @@ describe('POST /api/settings/session', () => {
     expect(body.settings).toBeDefined();
   });
 
+  it.each([
+    { issuer: undefined, optIn: undefined, expectedIssuer: 'https://connect.getvim.ai', allowMlDsa65: false },
+    { issuer: 'https://issuer.example.com', optIn: 'true', expectedIssuer: 'https://issuer.example.com', allowMlDsa65: true },
+  ])('passes the configured verifier options (ML-DSA-65 enabled: $allowMlDsa65)', async ({
+    issuer, optIn, expectedIssuer, allowMlDsa65,
+  }) => {
+    vi.stubEnv('VIM_TOKEN_ISSUER', issuer);
+    vi.stubEnv('APP_AUTH_ALLOW_ML_DSA_65', optIn);
+    verifySettingsToken.mockResolvedValue(SESSION);
+
+    expect((await post({ idToken: 'real-token' })).status).toBe(200);
+    expect(verifySettingsToken).toHaveBeenCalledWith('real-token', {
+      jwksUrl: 'https://vim.example.com/app-auth/.well-known/jwks.json',
+      clientId: 'client-1',
+      issuer: expectedIssuer,
+      allowMlDsa65,
+    });
+  });
+
   it('accepts the mock token only with the flag on, outside production', async () => {
     verifySettingsToken.mockRejectedValue(new SettingsTokenError('bad signature'));
 

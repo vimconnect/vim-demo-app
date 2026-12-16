@@ -33,9 +33,10 @@ export async function POST(request: NextRequest) {
 
   try {
     const session = await verifySettingsToken(idToken, {
-      jwksUrl: `${vimBackendUrl}/app-auth/.well-known/jwks.json`,
+      jwksUrl: new URL('/app-auth/.well-known/jwks.json', vimBackendUrl).href,
       clientId,
-      issuer: process.env.VIM_TOKEN_ISSUER || undefined,
+      issuer: process.env.VIM_TOKEN_ISSUER || 'https://connect.getvim.ai',
+      allowMlDsa65: process.env.APP_AUTH_ALLOW_ML_DSA_65 === 'true',
     });
     return await answer(session);
   } catch (error) {

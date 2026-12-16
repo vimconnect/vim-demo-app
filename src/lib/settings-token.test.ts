@@ -1,3 +1,4 @@
+import { exportJWK, generateKeyPair, SignJWT } from 'jose';
 import { generateKeyPairSync, sign, type KeyObject } from 'crypto';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setSettingsDbForTests, type Queryable } from './settings-db';
@@ -58,16 +59,16 @@ describe('verifySettingsToken', () => {
   });
 
   const rejects: Array<[string, () => string, string]> = [
-    ['a malformed token', () => 'not.a.jwt.at.all', 'Malformed token'],
-    ['a non-RS256 algorithm', () => makeToken(baseClaims(), { alg: 'HS256' }), 'Unexpected algorithm'],
-    ['a bad signature', () => makeToken(baseClaims(), { key: otherKey }), 'Bad signature'],
-    ['a missing signing key ID', () => makeToken(baseClaims(), { kid: null }), 'Missing signing key ID'],
-    ['a blank signing key ID', () => makeToken(baseClaims(), { kid: ' ' }), 'Missing signing key ID'],
-    ['an unknown signing key', () => makeToken(baseClaims(), { kid: 'nope' }), 'Unknown signing key'],
-    ['an expired token', () => makeToken(baseClaims({ exp: NOW - 1 })), 'Token expired'],
-    ['a token with no expiry', () => makeToken(baseClaims({ exp: undefined })), 'Token expired'],
-    ['another issuer', () => makeToken(baseClaims({ iss: 'https://evil.example.com' })), 'Wrong issuer'],
-    ['another audience', () => makeToken(baseClaims({ aud: 'client-2' })), 'Token is for another app'],
+    ['a malformed token', () => 'not.a.jwt.at.all', 'Invalid settings token'],
+    ['a non-RS256 algorithm', () => makeToken(baseClaims(), { alg: 'HS256' }), 'Invalid settings token'],
+    ['a bad signature', () => makeToken(baseClaims(), { key: otherKey }), 'Invalid settings token'],
+    ['a missing signing key ID', () => makeToken(baseClaims(), { kid: null }), 'Invalid settings token'],
+    ['a blank signing key ID', () => makeToken(baseClaims(), { kid: ' ' }), 'Invalid settings token'],
+    ['an unknown signing key', () => makeToken(baseClaims(), { kid: 'nope' }), 'Invalid settings token'],
+    ['an expired token', () => makeToken(baseClaims({ exp: NOW - 1 })), 'Invalid settings token'],
+    ['a token with no expiry', () => makeToken(baseClaims({ exp: undefined })), 'Invalid settings token'],
+    ['another issuer', () => makeToken(baseClaims({ iss: 'https://evil.example.com' })), 'Invalid settings token'],
+    ['another audience', () => makeToken(baseClaims({ aud: 'client-2' })), 'Invalid settings token'],
     ['a non-settings launch type', () => makeToken(baseClaims({ [`${NS}/launch_type`]: 'app' })), 'Not a settings token'],
     ['a missing jti', () => makeToken(baseClaims({ jti: undefined })), 'Token already used'],
     ['missing claims', () => makeToken(baseClaims({ [`${NS}/account_id`]: undefined })), 'Missing claims'],
@@ -77,6 +78,20 @@ describe('verifySettingsToken', () => {
     const error = await verifySettingsToken(build(), options).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(SettingsTokenError);
     expect((error as Error).message).toBe(message);
+  });
+
+  it('opens one settings session from an enabled ML-DSA-65 key', async () => {
+    const alg = 'ML-DSA-65';
+    const kid = 'ml-dsa-settings';
+    const { publicKey, privateKey } = await generateKeyPair(alg);
+    const jwksUrl = 'https://ml-dsa.vim.example.com/app-auth/.well-known/jwks.json';
+    const token = await new SignJWT(baseClaims()).setProtectedHeader({ alg, kid }).sign(privateKey);
+    const mixedKeys = [jwk, { ...await exportJWK(publicKey), alg, kid }];
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ keys: mixedKeys })));
+    await expect(verifySettingsToken(token, { ...options, jwksUrl })).rejects.toThrow('Invalid settings token');
+    const enabled = { ...options, jwksUrl, allowMlDsa65: true };
+    await expect(verifySettingsToken(token, enabled)).resolves.toMatchObject({ userId: 'u1' });
+    await expect(verifySettingsToken(token, enabled)).rejects.toThrow('Token already used');
   });
 
   it('refuses a second use of the same token', async () => {
