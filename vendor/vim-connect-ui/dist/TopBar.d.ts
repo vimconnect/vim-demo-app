@@ -16,8 +16,9 @@ export interface TopBarProps extends React.HTMLAttributes<HTMLElement> {
  * size container named `topbar`, so what's in it can drop detail as the bar narrows: an Account Menu chip
  * hides its muted detail under 680px of bar and its text under 520px, leaving avatar and chevron.
  * `accountSwitcher` goes first, in its own zone up to a full-height `--color-border-light` hairline
- * (DS → App shell, top bar layout).
+ * (DS → App shell, top bar layout). While its `AppShell` shows the side nav as a drawer, a menu
+ * button that opens it comes first, and the bar's side padding is `--space-md`.
  *
- * Hooks: `data-ui="top-bar"`, `top-bar-account`, `top-bar-account-slot`, `top-bar-actions`.
+ * Hooks: `data-ui="top-bar"`, `top-bar-menu`, `top-bar-account`, `top-bar-account-slot`, `top-bar-actions`.
  */
 export declare function TopBar({ actions, accountSwitcher, className, children, ...rest }: TopBarProps): React.JSX.Element;
