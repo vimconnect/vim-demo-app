@@ -127,6 +127,7 @@ export { ACTION_MENU_DIVIDER } from './actionMenuShared.js';
 export type { ActionMenuProps, ActionMenuItem, ActionMenuEntry } from './ActionMenu.js';
 export { PatientHeader, patientDetails, patientSex, patientInitials, formatPatientAddress } from './PatientHeader.js';
 export type { PatientHeaderProps, PatientAddress } from './PatientHeader.js';
+export { droppedAddressWidth, DROPPED_ADDRESS_WIDTH_ATTRIBUTE } from './patientHeaderLayout.js';
 export { patientDisplayOf, patientDisplayName } from '@vim-connect/runtime-types/patient-display';
 export type { PatientDisplay, PatientDisplayAddress } from '@vim-connect/runtime-types/patient-display';
 export { HubNotification } from './HubNotification.js';

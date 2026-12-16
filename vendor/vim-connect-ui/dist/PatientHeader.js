@@ -4,6 +4,7 @@ import { ageInYears, calendarDateOfBirth, formatDateOfBirth } from '@vim-connect
 import { cn } from './cn.js';
 import { TruncatedText } from './TruncatedText.js';
 import { InlineRow } from './PatientHeaderInlineRow.js';
+import { NAME_TEXT_CLASS } from './patientHeaderLayout.js';
 /** Longer than any date an EHR renders: a scraping accident must not stretch the header. */
 const MAX_UNREAD_DOB_LENGTH = 32;
 /** Longer than any compact address: a scraping accident must not stretch the header. */
@@ -121,7 +122,7 @@ export function PatientHeader({ name, dateOfBirth, sex, address, details, aside,
             : '[color:var(--color-text-secondary)]', s.tile), children: initials || _jsx(User, {}) }));
     // The name ellipsizes in every size; cut off, it shows the whole name on hover and focus.
     const nameText = cn('leading-[1.2] [font-weight:var(--font-semibold)]', s.name);
-    const nameEl = (_jsx(TruncatedText, { text: shownName, className: "truncate rounded-[var(--radius-sm)] outline-none focus-visible:[box-shadow:var(--shadow-focus)]" }));
+    const nameEl = (_jsx(TruncatedText, { text: shownName, className: NAME_TEXT_CLASS }));
     const asideSlot = aside && _jsx("div", { className: "flex shrink-0 items-center gap-[var(--space-sm)]", children: aside });
     if (inline) {
         return (_jsxs("div", { "data-ui": "patient-header", "data-size": "inline", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsx(InlineRow, { Name: Name, nameClassName: nameText, nameEl: nameEl, shownName: shownName, facts: inlineFacts(dateOfBirth, sex, today), place: place, metaClassName: cn('leading-[1.4] [color:var(--color-text-secondary)]', s.meta), addressClassName: s.address }), asideSlot] }));
