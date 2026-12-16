@@ -10,9 +10,12 @@ import { type VariantProps } from 'class-variance-authority';
  * pointer moves over; `none` for plain containers.
  *
  * `CardHeader` is the one header recipe (DS plugin 1.0.16 / 1.0.21): an
- * optional 28px icon badge + `h3` title 8px apart, an optional 11px muted
- * hint, and actions on the right — always inside the card, never floating
- * above it.
+ * optional 28px icon badge + `h3` title 8px apart, an optional 11px uppercase
+ * eyebrow above the title, an optional 11px muted hint, and actions on the
+ * right — always inside the card, never floating above it. At the default
+ * size, when the header is narrower than 480px the actions wrap below the
+ * title if the two don't fit on one line; `compact` never wraps and ignores
+ * `eyebrow`.
  *
  * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens
  * only and no `!` important marker.
@@ -57,6 +60,8 @@ export interface CardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
     icon?: React.ReactNode;
     /** One 11px muted line under the title. */
     hint?: React.ReactNode;
+    /** One 11px uppercase muted label above the title: what kind of thing the title names. Default size only; `compact` ignores it. */
+    eyebrow?: React.ReactNode;
     /** Right side of the row: a count, a search, a "Show all" link, buttons. */
     actions?: React.ReactNode;
     /** `compact`: for cards in a narrow side panel: a 14px title (`--text-lg`, default 16px) and the
@@ -64,5 +69,5 @@ export interface CardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
     size?: 'default' | 'compact';
 }
 export declare const CARD_TITLE_CLASSES = "m-0 [font-family:var(--font-sans)] [font-weight:var(--font-semibold)] leading-[1.3] [color:var(--color-text-primary)] text-[length:var(--text-xl)]";
-export declare function CardHeader({ title, icon, hint, actions, size, className, ...rest }: CardHeaderProps): React.JSX.Element;
+export declare function CardHeader({ title, icon, hint, eyebrow, actions, size, className, ...rest }: CardHeaderProps): React.JSX.Element;
 export { cardVariants };
