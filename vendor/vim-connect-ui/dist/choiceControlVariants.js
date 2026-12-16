@@ -22,6 +22,10 @@ export const choiceControlVariants = cva([
                 'checked:after:[border-color:var(--color-text-primary)]',
                 'checked:after:border-t-0 checked:after:border-l-0 checked:after:border-r-[2px] checked:after:border-b-[2px]',
                 'checked:after:rotate-45',
+                // Partly checked (vim-ai DS 1.0.178): an 8×2px ink dash, centred; it wins over the checkmark.
+                "indeterminate:after:content-[''] indeterminate:after:absolute indeterminate:after:left-[3px] indeterminate:after:top-[6px]",
+                'indeterminate:after:w-[8px] indeterminate:after:h-[2px] indeterminate:after:rotate-0',
+                'indeterminate:after:border-0 indeterminate:after:rounded-[1px] indeterminate:after:[background:var(--color-text-primary)]',
             ].join(' '),
             radio: [
                 'rounded-full',
