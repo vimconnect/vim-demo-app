@@ -1,9 +1,9 @@
-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { User } from 'lucide-react';
 import { ageInYears, calendarDateOfBirth, formatDateOfBirth } from '@vim-connect/runtime-types/date-of-birth';
 import { cn } from './cn.js';
-import { Tooltip } from './Tooltip.js';
 import { TruncatedText } from './TruncatedText.js';
+import { InlineRow } from './PatientHeaderInlineRow.js';
 /** Longer than any date an EHR renders: a scraping accident must not stretch the header. */
 const MAX_UNREAD_DOB_LENGTH = 32;
 /** Longer than any compact address: a scraping accident must not stretch the header. */
@@ -90,7 +90,7 @@ const SIZE = {
         address: 'text-[length:var(--text-xs)]',
     },
 };
-/** The inline row's facts: "N yrs" with the date of birth behind it, and the sex letter with its word. */
+/** The inline row's facts: "N yrs", the date of birth, and the sex letter with its word. */
 function inlineFacts(dateOfBirth, sex, today) {
     const { born, age } = birthFacts(dateOfBirth, today);
     const known = patientSex(sex);
@@ -101,13 +101,6 @@ function inlineFacts(dateOfBirth, sex, today) {
         sexShort: known === 'unknown' ? sexWord : SEX[known].letter,
         sexWord,
     };
-}
-/**
- * A fact in the inline row with its full form on hover and focus. Screen readers get the full
- * form as text (the short one is hidden from them): `aria-label` on a role-less span isn't read.
- */
-function Fact({ short, full, className }) {
-    return (_jsx(Tooltip, { label: full, children: _jsxs("span", { tabIndex: 0, className: cn('shrink-0 rounded-[var(--radius-sm)] outline-none focus-visible:[box-shadow:var(--shadow-focus)]', className), children: [_jsx("span", { "aria-hidden": "true", children: short }), _jsx("span", { className: "sr-only", children: full })] }) }));
 }
 /**
  * Patient Header (DS → Patient Header): who the screen is about — the person glyph (initials
@@ -131,9 +124,7 @@ export function PatientHeader({ name, dateOfBirth, sex, address, details, aside,
     const nameEl = (_jsx(TruncatedText, { text: shownName, className: "truncate rounded-[var(--radius-sm)] outline-none focus-visible:[box-shadow:var(--shadow-focus)]" }));
     const asideSlot = aside && _jsx("div", { className: "flex shrink-0 items-center gap-[var(--space-sm)]", children: aside });
     if (inline) {
-        const f = inlineFacts(dateOfBirth, sex, today);
-        const meta = cn('leading-[1.4] [color:var(--color-text-secondary)]', s.meta);
-        return (_jsxs("div", { "data-ui": "patient-header", "data-size": "inline", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsxs("div", { className: "flex min-w-0 flex-1 items-baseline gap-[6px]", children: [_jsx(Name, { "data-ui": "patient-name", className: cn('m-0 min-w-0 shrink', nameText), children: nameEl }), f.age && _jsx(Fact, { short: f.age, full: f.born ? `${f.age}, born ${f.born}` : f.age, className: meta }), !f.age && f.born && _jsx("span", { className: cn('shrink-0', meta), children: f.born }), f.sexShort && (_jsxs(_Fragment, { children: [(f.age || f.born) && _jsx("span", { "aria-hidden": "true", className: meta, children: "\u00B7" }), f.sexShort === f.sexWord ? (_jsx("span", { className: cn('shrink-0', meta), children: f.sexWord })) : (_jsx(Fact, { short: f.sexShort, full: f.sexWord, className: meta }))] })), place && (_jsx("span", { "data-ui": "patient-address", className: "min-w-0", children: _jsx(TruncatedText, { text: place, className: cn('truncate rounded-[var(--radius-sm)] leading-[1.4] [color:var(--color-text-muted)] outline-none focus-visible:[box-shadow:var(--shadow-focus)]', s.address) }) }))] }), asideSlot] }));
+        return (_jsxs("div", { "data-ui": "patient-header", "data-size": "inline", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsx(InlineRow, { Name: Name, nameClassName: nameText, nameEl: nameEl, shownName: shownName, facts: inlineFacts(dateOfBirth, sex, today), place: place, metaClassName: cn('leading-[1.4] [color:var(--color-text-secondary)]', s.meta), addressClassName: s.address }), asideSlot] }));
     }
     const items = patientDetails({ dateOfBirth, sex, details, today });
     if (size === 'compact' && place)

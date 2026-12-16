@@ -14,7 +14,9 @@ export interface PatientHeaderProps {
     aside?: React.ReactNode;
     /**
      * `inline` above or inside an app (the side panel, an app's own header, a chart modal): one row —
-     * initials, name, "N yrs" (DOB on hover), the sex letter (the word on hover), then the address.
+     * initials, name, "N yrs · MM/DD/YYYY", the sex letter (the word on hover), then the address.
+     * As the row narrows the address truncates first, then the date of birth moves behind the age's
+     * hover, and only then does the name ellipsize.
      * `compact` where the full detail line must stay on screen; `default` for a page.
      */
     size?: 'default' | 'compact' | 'inline';
