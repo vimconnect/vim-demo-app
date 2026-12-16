@@ -14,16 +14,16 @@ const NO_STORE = { 'Cache-Control': 'no-store' };
  */
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const body = ((await request.json().catch(() => null)) ?? {}) as { idToken?: unknown; accountId?: unknown };
-  const info = typeof body.idToken === 'string' && body.idToken !== '' ? readLaunchUserinfo(body.idToken) : null;
+  const info = typeof body.idToken === 'string' && body.idToken !== '' ? await readLaunchUserinfo(body.idToken) : null;
   const verifiedAccount = typeof info?.account_id === 'string' ? info.account_id : null;
   if (info && verifiedAccount) {
     const userId = typeof info.sub === 'string' ? info.sub : null;
-    const resolved = resolveAccess(AccountSettingsStore.get(verifiedAccount), { userId, roles: clinicalRolesOf(info) });
+    const resolved = resolveAccess(await AccountSettingsStore.get(verifiedAccount), { userId, roles: clinicalRolesOf(info) });
     return NextResponse.json({ accountId: verifiedAccount, ...resolved }, { headers: NO_STORE });
   }
   if (typeof body.accountId !== 'string' || body.accountId === '') {
     return NextResponse.json({ error: 'accountId is required when the launch has no captured userinfo' }, { status: 400, headers: NO_STORE });
   }
-  const access = unverifiedAccess(AccountSettingsStore.get(body.accountId));
+  const access = unverifiedAccess(await AccountSettingsStore.get(body.accountId));
   return NextResponse.json({ accountId: body.accountId, access, reason: { kind: 'unverified' } }, { headers: NO_STORE });
 }

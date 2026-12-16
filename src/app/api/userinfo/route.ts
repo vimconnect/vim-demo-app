@@ -11,7 +11,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (typeof idToken !== 'string' || idToken === '') {
     return NextResponse.json({ error: 'Missing idToken' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
   }
-  const info = readLaunchUserinfo(idToken);
+  const info = await readLaunchUserinfo(idToken);
   if (!info) {
     return NextResponse.json({ error: 'userinfo_unavailable' }, { status: 404, headers: { 'Cache-Control': 'no-store' } });
   }

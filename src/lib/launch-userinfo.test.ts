@@ -18,19 +18,19 @@ describe('launch userinfo store', () => {
       headers: { Authorization: 'Bearer access' },
       signal: expect.any(AbortSignal),
     });
-    expect(readLaunchUserinfo(token)).toEqual({ sub: 'u1', system_username: 'dr.smith' });
+    expect(await readLaunchUserinfo(token)).toEqual({ sub: 'u1', system_username: 'dr.smith' });
   });
 
   it('refuses an ID token that names the launch but is not the one issued', async () => {
     await captureLaunchUserinfo('https://vim.test', 'access', idToken('launch-b'));
-    expect(readLaunchUserinfo(idToken('launch-b', 'x'))).toBeNull();
+    expect(await readLaunchUserinfo(idToken('launch-b', 'x'))).toBeNull();
   });
 
   it('stores nothing when /userinfo fails, and does not throw', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 401, json: async () => ({}) }));
     const token = idToken('launch-c');
     await expect(captureLaunchUserinfo('https://vim.test', 'access', token)).resolves.toBeUndefined();
-    expect(readLaunchUserinfo(token)).toBeNull();
+    expect(await readLaunchUserinfo(token)).toBeNull();
   });
 
   it('ignores an ID token with no launch id', async () => {
@@ -42,7 +42,7 @@ describe('launch userinfo store', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new DOMException('timed out', 'TimeoutError')));
     const token = idToken('launch-d');
     await expect(captureLaunchUserinfo('https://vim.test', 'access', token)).resolves.toBeUndefined();
-    expect(readLaunchUserinfo(token)).toBeNull();
+    expect(await readLaunchUserinfo(token)).toBeNull();
   });
 
   it('refuses an entry older than an hour', async () => {
@@ -51,7 +51,7 @@ describe('launch userinfo store', () => {
       const token = idToken('launch-e');
       await captureLaunchUserinfo('https://vim.test', 'access', token);
       vi.advanceTimersByTime(60 * 60 * 1000 + 1);
-      expect(readLaunchUserinfo(token)).toBeNull();
+      expect(await readLaunchUserinfo(token)).toBeNull();
     } finally {
       vi.useRealTimers();
     }
@@ -61,7 +61,7 @@ describe('launch userinfo store', () => {
     const first = idToken('cap-0');
     await captureLaunchUserinfo('https://vim.test', 'access', first);
     for (let i = 1; i <= 200; i += 1) await captureLaunchUserinfo('https://vim.test', 'access', idToken(`cap-${i}`));
-    expect(readLaunchUserinfo(first)).toBeNull();
-    expect(readLaunchUserinfo(idToken('cap-200'))).not.toBeNull();
+    expect(await readLaunchUserinfo(first)).toBeNull();
+    expect(await readLaunchUserinfo(idToken('cap-200'))).not.toBeNull();
   });
 });

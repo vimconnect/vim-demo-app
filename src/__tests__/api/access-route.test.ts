@@ -22,15 +22,15 @@ describe('POST /api/access', () => {
   });
 
   it('gives an unconfirmed user the most restrictive access any rule on the account allows', async () => {
-    AccountSettingsStore.update('acct-unverified', { access: 'all', roleAccess: { physician: 'read-only' } });
-    AccountSettingsStore.update('acct-open-rules', { access: 'all', userAccess: { u1: 'all' } });
+    await AccountSettingsStore.update('acct-unverified', { access: 'all', roleAccess: { physician: 'read-only' } });
+    await AccountSettingsStore.update('acct-open-rules', { access: 'all', userAccess: { u1: 'all' } });
     expect(await (await post({ idToken: 'unknown', accountId: 'acct-unverified' })).json())
       .toEqual({ accountId: 'acct-unverified', access: 'read-only', reason: { kind: 'unverified' } });
     expect(await (await post({ accountId: 'acct-open-rules' })).json()).toMatchObject({ access: 'all', reason: { kind: 'unverified' } });
   });
 
   it("resolves from the launch's own userinfo and the account's rules", async () => {
-    AccountSettingsStore.update('acct-access', { access: 'read-only', roleAccess: { physician: 'all' }, userAccess: { u2: 'read-only' } });
+    await AccountSettingsStore.update('acct-access', { access: 'read-only', roleAccess: { physician: 'all' }, userAccess: { u2: 'read-only' } });
     userinfo.byToken.set('t1', { sub: 'u1', account_id: 'acct-access', clinical_roles: [{ key: 'physician', label: 'Physician' }] });
     userinfo.byToken.set('t2', { sub: 'u2', account_id: 'acct-access', clinical_roles: [{ key: 'physician', label: 'Physician' }] });
 
@@ -41,8 +41,8 @@ describe('POST /api/access', () => {
   });
 
   it('ignores an account or user named in the request body', async () => {
-    AccountSettingsStore.update('acct-open', { access: 'all' });
-    AccountSettingsStore.update('acct-closed', { access: 'read-only' });
+    await AccountSettingsStore.update('acct-open', { access: 'all' });
+    await AccountSettingsStore.update('acct-closed', { access: 'read-only' });
     userinfo.byToken.set('t3', { sub: 'u3', account_id: 'acct-closed' });
     expect(await (await post({ idToken: 't3', accountId: 'acct-open', userId: 'x' })).json()).toMatchObject({ accountId: 'acct-closed', access: 'read-only' });
   });

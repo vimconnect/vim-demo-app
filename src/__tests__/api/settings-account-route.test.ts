@@ -19,7 +19,7 @@ describe('PUT /api/settings/account', () => {
   it('answers 401 without a token or with a forged one', async () => {
     expect((await put({ access: 'read-only' })).status).toBe(401);
     expect((await put({ access: 'read-only' }, issueSettingsSessionToken('acc-401', 'other-secret'))).status).toBe(401);
-    expect(AccountSettingsStore.get('acc-401').access).toBe('all');
+    expect((await AccountSettingsStore.get('acc-401')).access).toBe('all');
   });
 
   it('answers 400 for a body that sets no valid field', async () => {
@@ -33,15 +33,15 @@ describe('PUT /api/settings/account', () => {
     const res = await put({ access: 'read-only' }, token);
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ access: 'read-only' });
-    expect(AccountSettingsStore.get('acc-own').access).toBe('read-only');
-    expect(AccountSettingsStore.get('acc-other').access).toBe('all');
+    expect((await AccountSettingsStore.get('acc-own')).access).toBe('read-only');
+    expect((await AccountSettingsStore.get('acc-other')).access).toBe('all');
   });
 });
 
 describe('GET /api/settings/account', () => {
   it('needs an accountId and answers the saved settings', async () => {
     expect((await GET(new NextRequest('http://localhost/api/settings/account'))).status).toBe(400);
-    AccountSettingsStore.update('acc-get', { brandColor: '#112233' });
+    await AccountSettingsStore.update('acc-get', { brandColor: '#112233' });
     const res = await GET(new NextRequest('http://localhost/api/settings/account?accountId=acc-get'));
     expect(await res.json()).toMatchObject({ brandColor: '#112233' });
   });
@@ -53,6 +53,6 @@ describe('GET /api/settings/account with rules saved', () => {
     await put({ roleAccess: { physician: 'all' }, userAccess: { u1: 'read-only' } }, token);
     const res = await GET(new NextRequest('http://localhost/api/settings/account?accountId=acc-rules'));
     expect(await res.json()).toEqual({ brandColor: '#2ba8e0', access: 'all' });
-    expect(AccountSettingsStore.get('acc-rules').userAccess).toEqual({ u1: 'read-only' });
+    expect((await AccountSettingsStore.get('acc-rules')).userAccess).toEqual({ u1: 'read-only' });
   });
 });

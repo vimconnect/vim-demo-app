@@ -24,10 +24,10 @@ export async function POST(request: NextRequest) {
 
   const mocked = mockSession(idToken);
   const { clientId, clientSecret, vimBackendUrl } = getServerConfig();
-  const answer = (session: SettingsSession) => NextResponse.json({
+  const answer = async (session: SettingsSession) => NextResponse.json({
     session,
     sessionToken: issueSettingsSessionToken(session.accountId, clientSecret),
-    settings: AccountSettingsStore.get(session.accountId),
+    settings: await AccountSettingsStore.get(session.accountId),
   });
   if (mocked) return answer(mocked);
 
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       clientId,
       issuer: process.env.VIM_TOKEN_ISSUER || undefined,
     });
-    return answer(session);
+    return await answer(session);
   } catch (error) {
     if (error instanceof SettingsTokenError) {
       console.warn('[settings] id token rejected', { reason: error.message });

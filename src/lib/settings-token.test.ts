@@ -1,5 +1,6 @@
 import { generateKeyPairSync, sign, type KeyObject } from 'crypto';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { setSettingsDbForTests, type Queryable } from './settings-db';
 import { SettingsTokenError, verifySettingsToken } from './settings-token';
 
 const NS = 'https://getvim.ai';
@@ -82,5 +83,36 @@ describe('verifySettingsToken', () => {
     const token = makeToken(baseClaims({ jti: 'reused' }));
     await verifySettingsToken(token, options);
     await expect(verifySettingsToken(token, options)).rejects.toThrow('Token already used');
+  });
+
+  describe('with the settings database', () => {
+    const used = new Map<string, number>();
+    const db: Queryable = {
+      async query<R>(text: string, values: unknown[] = []) {
+        if (text.startsWith('DELETE FROM used_settings_jti')) return { rows: [] };
+        if (text.startsWith('INSERT INTO used_settings_jti')) {
+          if (used.has(values[0] as string)) return { rows: [] };
+          used.set(values[0] as string, values[1] as number);
+          return { rows: [{ jti: values[0] }] as R[] };
+        }
+        throw new Error(`unexpected SQL: ${text}`);
+      },
+    };
+    beforeEach(() => { used.clear(); setSettingsDbForTests(db); });
+    afterEach(() => setSettingsDbForTests(undefined));
+
+    it('records the jti in the database with its expiry', async () => {
+      const claims = baseClaims({ jti: 'db-1' });
+      await verifySettingsToken(makeToken(claims), options);
+      expect(used.get('db-1')).toBe(claims.exp);
+    });
+
+    it('refuses a token on a second replica after the first used it', async () => {
+      const token = makeToken(baseClaims({ jti: 'two-pods' }));
+      await verifySettingsToken(token, options);
+      vi.resetModules();
+      const otherPod = await import('./settings-token');
+      await expect(otherPod.verifySettingsToken(token, options)).rejects.toThrow('Token already used');
+    });
   });
 });

@@ -4,7 +4,7 @@ import { AccountSettingsStore } from '@/lib/account-settings-store';
 import { accountOfSettingsSessionToken, issueSettingsSessionToken } from '@/lib/settings-session-token';
 
 describe('parseAccountSettings', () => {
-  it('accepts a hex color and an access mode, lower-casing the color', () => {
+  it('accepts a hex color and an access mode, lower-casing the color', async () => {
     expect(parseAccountSettings({ brandColor: '#AA00FF', access: 'read-only' })).toEqual({ brandColor: '#aa00ff', access: 'read-only' });
   });
 
@@ -20,7 +20,7 @@ describe('parseAccountSettings', () => {
 });
 
 describe('parseAccountSettingsChange', () => {
-  it('accepts either field on its own, or both', () => {
+  it('accepts either field on its own, or both', async () => {
     expect(parseAccountSettingsChange({ brandColor: '#112233' })).toEqual({ brandColor: '#112233' });
     expect(parseAccountSettingsChange({ access: 'read-only' })).toEqual({ access: 'read-only' });
     expect(parseAccountSettingsChange({ brandColor: '#112233', access: 'all' })).toEqual({ brandColor: '#112233', access: 'all' });
@@ -32,21 +32,21 @@ describe('parseAccountSettingsChange', () => {
 });
 
 describe('AccountSettingsStore', () => {
-  it('answers the defaults until an account saves, saves each field on its own, and keeps accounts apart', () => {
-    AccountSettingsStore.update('acct-a', { brandColor: '#112233' });
-    expect(AccountSettingsStore.update('acct-a', { access: 'read-only' })).toEqual({ brandColor: '#112233', access: 'read-only' });
-    expect(AccountSettingsStore.get('acct-b')).toEqual(DEFAULT_ACCOUNT_SETTINGS);
+  it('answers the defaults until an account saves, saves each field on its own, and keeps accounts apart', async () => {
+    await AccountSettingsStore.update('acct-a', { brandColor: '#112233' });
+    expect(await AccountSettingsStore.update('acct-a', { access: 'read-only' })).toEqual({ brandColor: '#112233', access: 'read-only' });
+    expect(await AccountSettingsStore.get('acct-b')).toEqual(DEFAULT_ACCOUNT_SETTINGS);
   });
 });
 
 describe('settings session token', () => {
   const now = 1_000_000;
 
-  it('names the account it was issued for', () => {
+  it('names the account it was issued for', async () => {
     expect(accountOfSettingsSessionToken(issueSettingsSessionToken('acct-a', 's3cret', now), 's3cret', now + 10)).toBe('acct-a');
   });
 
-  it('refuses a token signed with another secret, a changed account, or an expired one', () => {
+  it('refuses a token signed with another secret, a changed account, or an expired one', async () => {
     const token = issueSettingsSessionToken('acct-a', 's3cret', now);
     expect(accountOfSettingsSessionToken(token, 'other', now)).toBeNull();
     const [, exp, sig] = token.split('.');

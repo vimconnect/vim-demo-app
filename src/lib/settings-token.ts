@@ -1,4 +1,5 @@
 import { createPublicKey, verify, type JsonWebKey } from 'crypto';
+import { settingsDb } from '@/lib/settings-db';
 
 const CLAIM_NS = 'https://getvim.ai';
 
@@ -48,10 +49,22 @@ function decodePart<T>(part: string): T {
   return JSON.parse(Buffer.from(part, 'base64url').toString('utf8')) as T;
 }
 
-/** Each token opens one session: a second use of the same `jti` is refused until it would have expired anyway. */
+/**
+ * Each token opens one session: a second use of the same `jti` is refused until it would have expired anyway.
+ * The record lives in the settings database so every replica sees it; memory is used only without one.
+ */
 const usedJtis = new Map<string, number>();
 
-function claimJti(jti: string, exp: number, now: number): boolean {
+async function claimJti(jti: string, exp: number, now: number): Promise<boolean> {
+  const db = await settingsDb();
+  if (db) {
+    await db.query('DELETE FROM used_settings_jti WHERE expires_at <= now()');
+    const { rows } = await db.query(
+      'INSERT INTO used_settings_jti (jti, expires_at) VALUES ($1, to_timestamp($2)) ON CONFLICT (jti) DO NOTHING RETURNING jti',
+      [jti, exp],
+    );
+    return rows.length === 1;
+  }
   usedJtis.forEach((expiry, id) => { if (expiry <= now) usedJtis.delete(id); });
   if (usedJtis.has(jti)) return false;
   usedJtis.set(jti, exp);
@@ -82,7 +95,7 @@ export async function verifySettingsToken(token: string, { jwksUrl, clientId, is
   const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   if (!audiences.includes(clientId)) throw new SettingsTokenError('Token is for another app');
   if (claims[`${CLAIM_NS}/launch_type`] !== 'settings') throw new SettingsTokenError('Not a settings token');
-  if (typeof claims.jti !== 'string' || !claimJti(claims.jti, claims.exp, now)) throw new SettingsTokenError('Token already used');
+  if (typeof claims.jti !== 'string' || !(await claimJti(claims.jti, claims.exp, now))) throw new SettingsTokenError('Token already used');
 
   const userId = claims[`${CLAIM_NS}/user_id`];
   const accountId = claims[`${CLAIM_NS}/account_id`];
