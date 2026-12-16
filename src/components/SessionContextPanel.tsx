@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { VimSDK } from '@vimconnect/app-sdk';
 import { SectionHeader } from '@/components/SectionHeader';
 import { Hint } from '@/components/Hint';
 import { Notice } from '@/components/Notice';
-import { ShieldCheck } from 'lucide-react';
+import { ExternalLink, ShieldCheck } from 'lucide-react';
 import { claimLabel, decodeJwtClaims, formatClaim } from '@/lib/jwt-claims';
 import { sessionContextRows } from '@/lib/session-context-rows';
 import { userinfoRows } from '@/lib/userinfo';
-import { Button, Card, CopyButton, KeyValue, KeyValueList } from '@vim-connect/ui';
+import { Avatar, Button, Card, CopyButton, KeyValue, KeyValueList, TextLink } from '@vim-connect/ui';
 
 type SessionContext = NonNullable<VimSDK['sessionContext']>;
 
@@ -29,7 +29,25 @@ type UserinfoState =
   | { status: 'ok'; info: Record<string, unknown> }
   | { status: 'error'; message: string };
 
-function KvRows({ rows }: { rows: { label: string; hint?: string | null; title?: string; value: string }[] }) {
+function isHttpUrl(value: string): boolean {
+  return /^https?:\/\/\S+$/i.test(value);
+}
+
+/** A URL value renders as a link that opens it; `picture` also shows the photo. */
+function UserinfoValue({ field, value }: { field: string; value: string }) {
+  if (!isHttpUrl(value)) return <>{value}</>;
+  return (
+    <span className="userinfo-link-value">
+      {field === 'picture' && <Avatar src={value} size="sm" label="User picture" />}
+      <TextLink href={value} target="_blank" rel="noopener noreferrer" title={value}>
+        Open
+        <ExternalLink aria-hidden="true" />
+      </TextLink>
+    </span>
+  );
+}
+
+function KvRows({ rows }: { rows: { label: string; hint?: string | null; title?: string; value: ReactNode }[] }) {
   return (
     <KeyValueList>
       {rows.map(({ label, hint, title, value }) => (
@@ -210,7 +228,7 @@ export function SessionContextPanel({ sessionContext, addLog }: SessionContextPa
                   label,
                   hint: scope ? `scope: ${scope}` : null,
                   title: key,
-                  value,
+                  value: <UserinfoValue field={key} value={value} />,
                 }))}
               />
             </div>

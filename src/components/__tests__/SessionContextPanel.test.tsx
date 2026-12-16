@@ -110,6 +110,27 @@ describe('SessionContextPanel', () => {
       expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ idToken: jwt });
     });
 
+    it('shows the picture as a photo and an Open link, never the raw URL', async () => {
+      const picture = 'https://lh3.googleusercontent.com/a-/very-long-avatar-path=s96-c';
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ sub: 'user-1', picture }) }));
+      renderPanel(ctxWithJwt());
+
+      const link = await screen.findByRole('link', { name: 'Open' });
+      expect(link).toHaveAttribute('href', picture);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(screen.getByRole('img', { name: 'User picture' }).querySelector('img')).toHaveAttribute('src', picture);
+      expect(screen.queryByText(picture)).not.toBeInTheDocument();
+    });
+
+    it('shows Not set, with no photo or link, when there is no picture', async () => {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ sub: 'user-1', picture: null }) }));
+      renderPanel(ctxWithJwt());
+
+      expect(await screen.findByText('Not set')).toBeInTheDocument();
+      expect(screen.queryByRole('link', { name: 'Open' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('img', { name: 'User picture' })).not.toBeInTheDocument();
+    });
+
     it('says so when the server has no answer for the launch', async () => {
       vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
       renderPanel(ctxWithJwt());
