@@ -8,7 +8,9 @@ import React from 'react';
  * - The scrim covers the ENTIRE screen (`fixed inset-0`, sidebar and header
  *   included) at `--z-modal`, never a region beside the sidebar.
  * - The sheet keeps a clear margin from every edge: the overlay's
- *   `--space-lg` padding plus the sheet's `max-height: 100%`.
+ *   `--space-lg` padding (`--space-sm` under 640px of window, where the
+ *   sheet's own padding drops to `--space-lg`) plus the sheet's
+ *   `max-height: 100%`.
  * - Header = icon + title (+ subtitle) + close, nothing else. Record actions
  *   go in the footer, right-aligned at their natural width; a destructive one
  *   on the left. The footer wraps rather than clips, so every action stays

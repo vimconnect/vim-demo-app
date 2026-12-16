@@ -16,6 +16,8 @@ import { cn } from './cn.js';
  * badge, then one muted metadata line that truncates. `iconColumn={false}`
  * drops the icon column; `selected` keeps the hover tint on (a listbox's
  * active option); `accent` draws a leading bar in a caller colour.
+ * A badge that doesn't fit beside the name wraps under it; under 640px of
+ * window the actions go on their own line under the name.
  *
  * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens
  * only and no `!` important marker.
@@ -52,7 +54,8 @@ const ROW = [
 const BUTTON = 'w-full text-left [font-size:inherit] [color:inherit] [background:none] appearance-none';
 const SELECTED = '[background:var(--color-cyan-15)]';
 const ACCENT = '[box-shadow:inset_3px_0_0_var(--list-row-accent)]';
-const ROW1 = 'flex min-w-0 items-center gap-[8px] text-[length:var(--text-base)] [font-weight:var(--font-medium)] [color:var(--color-text-primary)]';
+// Wraps, so a badge that doesn't fit beside the name goes under it instead of over the actions.
+const ROW1 = 'flex min-w-0 flex-wrap items-center gap-x-[8px] gap-y-[2px] text-[length:var(--text-base)] [font-weight:var(--font-medium)] [color:var(--color-text-primary)]';
 const ROW2 = 'block mt-[2px] overflow-hidden text-ellipsis whitespace-nowrap text-[length:var(--text-xs)] [color:var(--color-text-muted)]';
 export const ListRow = React.forwardRef(function ListRow({ icon, tone, avatar, title, badge, meta, actions, body, as: Tag = 'div', selected, iconColumn = true, accent, className, style, onClick, onKeyDown, tabIndex, ...rest }, ref) {
     const isButton = Tag === 'button';
@@ -82,7 +85,7 @@ export const ListRow = React.forwardRef(function ListRow({ icon, tone, avatar, t
         : onKeyDown;
     return React.createElement(Tag, {
         ref,
-        className: cn(ROW, iconColumn ? 'grid-cols-[40px_1fr_auto]' : 'grid-cols-[1fr_auto]', (onClick || isButton) && CLICKABLE, isButton && BUTTON, selected && SELECTED, accent && ACCENT, className),
+        className: cn(ROW, iconColumn ? 'grid-cols-[40px_1fr_auto] max-[640px]:grid-cols-[40px_1fr]' : 'grid-cols-[1fr_auto] max-[640px]:grid-cols-1', (onClick || isButton) && CLICKABLE, isButton && BUTTON, selected && SELECTED, accent && ACCENT, className),
         style: accent ? { ['--list-row-accent']: accent, ...style } : style,
         onClick: handleClick,
         onKeyDown: handleKeyDown,
@@ -91,7 +94,7 @@ export const ListRow = React.forwardRef(function ListRow({ icon, tone, avatar, t
         ...(selected !== undefined && { 'aria-selected': selected }),
         ...(selected && { 'data-selected': '' }),
         ...rest,
-    }, _jsxs(_Fragment, { children: [iconColumn && (_jsx(Box, { className: "flex items-center", children: avatar ?? (icon ? _jsx("span", { className: iconVariants({ tone }), "aria-hidden": "true", children: icon }) : null) })), _jsxs(Box, { className: "block min-w-0", children: [_jsxs(Box, { className: ROW1, children: [_jsx("span", { className: "min-w-0 overflow-hidden text-ellipsis whitespace-nowrap", children: title }), badge] }), meta && _jsx(Box, { className: ROW2, children: meta })] }), _jsx(Box, { className: "flex shrink-0 items-center gap-[8px]", children: actions }), body != null && body !== false && _jsx(Box, { "data-list-row-body": "", className: cn('min-w-0', iconColumn ? 'col-start-2 col-end-4' : 'col-start-1 col-end-3'), children: body })] }));
+    }, _jsxs(_Fragment, { children: [iconColumn && (_jsx(Box, { className: "flex items-center", children: avatar ?? (icon ? _jsx("span", { className: iconVariants({ tone }), "aria-hidden": "true", children: icon }) : null) })), _jsxs(Box, { className: "block min-w-0", children: [_jsxs(Box, { className: ROW1, children: [_jsx("span", { className: "min-w-0 overflow-hidden text-ellipsis whitespace-nowrap", children: title }), badge] }), meta && _jsx(Box, { className: ROW2, children: meta })] }), _jsx(Box, { className: cn('flex shrink-0 items-center gap-[8px]', 'max-[640px]:flex-wrap max-[640px]:empty:hidden', iconColumn && 'max-[640px]:col-start-2'), children: actions }), body != null && body !== false && _jsx(Box, { "data-list-row-body": "", className: cn('min-w-0', iconColumn ? 'col-start-2 col-end-4 max-[640px]:col-end-3' : 'col-start-1 col-end-3 max-[640px]:col-end-2'), children: body })] }));
 });
 /**
  * The card that holds list rows: static, shadow-only hover (not one clickable

@@ -41,7 +41,7 @@ export interface TableColumn<T> {
     className?: string;
     /** Extra attributes on this column's body cells (e.g. collection `data-vim-*` hooks). */
     cellProps?: (row: T, index: number) => TableElementProps;
-    /** Pin to the right edge while the table scrolls sideways (e.g. the actions column). */
+    /** Pin to the right edge while the table scrolls sideways (e.g. the actions column). Under 640px of window only a column with a numeric `width` of 120px or less stays pinned. */
     sticky?: 'right';
     /** Sortable column: sets `aria-sort` on its header. Omit for columns that can't sort. */
     sort?: 'ascending' | 'descending' | 'none';
@@ -127,8 +127,15 @@ export interface TableProps<T> {
      * row of a table with selectable rows. The headings are hidden meanwhile.
      */
     selectionHeader?: React.ReactNode;
+    /**
+     * Under 640px of window each row becomes a card: its cells stack full width,
+     * each after its column title, and nothing scrolls sideways. The first column
+     * is the card's title and shows no column title. For a table whose actions
+     * would otherwise sit off screen on a phone.
+     */
+    stackOnPhone?: boolean;
 }
-export declare function Table<T>({ columns, rows, getRowKey, onRowClick, rowClassName, empty, footer, ariaLabel, id, rowProps, className, header, bare, rowTestId, rowAriaLabel, scrollClassName, isRowSelected, renderExpanded, isRowExpanded, fullWidthRow, stickyHeader, isRowExpandable, isRowClickable, scrollRef, virtualize, dense, selectionHeader, }: TableProps<T>): React.JSX.Element;
+export declare function Table<T>({ columns, rows, getRowKey, onRowClick, rowClassName, empty, footer, ariaLabel, id, rowProps, className, header, bare, rowTestId, rowAriaLabel, scrollClassName, isRowSelected, renderExpanded, isRowExpanded, fullWidthRow, stickyHeader, isRowExpandable, isRowClickable, scrollRef, virtualize, dense, selectionHeader, stackOnPhone, }: TableProps<T>): React.JSX.Element;
 export interface TablePaginationProps {
     /** What `usePagination` returned, or a server-paged object of the same shape. */
     pagination: Pick<UsePaginationResult<unknown>, 'page' | 'setPage' | 'pageSize' | 'setPageSize' | 'totalPages' | 'start' | 'total'>;

@@ -1,30 +1,5 @@
 import React from 'react';
-import { type VariantProps } from 'class-variance-authority';
-/**
- * The two halves of one id contract. Callers pass an `idPrefix` and never
- * spell the format out, so a tab and its panel cannot drift apart.
- */
-export declare const tabButtonId: (idPrefix: string, tabId: string) => string;
-export declare const tabPanelId: (idPrefix: string, tabId: string) => string;
-/**
- * Sticky underline-tab strip — vim-ai `Design System.html` → Tab Bar.
- * Renders a `role="tablist"` of `TabButton`s (or expanding tab buttons when
- * `expanding`) from a declarative `tabs` array and wires matching `id` /
- * `aria-controls` pairs via `tabButtonId` / `tabPanelId`. `tab-nav` and its
- * modifiers stay as unstyled hooks for product CSS; the look is Tailwind on
- * DS tokens.
- *
- * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens
- * only and no `!` important marker.
- */
-declare const tabBarVariants: (props?: ({
-    flush?: boolean | null | undefined;
-    noGap?: boolean | null | undefined;
-    compact?: boolean | null | undefined;
-} & import("class-variance-authority/types").ClassProp) | undefined) => string;
-export type TabBarFlush = NonNullable<VariantProps<typeof tabBarVariants>['flush']>;
-export type TabBarNoGap = NonNullable<VariantProps<typeof tabBarVariants>['noGap']>;
-export type TabBarCompact = NonNullable<VariantProps<typeof tabBarVariants>['compact']>;
+export type { TabBarCompact, TabBarFlush, TabBarNoGap } from './tabBarShared.js';
 export interface TabBarItem<T extends string> {
     id: T;
     label: string;
@@ -80,6 +55,18 @@ export interface TabBarProps<T extends string> {
     expanded?: boolean;
     className?: string;
 }
+/**
+ * Sticky underline-tab strip — vim-ai `Design System.html` → Tab Bar.
+ * Renders a `role="tablist"` of `TabButton`s (or expanding tab buttons when
+ * `expanding`) from a declarative `tabs` array and wires matching `id` /
+ * `aria-controls` pairs via `tabButtonId` / `tabPanelId`. `tab-nav` and its
+ * modifiers stay as unstyled hooks for product CSS; the look is Tailwind on
+ * DS tokens. When the tabs overflow, the strip scrolls sideways and keeps the
+ * selected tab in view.
+ *
+ * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens
+ * only and no `!` important marker.
+ */
 export declare function TabBar<T extends string>({ tabs, activeTab, onSelect, ariaLabel, idPrefix, id, compact, flush, noGap, expanding, expanded, className, }: TabBarProps<T>): React.JSX.Element;
 export interface TabPanelProps {
     /** Same prefix given to the TabBar this panel belongs to. */
@@ -97,4 +84,3 @@ export interface TabPanelProps {
 }
 /** TabBar's companion: a `role="tabpanel"` wired to its tab both ways. */
 export declare const TabPanel: React.FC<TabPanelProps>;
-export { tabBarVariants };

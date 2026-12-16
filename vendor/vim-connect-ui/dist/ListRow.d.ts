@@ -14,6 +14,8 @@ import { type CardProps } from './Card.js';
  * badge, then one muted metadata line that truncates. `iconColumn={false}`
  * drops the icon column; `selected` keeps the hover tint on (a listbox's
  * active option); `accent` draws a leading bar in a caller colour.
+ * A badge that doesn't fit beside the name wraps under it; under 640px of
+ * window the actions go on their own line under the name.
  *
  * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens
  * only and no `!` important marker.

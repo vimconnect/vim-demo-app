@@ -16,7 +16,7 @@ const ICON_TONE = {
     purple: '[background:var(--color-purple-12)] [color:var(--color-purple-text)]',
 };
 // On the shared Scrim: the layer and the centring of the sheet on it.
-const OVERLAY = 'z-[var(--z-modal)] flex items-center justify-center p-[var(--space-lg)]';
+const OVERLAY = 'z-[var(--z-modal)] flex items-center justify-center p-[var(--space-lg)] max-[640px]:p-[var(--space-sm)]';
 const SHEET = [
     'relative flex flex-col w-full outline-none',
     '[font-family:var(--font-sans)] [color:var(--color-text-primary)]',
@@ -26,7 +26,7 @@ const SHEET = [
 /** Header / footer divider: halfway between the light and medium border tokens, so it shows on the dark sheet. */
 const DIVIDER = '[border-color:color-mix(in_srgb,var(--color-border-light)_50%,var(--color-border-medium))]';
 const HEADER = [
-    'flex shrink-0 items-center gap-[var(--space-md)] px-[24px] pt-[20px] pb-[16px]',
+    'flex shrink-0 items-center gap-[var(--space-md)] px-[24px] pt-[20px] pb-[16px] max-[640px]:px-[var(--space-lg)]',
     'border-0 border-b border-solid',
     DIVIDER,
 ].join(' ');
@@ -40,9 +40,9 @@ const TITLE = [
     '[font-family:var(--font-title)] text-[length:var(--text-xl)] [font-weight:var(--font-bold)] leading-[1.3]',
 ].join(' ');
 const SUBTITLE = 'm-0 text-[length:var(--text-sm)] leading-[1.5] [color:var(--color-text-muted)]';
-const BODY = 'flex-[1_1_auto] min-h-0 p-[24px]';
+const BODY = 'flex-[1_1_auto] min-h-0 p-[24px] max-[640px]:p-[var(--space-lg)]';
 const FOOTER = [
-    'flex shrink-0 flex-wrap items-center justify-end gap-[10px] px-[24px] py-[var(--space-lg)]',
+    'flex shrink-0 flex-wrap items-center justify-end gap-[10px] px-[24px] py-[var(--space-lg)] max-[640px]:px-[var(--space-lg)]',
     '[&>*]:max-w-full',
     '[background:var(--color-bg-primary)] rounded-b-[var(--radius-xl)]',
     'border-0 border-t border-solid',
