@@ -58,6 +58,7 @@ export { usePagination, usePageSizePreference } from './usePagination.js';
 export { PAGE_SIZE_OPTIONS, DEFAULT_PAGE_SIZE } from './paginationShared.js';
 export { useVirtualRows } from './useVirtualRows.js';
 export { useScrollingFlag } from './useScrollingFlag.js';
+export { useAutoCollapsedNav } from './useAutoCollapsedNav.js';
 export { toastClassName, toastOptions, toastStyle, ToastIcon } from './toast.js';
 export { ErrorPage } from './ErrorPage.js';
 export { EmptyState, EmptyStateAccent, EmptyStateBlueprint, EMPTY_STATE_BLUEPRINTS } from './EmptyState.js';
