@@ -122,8 +122,13 @@ export interface TableProps<T> {
     };
     /** Tighter rows and smaller text, for dense data such as log records. */
     dense?: boolean;
+    /**
+     * Drawn over the column headings, at their height, while set: the bulk-action
+     * row of a table with selectable rows. The headings are hidden meanwhile.
+     */
+    selectionHeader?: React.ReactNode;
 }
-export declare function Table<T>({ columns, rows, getRowKey, onRowClick, rowClassName, empty, footer, ariaLabel, id, rowProps, className, header, bare, rowTestId, rowAriaLabel, scrollClassName, isRowSelected, renderExpanded, isRowExpanded, fullWidthRow, stickyHeader, isRowExpandable, isRowClickable, scrollRef, virtualize, dense, }: TableProps<T>): React.JSX.Element;
+export declare function Table<T>({ columns, rows, getRowKey, onRowClick, rowClassName, empty, footer, ariaLabel, id, rowProps, className, header, bare, rowTestId, rowAriaLabel, scrollClassName, isRowSelected, renderExpanded, isRowExpanded, fullWidthRow, stickyHeader, isRowExpandable, isRowClickable, scrollRef, virtualize, dense, selectionHeader, }: TableProps<T>): React.JSX.Element;
 export interface TablePaginationProps {
     /** What `usePagination` returned, or a server-paged object of the same shape. */
     pagination: Pick<UsePaginationResult<unknown>, 'page' | 'setPage' | 'pageSize' | 'setPageSize' | 'totalPages' | 'start' | 'total'>;
