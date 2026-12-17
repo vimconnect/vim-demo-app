@@ -125,7 +125,7 @@ export function PatientHeader({ name, dateOfBirth, sex, address, details, aside,
     const nameEl = (_jsx(TruncatedText, { text: shownName, className: NAME_TEXT_CLASS }));
     const asideSlot = aside && _jsx("div", { className: "flex shrink-0 items-center gap-[var(--space-sm)]", children: aside });
     if (inline) {
-        return (_jsxs("div", { "data-ui": "patient-header", "data-size": "inline", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsx(InlineRow, { Name: Name, nameClassName: nameText, nameEl: nameEl, shownName: shownName, facts: inlineFacts(dateOfBirth, sex, today), place: place, metaClassName: cn('leading-[1.4] [color:var(--color-text-secondary)]', s.meta), addressClassName: s.address }), asideSlot] }));
+        return (_jsxs("div", { "data-ui": "patient-header", "data-size": "inline", role: "group", "aria-label": "Patient", className: root, children: [tile, _jsx(InlineRow, { Name: Name, nameClassName: nameText, shownName: shownName, facts: inlineFacts(dateOfBirth, sex, today), place: place, metaClassName: cn('leading-[1.4] [color:var(--color-text-secondary)]', s.meta), addressClassName: s.address }), asideSlot] }));
     }
     const items = patientDetails({ dateOfBirth, sex, details, today });
     if (size === 'compact' && place)

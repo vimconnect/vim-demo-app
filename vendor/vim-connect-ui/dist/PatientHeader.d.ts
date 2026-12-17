@@ -15,6 +15,7 @@ export interface PatientHeaderProps {
     /**
      * `inline` above or inside an app (the side panel, an app's own header, a chart modal): one row —
      * initials, name, "N yrs · MM/DD/YYYY", the sex letter (the word on hover), then the address.
+     * The name's hover and focus show the whole patient, one fact per line.
      * As the row narrows the address truncates first, then the date of birth moves behind the age's
      * hover, and only then does the name ellipsize.
      * `compact` where the full detail line must stay on screen; `default` for a page.

@@ -13,7 +13,8 @@ import React from 'react';
  * Tailwind on the shared tokens (the `write-ui-component` recipe), v3/v4-safe.
  */
 export interface TooltipProps {
-    label: string;
+    /** One line of text, or several: each entry of an array is its own line (set `wrap` for those). */
+    label: string | readonly string[];
     children: React.ReactElement;
     /** Wraps the label onto multiple lines within a max width instead of the
      *  default single nowrap line — for longer content (e.g. a full request

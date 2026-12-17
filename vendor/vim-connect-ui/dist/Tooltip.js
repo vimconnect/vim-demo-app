@@ -30,7 +30,8 @@ export const Tooltip = ({ label, children, wrap, disabled = false }) => {
     const popoverRef = useRef(null);
     /** Pointer over the trigger, or keyboard focus on it: a label change then reopens the tooltip. */
     const engagedRef = useRef(false);
-    const prevLabelRef = useRef(label);
+    const labelKey = typeof label === 'string' ? label : label.join('\n');
+    const prevLabelRef = useRef(labelKey);
     const show = useCallback(() => {
         const el = triggerRef.current;
         if (!el || disabled)
@@ -54,12 +55,12 @@ export const Tooltip = ({ label, children, wrap, disabled = false }) => {
     // the label ("Copy" → "Copied") while the pointer is still on the trigger,
     // show the new label: otherwise that confirmation is never seen.
     useEffect(() => {
-        if (prevLabelRef.current === label)
+        if (prevLabelRef.current === labelKey)
             return;
-        prevLabelRef.current = label;
+        prevLabelRef.current = labelKey;
         if (engagedRef.current)
             show();
-    }, [label, show]);
+    }, [labelKey, show]);
     // After the popover renders, measure it and clamp inside the viewport. Flip
     // below the trigger if the chosen placement actually overflows the top.
     useLayoutEffect(() => {
@@ -133,6 +134,6 @@ export const Tooltip = ({ label, children, wrap, disabled = false }) => {
     });
     return (_jsxs(_Fragment, { children: [cloned, open && !disabled &&
                 createPortal(_jsx("div", { ref: popoverRef, role: "tooltip", className: (wrap ? TOOLTIP_BUBBLE_CLASS : POPOVER) +
-                        (pos.placement === 'above' ? ' [transform:translate(-50%,-100%)]' : ' [transform:translate(-50%,0%)]'), "data-placement": pos.placement, "data-ui": "tooltip", style: wrap ? { top: pos.top, left: pos.left, ...TOOLTIP_WRAP_STYLE } : { top: pos.top, left: pos.left }, children: label }), document.body)] }));
+                        (pos.placement === 'above' ? ' [transform:translate(-50%,-100%)]' : ' [transform:translate(-50%,0%)]'), "data-placement": pos.placement, "data-ui": "tooltip", style: wrap ? { top: pos.top, left: pos.left, ...TOOLTIP_WRAP_STYLE } : { top: pos.top, left: pos.left }, children: typeof label === 'string' ? label : label.map((line, i) => _jsx("div", { children: line }, `${i}:${line}`)) }), document.body)] }));
 };
 export default Tooltip;
