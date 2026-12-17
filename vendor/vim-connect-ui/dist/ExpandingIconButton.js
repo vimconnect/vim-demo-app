@@ -67,7 +67,9 @@ export const ExpandingIconButton = React.forwardRef(function ExpandingIconButton
         ...style,
         ...(iconColor ? { ['--eib-icon-color']: iconColor } : undefined),
     };
-    const content = (_jsxs(_Fragment, { children: [_jsx("span", { "data-ui": "eib-icon", className: "inline-flex shrink-0 [color:var(--eib-icon-color,currentColor)]", "aria-hidden": "true", children: icon }), _jsx("span", { "data-ui": "eib-label", className: cn('relative inline-flex items-center shrink-0 overflow-hidden origin-left', 'motion-safe:[transition:width_var(--transition-base)]', !isTab && 'h-[1em]'), style: { width: open ? labelWidth : 0 }, "aria-hidden": "true", children: _jsx("span", { ref: labelTextRef, "data-ui": "eib-label-text", className: cn('inline-block whitespace-nowrap origin-left motion-safe:[transition:transform_var(--transition-base)]', 
+    const content = (_jsxs(_Fragment, { children: [_jsx("span", { "data-ui": "eib-icon", className: "inline-flex shrink-0 [color:var(--eib-icon-color,currentColor)]", "aria-hidden": "true", children: icon }), _jsx("span", { "data-ui": "eib-label", className: cn(
+                // Clip x only: the 1em-tall slot must not cut descenders (p, g).
+                'relative inline-flex items-center shrink-0 overflow-x-clip overflow-y-visible origin-left', 'motion-safe:[transition:width_var(--transition-base)]', !isTab && 'h-[1em]'), style: { width: open ? labelWidth : 0 }, "aria-hidden": "true", children: _jsx("span", { ref: labelTextRef, "data-ui": "eib-label-text", className: cn('inline-block whitespace-nowrap origin-left motion-safe:[transition:transform_var(--transition-base)]', 
                     // Tab: TAB_BUTTON_LABEL_INSET_CLASS must match TabButton's gap (collapse must stay flush).
                     isTab ? TAB_BUTTON_LABEL_INSET_CLASS : 'pl-[var(--space-sm)]'), style: {
                         transform: open ? 'scaleX(1)' : 'scaleX(0)',
