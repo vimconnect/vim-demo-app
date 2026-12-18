@@ -21,7 +21,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dompurify": "^3.5.1",
-    "flag-icons": "^7.7.0",
+    "flag-icons": "^7.8.0",
     "i18n-iso-countries": "^7.14.0",
     "tailwind-merge": "^2.6.2"
   },
