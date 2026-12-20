@@ -30,7 +30,7 @@ function nextTabbableAfter(el) {
  * well as hover, and Tab from it enters an open card. `panelRole="tooltip"`
  * turns the card into the trigger's description (a definition).
  */
-export function HoverCard({ label, content, children, width = 268, disabled = false, className, panelClassName, onOpenChange, panelLabel, opaque, asChild = false, openOnFocus = asChild, panelRole = 'dialog', }) {
+export function HoverCard({ label, content, children, width = 268, disabled = false, className, panelClassName, onOpenChange, panelLabel, opaque, side, asChild = false, openOnFocus = asChild, panelRole = 'dialog', }) {
     const anchorRef = useRef(null);
     const panelId = useId();
     /** Set while the card hands focus back to the trigger, so that focus doesn't reopen it. */
@@ -181,7 +181,7 @@ export function HoverCard({ label, content, children, width = 268, disabled = fa
                 card.show();
             }, onBlur: onTriggerBlur, className: cn('inline-flex rounded-[var(--radius-sm)] outline-none focus-visible:[box-shadow:var(--shadow-focus)]', className), children: children }));
     }
-    return (_jsxs(_Fragment, { children: [trigger, open && (_jsx(AnchoredPanel, { id: panelId, role: panelRole, anchorRef: anchorRef, onDismiss: dismiss, width: width, ariaLabel: describes ? undefined : panelLabel ?? label, opaque: opaque, onMouseEnter: card.show, onMouseLeave: card.scheduleClose, className: cn('text-[length:var(--text-base)] leading-[1.5]', panelClassName), onBlur: (event) => {
+    return (_jsxs(_Fragment, { children: [trigger, open && (_jsx(AnchoredPanel, { id: panelId, role: panelRole, anchorRef: anchorRef, onDismiss: dismiss, width: width, ariaLabel: describes ? undefined : panelLabel ?? label, opaque: opaque, prefer: side, onMouseEnter: card.show, onMouseLeave: card.scheduleClose, className: cn('text-[length:var(--text-base)] leading-[1.5]', panelClassName), onBlur: (event) => {
                     if (leavesCard(event.relatedTarget)) {
                         openedByKey.current = false;
                         card.close();

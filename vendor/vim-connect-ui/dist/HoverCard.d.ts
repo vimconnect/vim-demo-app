@@ -40,6 +40,8 @@ export interface HoverCardProps {
     onOpenChange?: (open: boolean) => void;
     /** The card's own accessible name, when it should differ from the trigger's `label`. */
     panelLabel?: string;
+    /** The side to try first; it flips when there's no room. Default `below`. */
+    side?: 'below' | 'above';
     /** A solid card surface instead of the floating glass, for a card over dense controls (AnchoredPanel's `opaque`). */
     opaque?: boolean;
 }
@@ -59,4 +61,4 @@ export interface HoverCardProps {
  * well as hover, and Tab from it enters an open card. `panelRole="tooltip"`
  * turns the card into the trigger's description (a definition).
  */
-export declare function HoverCard({ label, content, children, width, disabled, className, panelClassName, onOpenChange, panelLabel, opaque, asChild, openOnFocus, panelRole, }: HoverCardProps): React.JSX.Element;
+export declare function HoverCard({ label, content, children, width, disabled, className, panelClassName, onOpenChange, panelLabel, opaque, side, asChild, openOnFocus, panelRole, }: HoverCardProps): React.JSX.Element;
