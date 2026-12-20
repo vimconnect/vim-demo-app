@@ -79,6 +79,8 @@ const LOCKUP = { gap: 0.3, text: 0.5 };
 const LOCKUPS = {
     // Markup's header: "Vim" bold and "Markup" regular at 60% of the mark, 8px from a 30px mark.
     markup: { gap: 8 / 30, text: 0.6, boldFirst: true },
+    // The Console side nav's brand: 17px name 8px from a 28px mark.
+    'console-icon': { gap: 8 / 28, text: 17 / 28, label: 'Console' },
 };
 const LABELLED = new Set([
     'practice-os',
@@ -87,6 +89,7 @@ const LABELLED = new Set([
     'sandbox-ehr',
     'markup',
     'hub',
+    'console-icon',
 ]);
 const CURRENT_COLOR = new Set([
     'connect',
@@ -127,6 +130,10 @@ const STYLES = `
 ${HOVER('reveal')} .vl-c-icon { transform: rotate(-90deg); }
 ${HOVER('reveal')} :is(.vl-c-console, .vl-c-line) { transform: translateX(0); }
 ${HOVER('reveal')} :is(.vl-c-v, .vl-c-i, .vl-c-m) { opacity: 1; transform: translateX(0); }
+[data-ui="vim-logo-lockup"][data-motion="reveal"] > svg { transform-origin: 50% 50%; transition: transform 0.55s ease-in-out; }
+.vl-c-vim { display: inline-block; max-width: 0; overflow: hidden; vertical-align: bottom; font-weight: var(--font-normal); opacity: 0; transform: translateX(-4px); transition: max-width 0.55s ease-in-out, opacity 0.3s ease-in-out 0.1s, transform 0.3s ease-in-out 0.1s; }
+${HOVER('reveal')} > svg { transform: rotate(-90deg); }
+${HOVER('reveal')} .vl-c-vim { max-width: 2.2em; opacity: 1; transform: translateX(0); }
 
 .vl-ct-arc, .vl-ct-antenna { transform-box: view-box; transform-origin: 40px 16px; }
 ${HOVER('transmit')} .vl-ct-arc-inner { animation: vl-ct-signal 1.4s ease-in-out infinite; }
@@ -217,5 +224,6 @@ export const VimLogo = React.forwardRef(function VimLogo({ variant = 'wordmark',
     const lockup = LOCKUPS[variant] ?? LOCKUP;
     const [firstWord, ...restWords] = NAMES[variant].split(' ');
     const splitName = lockup.boldFirst && !title;
-    return (_jsxs("span", { "data-ui": "vim-logo-lockup", "data-variant": variant, className: cn('inline-flex shrink-0 items-center [color:var(--color-text-primary)]', className), style: { gap: Math.round(size * lockup.gap), ...style }, children: [styles, mark, _jsxs("span", { className: "flex min-w-0 flex-col", children: [_jsx("span", { className: cn('[font-family:var(--font-title)] leading-[1.2] tracking-[-0.01em] whitespace-nowrap', splitName ? '[font-weight:var(--font-normal)]' : '[font-weight:var(--font-bold)]'), style: { fontSize: Math.round(size * lockup.text) }, children: splitName ? (_jsxs(_Fragment, { children: [_jsx("b", { className: "[font-weight:var(--font-bold)]", children: firstWord }), " ", restWords.join(' ')] })) : (title || NAMES[variant]) }), subtitle && (_jsx("span", { className: "[color:var(--color-text-muted)] leading-[1.2] whitespace-nowrap", style: { fontSize: Math.max(11, Math.round(size * 0.375)) }, children: subtitle }))] })] }));
+    const consoleName = variant === 'console-icon' ? (title || lockup.label || '') : null;
+    return (_jsxs("span", { "data-ui": "vim-logo-lockup", "data-variant": variant, "data-motion": consoleName !== null && motion === 'reveal' ? 'reveal' : undefined, className: cn('inline-flex shrink-0 items-center [color:var(--color-text-primary)]', className), style: { gap: Math.round(size * lockup.gap), ...style }, children: [styles, mark, _jsxs("span", { className: "flex min-w-0 flex-col", children: [_jsx("span", { className: cn('[font-family:var(--font-title)] leading-[1.2] tracking-[-0.01em] whitespace-nowrap', splitName ? '[font-weight:var(--font-normal)]' : '[font-weight:var(--font-bold)]'), style: { fontSize: Math.round(size * lockup.text) }, children: splitName ? (_jsxs(_Fragment, { children: [_jsx("b", { className: "[font-weight:var(--font-bold)]", children: firstWord }), " ", restWords.join(' ')] })) : consoleName !== null ? (_jsxs(_Fragment, { children: [motion === 'reveal' && _jsx("span", { className: "vl-c-vim", children: "Vim\u00A0" }), consoleName] })) : (title || NAMES[variant]) }), subtitle && (_jsx("span", { className: "[color:var(--color-text-muted)] leading-[1.2] whitespace-nowrap", style: { fontSize: Math.max(11, Math.round(size * 0.375)) }, children: subtitle }))] })] }));
 });

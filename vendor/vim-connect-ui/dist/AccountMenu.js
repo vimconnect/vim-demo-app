@@ -1,9 +1,11 @@
+'use client';
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import React from 'react';
+import React, { useState } from 'react';
 import { Avatar } from './Avatar.js';
 import { Divider } from './Divider.js';
 import { Popover } from './Popover.js';
 import { ThemeSwitcher } from './ThemeSwitcher.js';
+import { Tooltip } from './Tooltip.js';
 import { cn } from './cn.js';
 const CHIP = [
     'group flex min-w-0 items-center gap-[var(--space-sm)] py-[6px] pl-[6px] pr-[10px]',
@@ -53,9 +55,10 @@ const ChevronDown = () => (_jsx("svg", { className: CHEVRON, viewBox: "0 0 24 24
  */
 export function AccountMenu({ name, email, avatarSrc, chipName = name, chipDetail, tooltip, label = 'User menu', side = 'below', align = 'end', width = 280, children, className, }) {
     const title = tooltip ?? [name, email].filter(Boolean).join(' · ');
-    return (_jsx(Popover, { label: label, flush: true, side: side, align: align, width: width, content: (close) => (_jsxs("div", { "data-ui": "account-menu-panel", children: [_jsxs("div", { className: HEADER, children: [_jsx(Avatar, { name: name, email: email, src: avatarSrc, size: "lg" }), _jsxs("div", { className: "min-w-0 flex-1", children: [_jsx("div", { className: "overflow-hidden text-ellipsis whitespace-nowrap text-[length:var(--text-lg)] [font-weight:var(--font-semibold)] leading-[1.2] [color:var(--color-text-primary)]", children: name }), email && (
-                                // The only place the full address is shown: wrap, never clip.
-                                _jsx("div", { className: "mt-[2px] text-[length:var(--text-sm)] leading-[1.3] [overflow-wrap:anywhere] [color:var(--color-text-muted)]", children: email }))] })] }), typeof children === 'function' ? children(close) : children] })), children: _jsxs("button", { type: "button", "data-ui": "account-menu", "aria-label": `${label} — ${title}`, title: title, className: cn(CHIP, className), children: [_jsx(Avatar, { name: name, email: email, src: avatarSrc }), _jsxs("span", { "data-ui": "account-menu-info", className: "flex min-w-0 flex-1 items-center gap-[var(--space-sm)]", children: [_jsx("span", { className: CHIP_NAME, children: chipName }), chipDetail && (_jsxs("span", { "data-ui": "account-menu-detail", className: "flex min-w-0 items-center gap-[var(--space-sm)]", children: [_jsx(Divider, { orientation: "vertical", strength: "medium" }), _jsx("span", { className: CHIP_DETAIL, children: chipDetail })] }))] }), _jsx(ChevronDown, {})] }) }));
+    const [open, setOpen] = useState(false);
+    return (_jsx(Tooltip, { label: title, disabled: open, children: _jsx(Popover, { onOpenChange: setOpen, label: label, flush: true, side: side, align: align, width: width, content: (close) => (_jsxs("div", { "data-ui": "account-menu-panel", children: [_jsxs("div", { className: HEADER, children: [_jsx(Avatar, { name: name, email: email, src: avatarSrc, size: "lg" }), _jsxs("div", { className: "min-w-0 flex-1", children: [_jsx("div", { className: "overflow-hidden text-ellipsis whitespace-nowrap text-[length:var(--text-lg)] [font-weight:var(--font-semibold)] leading-[1.2] [color:var(--color-text-primary)]", children: name }), email && (
+                                    // The only place the full address is shown: wrap, never clip.
+                                    _jsx("div", { className: "mt-[2px] text-[length:var(--text-sm)] leading-[1.3] [overflow-wrap:anywhere] [color:var(--color-text-muted)]", children: email }))] })] }), typeof children === 'function' ? children(close) : children] })), children: _jsxs("button", { type: "button", "data-ui": "account-menu", "aria-label": `${label} — ${title}`, className: cn(CHIP, className), children: [_jsx(Avatar, { name: name, email: email, src: avatarSrc }), _jsxs("span", { "data-ui": "account-menu-info", className: "flex min-w-0 flex-1 items-center gap-[var(--space-sm)]", children: [_jsx("span", { className: CHIP_NAME, children: chipName }), chipDetail && (_jsxs("span", { "data-ui": "account-menu-detail", className: "flex min-w-0 items-center gap-[var(--space-sm)]", children: [_jsx(Divider, { orientation: "vertical", strength: "medium" }), _jsx("span", { className: CHIP_DETAIL, children: chipDetail })] }))] }), _jsx(ChevronDown, {})] }) }) }));
 }
 /** One group of rows in the Account Menu panel; a hairline separates it from the one before. */
 export function AccountMenuSection({ className, ...rest }) {
