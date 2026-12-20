@@ -3,7 +3,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState, useRef, useEffect, useLayoutEffect, useId, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from './cn.js';
-import { TRIGGER, TRIGGER_SM, TRIGGER_OPEN } from './selectTrigger.js';
+import { TRIGGER, TRIGGER_SM, TRIGGER_OPEN, TRIGGER_INVALID, TRIGGER_INVALID_OPEN } from './selectTrigger.js';
 import { OptionRow } from './OptionRow.js';
 import { markLabellable } from './labellable.js';
 import { computeDropdownRect } from './dropdownRect.js';
@@ -18,7 +18,8 @@ import { Spinner } from './Spinner.js';
  * Trigger: 32px full pill (a dropdown, unlike a typed-into field), the field
  * fill and stroke (`--color-bg-field` / `--color-border-field`, the same as
  * `Input`, so a filter row reads as one set), 13px text, and the same cyan focus
- * ring as `Input` while focused or open. Panel: a floating surface (solid
+ * ring as `Input` while focused or open. Invalid (`invalid` or `aria-invalid`): the `Input` error
+ * stroke, and its error ring in place of the cyan one while focused or open. Panel: a floating surface (solid
  * `--color-bg-primary`, `--glass-border-raised`, `--radius-md`, raised shadow)
  * portalled to `<body>` and flipped above the trigger when there's no room below.
  * Rows: transparent at rest, `--color-cyan-05` on hover or keyboard focus;
@@ -80,7 +81,8 @@ const SEARCH_INPUT = [
 // The searchable panel's keyboard highlight, drawn over the selected tint too (DS).
 const SEARCH_HIGHLIGHT = '[background:var(--color-bg-secondary)] [box-shadow:inset_0_0_0_1px_var(--color-cyan-30)]';
 const NO_MATCH = 'm-0 px-[var(--space-md)] py-[var(--space-sm)] text-[length:var(--text-base)] [color:var(--color-text-muted)]';
-export function Select({ options, value, onChange, placeholder, required, disabled, className, id, ariaLabel, 'aria-describedby': describedBy, 'aria-labelledby': labelledBy, 'data-testid': testId, size = 'default', searchable: searchableProp, searchPlaceholder = 'Type to filter…', onSearchChange, loading = false, emptyMessage = 'No match.', clearable = false, clearLabel = 'Clear', disabledReason, }) {
+export function Select({ options, value, onChange, placeholder, required, disabled, className, id, ariaLabel, 'aria-describedby': describedBy, 'aria-labelledby': labelledBy, 'data-testid': testId, size = 'default', searchable: searchableProp, searchPlaceholder = 'Type to filter…', onSearchChange, loading = false, emptyMessage = 'No match.', clearable = false, clearLabel = 'Clear', disabledReason, invalid: invalidProp = false, 'aria-invalid': ariaInvalid, }) {
+    const invalid = invalidProp || ariaInvalid === true || ariaInvalid === 'true';
     const searchable = searchableProp ?? (onSearchChange !== undefined || options.length >= SEARCHABLE_FROM);
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
@@ -362,8 +364,8 @@ export function Select({ options, value, onChange, placeholder, required, disabl
             ro.observe(rootRef.current);
         return () => ro?.disconnect();
     }, [showClear, size, value]);
-    const trigger = (_jsxs("button", { "data-ui": "select-button", ref: triggerRef, type: "button", id: selectId, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": open, "aria-controls": open ? `${selectId}-listbox` : undefined, "aria-activedescendant": open && focusedIdx >= 0 ? `${selectId}-option-${focusedIdx}` : undefined, "aria-required": required, "aria-label": ariaLabel, "aria-describedby": describedBy, "aria-labelledby": labelledBy ? `${labelledBy} ${selectId}-value` : undefined, "data-testid": testId, disabled: disabled, className: cn(TRIGGER, size === 'sm' && TRIGGER_SM, open && TRIGGER_OPEN, rich && TRIGGER_RICH), onClick: () => (open ? closeSelect() : openSelect()), onKeyDown: handleKeyDown, children: [_jsx("span", { id: `${selectId}-value`, className: cn('select-value flex-1 min-w-0', rich ? 'whitespace-normal' : 'whitespace-nowrap overflow-hidden text-ellipsis', !selectedOption && placeholder && 'select-placeholder [color:var(--color-text-muted)]'), children: selectedOption?.labelNode ?? displayLabel }), showClear && _jsx("span", { ref: clearSlotRef, "aria-hidden": true, className: "shrink-0", style: { width: clearSize } }), _jsx("svg", { className: cn('select-chevron shrink-0 [color:var(--color-text-muted)] [transition:transform_var(--transition-fast)]', open && 'rotate-180'), width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": true, children: _jsx("path", { d: "M4 6l4 4 4-4", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) })] }));
-    return (_jsxs("div", { ref: rootRef, className: cn('select-root relative block', className), "data-ui": "select", "data-open": open || undefined, "data-disabled": disabled || undefined, children: [disabled && disabledReason ? (
+    const trigger = (_jsxs("button", { "data-ui": "select-button", ref: triggerRef, type: "button", id: selectId, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": open, "aria-controls": open ? `${selectId}-listbox` : undefined, "aria-activedescendant": open && focusedIdx >= 0 ? `${selectId}-option-${focusedIdx}` : undefined, "aria-required": required, "aria-invalid": invalid || undefined, "aria-label": ariaLabel, "aria-describedby": describedBy, "aria-labelledby": labelledBy ? `${labelledBy} ${selectId}-value` : undefined, "data-testid": testId, disabled: disabled, className: cn(TRIGGER, size === 'sm' && TRIGGER_SM, open && TRIGGER_OPEN, rich && TRIGGER_RICH, invalid && TRIGGER_INVALID, invalid && open && TRIGGER_INVALID_OPEN), onClick: () => (open ? closeSelect() : openSelect()), onKeyDown: handleKeyDown, children: [_jsx("span", { id: `${selectId}-value`, className: cn('select-value flex-1 min-w-0', rich ? 'whitespace-normal' : 'whitespace-nowrap overflow-hidden text-ellipsis', !selectedOption && placeholder && 'select-placeholder [color:var(--color-text-muted)]'), children: selectedOption?.labelNode ?? displayLabel }), showClear && _jsx("span", { ref: clearSlotRef, "aria-hidden": true, className: "shrink-0", style: { width: clearSize } }), _jsx("svg", { className: cn('select-chevron shrink-0 [color:var(--color-text-muted)] [transition:transform_var(--transition-fast)]', open && 'rotate-180'), width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": true, children: _jsx("path", { d: "M4 6l4 4 4-4", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) })] }));
+    return (_jsxs("div", { ref: rootRef, className: cn('select-root relative block', className), "data-ui": "select", "data-open": open || undefined, "data-disabled": disabled || undefined, "data-invalid": invalid || undefined, children: [disabled && disabledReason ? (
             // A disabled button fires no pointer events, so the tooltip sits on a full-width wrapper.
             _jsx(Tooltip, { label: disabledReason, children: _jsx("span", { className: "block", children: trigger }) })) : (trigger), showClear && (_jsx(Tooltip, { label: clearLabel, children: _jsx("button", { type: "button", "data-ui": "select-clear", "aria-label": clearLabel, className: cn('absolute top-1/2 -translate-y-1/2 flex items-center justify-center rounded-[var(--radius-full)] border-0 p-0 cursor-pointer', '[background:transparent] [color:var(--color-text-muted)] hover:[color:var(--color-text-primary)] hover:[background:var(--color-bg-subtle)]', 'focus-visible:outline-none focus-visible:[box-shadow:var(--shadow-focus)]'), style: { left: clearLeft ?? undefined, right: clearLeft == null ? 0 : undefined, width: clearSize, height: clearSize }, onClick: () => {
                         onChange('');
