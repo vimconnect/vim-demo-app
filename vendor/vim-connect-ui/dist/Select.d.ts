@@ -1,4 +1,6 @@
 import React from 'react';
+import { SEARCHABLE_FROM } from './selectPanel.js';
+export { SEARCHABLE_FROM };
 export interface SelectOption {
     value: string;
     label: string;
@@ -67,6 +69,4 @@ export interface SelectProps {
     invalid?: boolean;
     'aria-invalid'?: React.AriaAttributes['aria-invalid'];
 }
-/** Past this many options a Select is searchable unless `searchable={false}` (DS: past ~8). */
-export declare const SEARCHABLE_FROM = 9;
 export declare function Select({ options, value, onChange, placeholder, required, disabled, className, id, ariaLabel, 'aria-describedby': describedBy, 'aria-labelledby': labelledBy, 'data-testid': testId, size, searchable: searchableProp, searchPlaceholder, onSearchChange, loading, emptyMessage, clearable, clearLabel, disabledReason, invalid: invalidProp, 'aria-invalid': ariaInvalid, }: SelectProps): React.JSX.Element;

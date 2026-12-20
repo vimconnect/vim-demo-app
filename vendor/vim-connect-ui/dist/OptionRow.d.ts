@@ -12,5 +12,7 @@ export interface OptionRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElemen
     children: React.ReactNode;
     /** After the check: badges, a row action. Keep it to phrasing content. */
     trailing?: React.ReactNode;
+    /** `check`: a trailing check while selected. `checkbox`: a leading checkbox, for a row of a multi-select. */
+    indicator?: 'check' | 'checkbox';
 }
 export declare const OptionRow: React.ForwardRefExoticComponent<OptionRowProps & React.RefAttributes<HTMLLIElement>>;

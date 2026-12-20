@@ -69,6 +69,8 @@ export type { OptionRowProps } from './OptionRow.js';
 export { Select } from './Select.js';
 export { selectTriggerClassName } from './selectTrigger.js';
 export type { SelectOption, SelectProps } from './Select.js';
+export { MultiSelect } from './MultiSelect.js';
+export type { MultiSelectProps } from './MultiSelect.js';
 export { computeDropdownRect } from './dropdownRect.js';
 export type { DropdownRect } from './dropdownRect.js';
 export { cn } from './cn.js';
