@@ -26,9 +26,10 @@ export interface VimLogoProps extends Omit<React.SVGProps<SVGSVGElement>, 'child
      * - `breathe` slow 8% swell, 3.2s loop (a calm "watching" state; any mark).
      * - `pulse` dims and shrinks, 1.4s loop (loading; the hub launcher's state).
      * - `radar` `breathe` plus three cyan rings rippling out (waiting to link; the side panel's state).
-     * - `reveal` Console only: icon plus "Console" at rest; on hover the icon turns and "Vim" slides in
-     *   (the Console sidebar). With `console-icon` and `label`, the same for the page `title` names
-     *   ("Developer hub").
+     * - `reveal` On `console`: icon plus "Console" at rest; on hover the icon turns and "Vim" slides in
+     *   (the Console sidebar). With `label` on `console-icon`, `sandbox-ehr` and `control-tower`, the same
+     *   for the product name: the mark turns (Control Tower's keeps its `transmit` signal) and the light
+     *   "Vim" with its blue line slides in before the name.
      * - `transmit` Control Tower only: on hover the signal arcs pulse out from the antenna.
      * - `think` Brain only: a signal sweeps the network left to right while the mark floats (hero).
      *
