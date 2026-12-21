@@ -41,7 +41,7 @@ export interface TipProps {
 }
 /**
  * A pointer to something that moved or is new (DS → Tip): a card under the target with an animated
- * `TipMark`, a title, a sentence and a pill accent button; with `spotlight` the rest of the page sits under a
+ * `TipMark`, a title, a sentence and an accent button at the default corner; with `spotlight` the rest of the page sits under a
  * white veil (page colour at ~48%, 1.5px blur) with a pill-shaped cut-out around the target, which keeps
  * a pulsing cyan ring and stays clickable. Escape, the button or a press on the veil dismisses. Controlled:
  * it shows while `open`, and the caller decides when it has been seen. One per screen, first visit only.
