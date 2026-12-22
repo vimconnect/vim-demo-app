@@ -64,6 +64,8 @@ export { choiceControlVariants, choiceControlLabelClasses } from './choiceContro
 export type { ChoiceControlKind } from './choiceControlVariants.js';
 export { Notice, noticeVariants } from './Notice.js';
 export type { NoticeProps, NoticeVariant } from './Notice.js';
+export { AccountPicker, AccountPickerName } from './AccountPicker.js';
+export type { AccountPickerItem, AccountPickerProps, AccountPickerRowState } from './AccountPicker.js';
 export { OptionRow } from './OptionRow.js';
 export type { OptionRowProps } from './OptionRow.js';
 export { Select } from './Select.js';

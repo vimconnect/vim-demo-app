@@ -38,6 +38,7 @@ export { Radio } from './Radio.js';
 export { RadioGroup } from './RadioGroup.js';
 export { choiceControlVariants, choiceControlLabelClasses } from './choiceControlVariants.js';
 export { Notice, noticeVariants } from './Notice.js';
+export { AccountPicker, AccountPickerName } from './AccountPicker.js';
 export { OptionRow } from './OptionRow.js';
 export { Select } from './Select.js';
 export { selectTriggerClassName } from './selectTrigger.js';
