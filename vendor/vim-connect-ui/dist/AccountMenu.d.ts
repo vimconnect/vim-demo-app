@@ -42,7 +42,7 @@ export declare function AccountMenuSection({ className, ...rest }: React.HTMLAtt
 type ItemBase = {
     /** A 16px glyph before the label. */
     icon?: React.ReactNode;
-    /** Ends or destroys something (Sign out): red text and a red tint on hover / focus. */
+    /** Ends or destroys something (Sign out): red text and a red tint on hover / keyboard focus. */
     danger?: boolean;
     children: React.ReactNode;
     className?: string;

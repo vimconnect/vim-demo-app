@@ -34,13 +34,13 @@ const ITEM = [
     'flex w-full items-center gap-[var(--space-md)] min-h-[36px] px-[var(--space-md)] py-[var(--space-sm)] rounded-[var(--radius-md)]',
     'border-0 bg-transparent text-left no-underline cursor-pointer [font-family:var(--font-sans)]',
     'text-[length:var(--text-base)] [font-weight:var(--font-medium)]',
-    // A focused row shows the hover tint, not a ring.
+    // A keyboard-focused row shows the hover tint, not a ring.
     'outline-none',
     '[&_svg]:size-[16px] [&_svg]:shrink-0',
 ].join(' ');
 const ITEM_TONE = {
-    normal: '[color:var(--color-text-primary)] [&_svg]:[color:var(--color-text-muted)] hover:[background:var(--color-cyan-10)] focus:[background:var(--color-cyan-10)] [&:hover_svg]:[color:var(--color-cyan-text)] [&:focus_svg]:[color:var(--color-cyan-text)]',
-    danger: '[color:var(--color-error-text)] [&_svg]:[color:var(--color-error-text)] hover:[background:color-mix(in_srgb,var(--color-error)_10%,transparent)] focus:[background:color-mix(in_srgb,var(--color-error)_10%,transparent)]',
+    normal: '[color:var(--color-text-primary)] [&_svg]:[color:var(--color-text-muted)] hover:[background:var(--color-cyan-10)] focus-visible:[background:var(--color-cyan-10)] [&:hover_svg]:[color:var(--color-cyan-text)] [&:focus-visible_svg]:[color:var(--color-cyan-text)]',
+    danger: '[color:var(--color-error-text)] [&_svg]:[color:var(--color-error-text)] hover:[background:color-mix(in_srgb,var(--color-error)_10%,transparent)] focus-visible:[background:color-mix(in_srgb,var(--color-error)_10%,transparent)]',
 };
 const ChevronDown = () => (_jsx("svg", { className: CHEVRON, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: _jsx("path", { d: "m6 9 6 6 6-6" }) }));
 /**
