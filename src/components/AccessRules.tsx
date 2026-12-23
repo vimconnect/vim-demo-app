@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Accordion, AccordionItem, Badge, Button, List, ListRow, Select, SearchInput } from '@vim-connect/ui';
+import { Accordion, AccordionItem, Badge, Button, List, ListRow, SaveStatusIndicator, Select, SearchInput, Tooltip, type SaveStatus } from '@vim-connect/ui';
 import type { AccountSettings } from '@/lib/account-settings';
 import {
   ACCESS_LABEL,
@@ -11,6 +11,7 @@ import {
   orphanRuleCount,
   reasonLabel,
   resolveForMember,
+  roleSummary,
   rolesOnAccount,
   type MemberFilter,
 } from '@/lib/access-rules-view';
@@ -23,6 +24,12 @@ export type MembersState =
 
 const PAGE_SIZE = 8;
 
+/** The save state of one kind of rule, shown beside the row last changed. */
+export interface RuleSave {
+  status: SaveStatus;
+  onRetry: () => void;
+}
+
 function accessOptions(inheritLabel: string) {
   return [
     { value: INHERIT, label: inheritLabel },
@@ -31,7 +38,8 @@ function accessOptions(inheritLabel: string) {
   ];
 }
 
-function RoleRules({ settings, members, onRole }: { settings: AccountSettings; members: InstallationMember[]; onRole: (ruleKey: string, value: string) => void }) {
+function RoleRules({ settings, members, onRole, save }: { settings: AccountSettings; members: InstallationMember[]; onRole: (ruleKey: string, value: string) => void; save: RuleSave }) {
+  const [lastChanged, setLastChanged] = useState<string | null>(null);
   const roles = rolesOnAccount(members);
   const withoutRole = members.filter((member) => member.clinicalRoles.length === 0).length;
   const orphans = orphanRuleCount(settings.roleAccess, new Set(roles.map((r) => r.ruleKey)));
@@ -48,12 +56,15 @@ function RoleRules({ settings, members, onRole }: { settings: AccountSettings; m
               badge={role.key === null ? <Badge size="sm">Custom</Badge> : undefined}
               meta={`${count} ${count === 1 ? 'user' : 'users'}`}
               actions={
-                <Select
-                  ariaLabel={`Access for ${role.label}`}
-                  value={settings.roleAccess?.[ruleKey] ?? INHERIT}
-                  options={accessOptions(`Default (${ACCESS_LABEL[settings.access]})`)}
-                  onChange={(value) => onRole(ruleKey, value)}
-                />
+                <>
+                  {lastChanged === ruleKey && <SaveStatusIndicator status={save.status} onRetry={save.onRetry} />}
+                  <Select
+                    ariaLabel={`Access for ${role.label}`}
+                    value={settings.roleAccess?.[ruleKey] ?? INHERIT}
+                    options={accessOptions(`Default (${ACCESS_LABEL[settings.access]})`)}
+                    onChange={(value) => { setLastChanged(ruleKey); onRole(ruleKey, value); }}
+                  />
+                </>
               }
             />
           ))}
@@ -73,7 +84,23 @@ function RoleRules({ settings, members, onRole }: { settings: AccountSettings; m
   );
 }
 
-function UserRules({ settings, members, onUser }: { settings: AccountSettings; members: InstallationMember[]; onUser: (userId: string, value: string) => void }) {
+function MemberRoles({ member }: { member: InstallationMember }) {
+  if (member.clinicalRoles.length === 0) return <>No clinical role</>;
+  const { shown, hidden } = roleSummary(member.clinicalRoles);
+  return (
+    <span className="settings-member-roles">
+      <span className="settings-member-roles-labels">{shown.join(' · ')}</span>
+      {hidden.length > 0 && (
+        <Tooltip label={`All clinical roles: ${member.clinicalRoles.map((role) => role.label).join(', ')}`}>
+          <Badge size="sm" variant="neutral" className="settings-role-more" tabIndex={0}>+{hidden.length}</Badge>
+        </Tooltip>
+      )}
+    </span>
+  );
+}
+
+function UserRules({ settings, members, onUser, save }: { settings: AccountSettings; members: InstallationMember[]; onUser: (userId: string, value: string) => void; save: RuleSave }) {
+  const [lastChanged, setLastChanged] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<MemberFilter>('all');
   const [shown, setShown] = useState(PAGE_SIZE);
@@ -102,15 +129,16 @@ function UserRules({ settings, members, onUser }: { settings: AccountSettings; m
                 key={member.userId}
                 iconColumn={false}
                 title={member.name}
-                meta={member.clinicalRoles.length > 0 ? member.clinicalRoles.map((role) => role.label).join(' · ') : 'No clinical role'}
+                meta={<MemberRoles member={member} />}
                 actions={
                   <>
+                    {lastChanged === member.userId && <SaveStatusIndicator status={save.status} onRetry={save.onRetry} />}
                     <Badge size="sm" variant={reason.kind === 'user' ? 'info' : reason.kind === 'role' ? 'purple' : 'neutral'}>{reasonLabel(reason)}</Badge>
                     <Select
                       ariaLabel={`Access for ${member.name}`}
                       value={settings.userAccess?.[member.userId] ?? INHERIT}
                       options={accessOptions(`Inherit (${ACCESS_LABEL[inheritedAccess(settings, member)]})`)}
-                      onChange={(value) => onUser(member.userId, value)}
+                      onChange={(value) => { setLastChanged(member.userId); onUser(member.userId, value); }}
                     />
                   </>
                 }
@@ -138,12 +166,16 @@ export function AccessRules({
   members,
   onRoleRule,
   onUserRule,
+  roleSave,
+  userSave,
 }: {
   settings: AccountSettings;
   members: MembersState;
   /** `value` is `all`, `read-only` or `INHERIT`. */
   onRoleRule: (ruleKey: string, value: string) => void;
   onUserRule: (userId: string, value: string) => void;
+  roleSave: RuleSave;
+  userSave: RuleSave;
 }) {
   if (members.status === 'loading') return <p className="settings-muted">Loading the account&apos;s users…</p>;
   if (members.status === 'unavailable') {
@@ -156,10 +188,10 @@ export function AccessRules({
     <>
       <Accordion className="settings-rules-accordion">
         <AccordionItem id="roles" title="By clinical role" count={roleCount} hint={roleRules ? `${roleRules} set · others follow the default` : 'All roles follow the default'}>
-          <RoleRules settings={settings} members={members.members} onRole={onRoleRule} />
+          <RoleRules settings={settings} members={members.members} onRole={onRoleRule} save={roleSave} />
         </AccordionItem>
         <AccordionItem id="users" title="By user" count={members.members.length} hint={userRules ? `${userRules} set for a user` : 'Everyone inherits'}>
-          <UserRules settings={settings} members={members.members} onUser={onUserRule} />
+          <UserRules settings={settings} members={members.members} onUser={onUserRule} save={userSave} />
         </AccordionItem>
       </Accordion>
       <p className="settings-muted settings-rules-foot">

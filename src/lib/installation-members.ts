@@ -12,12 +12,12 @@ export interface InstallationMember {
 
 /** The `GET /api/settings/members` answer; malformed members are skipped. */
 export function parseMembersResponse(value: unknown): { members: InstallationMember[]; sample: boolean } {
-  return { members: parseMembers(value), sample: (value as { sample?: unknown } | null)?.sample === true };
+  const body = value as { members?: unknown; sample?: unknown } | null;
+  return { members: parseMembers(body?.members), sample: body?.sample === true };
 }
 
-/** The members in `value`; anything malformed is skipped. */
-export function parseMembers(value: unknown): InstallationMember[] {
-  const raw = (value as { members?: unknown } | null)?.members;
+/** The members in a list of member entries; anything malformed is skipped. */
+export function parseMembers(raw: unknown): InstallationMember[] {
   if (!Array.isArray(raw)) return [];
   return raw.flatMap((entry): InstallationMember[] => {
     const { userId, name, email, clinicalRoles } = (entry ?? {}) as Record<string, unknown>;

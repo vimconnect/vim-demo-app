@@ -1982,6 +1982,9 @@ body.settings-page { background: var(--color-bg-primary); }
 .settings-rules-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
 .settings-rules-toolbar > :first-child { flex: 1 1 200px; }
 .settings-rules-foot { font-size: var(--text-xs); }
+.settings-member-roles { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; max-width: 100%; }
+.settings-member-roles-labels { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-role-more { flex: none; cursor: default; }
 .settings-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md, 16px); align-items: start; padding: 0; }
 @media (max-width: 600px) { .settings-layout { grid-template-columns: minmax(0, 1fr); } }
 .settings-layout > :last-child { position: sticky; top: var(--space-md, 16px); }

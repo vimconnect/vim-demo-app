@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AccountSettings, ClinicalRole } from './account-settings';
-import { combinedSaveStatus, filterMembers, inheritedAccess, orphanRuleCount, reasonLabel, rolesOnAccount, withRule, INHERIT } from './access-rules-view';
+import { combinedSaveStatus, filterMembers, inheritedAccess, orphanRuleCount, reasonLabel, roleSummary, rolesOnAccount, withRule, INHERIT } from './access-rules-view';
 import type { InstallationMember } from './installation-members';
 
 const md = { key: 'md', label: 'Physician' };
@@ -72,5 +72,13 @@ describe('combinedSaveStatus', () => {
     expect(combinedSaveStatus(['saved', 'pending'])).toBe('pending');
     expect(combinedSaveStatus(['pending', 'saving'])).toBe('saving');
     expect(combinedSaveStatus(['saving', 'error', 'saved'])).toBe('error');
+  });
+});
+
+describe('roleSummary', () => {
+  it('shows the first two roles and hides the rest', () => {
+    const roles = [{ label: 'Physician' }, { label: 'Nurse' }, { label: 'MA' }, { label: 'Scribe' }];
+    expect(roleSummary(roles)).toEqual({ shown: ['Physician', 'Nurse'], hidden: ['MA', 'Scribe'] });
+    expect(roleSummary(roles.slice(0, 2))).toEqual({ shown: ['Physician', 'Nurse'], hidden: [] });
   });
 });

@@ -264,7 +264,11 @@ export default function SettingsPage() {
               onChange={pickAccess}
               columns="1fr"
             />
-            <AccessRules settings={draft} members={members} onRoleRule={setRoleRule} onUserRule={setUserRule} />
+            <AccessRules settings={draft} members={members} onRoleRule={setRoleRule}
+              onUserRule={setUserRule}
+              roleSave={{ status: roleSave.status, onRetry: roleSave.retry }}
+              userSave={{ status: userSave.status, onRetry: userSave.retry }}
+            />
             </div>
           </Card>
           </div>

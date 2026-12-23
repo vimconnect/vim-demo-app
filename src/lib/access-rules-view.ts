@@ -74,3 +74,9 @@ const STATUS_RANK: Record<SaveStatus, number> = { idle: 0, saved: 1, pending: 2,
 export function combinedSaveStatus(statuses: SaveStatus[]): SaveStatus {
   return statuses.reduce<SaveStatus>((worst, status) => (STATUS_RANK[status] > STATUS_RANK[worst] ? status : worst), 'idle');
 }
+
+/** The first `limit` role labels, and the rest behind a "+N". */
+export function roleSummary(roles: readonly { label: string }[], limit = 2): { shown: string[]; hidden: string[] } {
+  const labels = roles.map((role) => role.label);
+  return { shown: labels.slice(0, limit), hidden: labels.slice(limit) };
+}
