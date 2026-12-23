@@ -47,7 +47,10 @@ export type MemberFilter = 'all' | 'own' | 'read-only';
 export function filterMembers(members: InstallationMember[], settings: AccountSettings, query: string, filter: MemberFilter): InstallationMember[] {
   const q = query.trim().toLowerCase();
   return members.filter((member) => {
-    const matches = q === '' || member.name.toLowerCase().includes(q) || member.clinicalRoles.some((role) => role.label.toLowerCase().includes(q));
+    const matches = q === ''
+      || member.name.toLowerCase().includes(q)
+      || (member.email?.toLowerCase().includes(q) ?? false)
+      || member.clinicalRoles.some((role) => role.label.toLowerCase().includes(q));
     if (!matches) return false;
     if (filter === 'own') return settings.userAccess?.[member.userId] !== undefined;
     if (filter === 'read-only') return resolveForMember(settings, member).access === 'read-only';

@@ -85,11 +85,12 @@ function RoleRules({ settings, members, onRole, save }: { settings: AccountSetti
 }
 
 function MemberRoles({ member }: { member: InstallationMember }) {
-  if (member.clinicalRoles.length === 0) return <>No clinical role</>;
   const { shown, hidden } = roleSummary(member.clinicalRoles);
+  const email = member.email && member.email !== member.name ? [member.email] : [];
+  const labels = [...email, ...(shown.length > 0 ? shown : ['No clinical role'])];
   return (
     <span className="settings-member-roles">
-      <span className="settings-member-roles-labels">{shown.join(' · ')}</span>
+      <span className="settings-member-roles-labels">{labels.join(' · ')}</span>
       {hidden.length > 0 && (
         <Tooltip label={`All clinical roles: ${member.clinicalRoles.map((role) => role.label).join(', ')}`}>
           <Badge size="sm" variant="neutral" className="settings-role-more" tabIndex={0}>+{hidden.length}</Badge>
@@ -108,7 +109,7 @@ function UserRules({ settings, members, onUser, save }: { settings: AccountSetti
   return (
     <div className="settings-rules">
       <div className="settings-rules-toolbar">
-        <SearchInput value={query} onChange={(value) => { setQuery(value); setShown(PAGE_SIZE); }} placeholder="Search name or role" width="100%" />
+        <SearchInput value={query} onChange={(value) => { setQuery(value); setShown(PAGE_SIZE); }} placeholder="Search name, email or role" width="100%" />
         <Select
           ariaLabel="Filter users"
           value={filter}

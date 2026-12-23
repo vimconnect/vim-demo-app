@@ -34,6 +34,11 @@ describe('filterMembers', () => {
     expect(filterMembers(members, settings, 'cleo', 'all').map((x) => x.userId)).toEqual(['c']);
   });
 
+  it('matches an email, so two users with the same name or address can both be found', () => {
+    const withEmail = [{ ...m('e', 'Yaniv Gal'), email: 'yaniv@x.test' }, { ...m('f', 'yaniv@x.test'), email: 'yaniv@x.test' }];
+    expect(filterMembers(withEmail, settings, 'YANIV@x', 'all').map((x) => x.userId)).toEqual(['e', 'f']);
+  });
+
   it('filters to users with their own rule, or who end up read only', () => {
     expect(filterMembers(members, settings, '', 'own').map((x) => x.userId)).toEqual(['a']);
     expect(filterMembers(members, settings, '', 'read-only').map((x) => x.userId)).toEqual(['a', 'c', 'd']);
