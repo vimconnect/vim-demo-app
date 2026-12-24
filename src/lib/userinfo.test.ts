@@ -13,11 +13,6 @@ describe('userinfoRows', () => {
     expect(userinfoRows({ sub: 'u1' }).map((r) => r.key)).toEqual(['sub']);
   });
 
-  it('lists team names, and says when there are none', () => {
-    expect(userinfoRows({ teams: [{ name: 'A' }, { name: 'B' }] })[0].value).toBe('A, B');
-    expect(userinfoRows({ teams: [] })[0].value).toBe('No teams');
-  });
-
   it('lists clinical role labels, and says when there are none', () => {
     const roles = [{ key: 'nurse', label: 'Nurse', type: 'standard' }, { key: null, label: 'Scribe lead', type: 'custom' }];
     expect(userinfoRows({ clinical_roles: roles })[0]).toMatchObject({ label: 'Clinical roles', scope: 'clinical_roles', value: 'Nurse, Scribe lead' });

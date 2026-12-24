@@ -97,16 +97,16 @@ describe('SessionContextPanel', () => {
     it('loads on its own and shows each field, with the scope that gates it', async () => {
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({ sub: 'user-1', system_username: 'dr.smith', teams: [{ name: 'Cardio' }], npi: null }),
+        json: async () => ({ sub: 'user-1', system_username: 'dr.smith', clinical_roles: [{ key: 'nurse', label: 'Nurse', type: 'standard' }], npi: null }),
       });
       vi.stubGlobal('fetch', fetchMock);
       renderPanel(ctxWithJwt());
 
       expect(await screen.findByText('dr.smith')).toBeInTheDocument();
-      expect(screen.getByText('Cardio')).toBeInTheDocument();
+      expect(screen.getByText('Nurse')).toBeInTheDocument();
       expect(screen.getByText('Not set')).toBeInTheDocument();
       expect(screen.getByText('scope: system_identity')).toBeInTheDocument();
-      expect(screen.getByText('scope: teams')).toBeInTheDocument();
+      expect(screen.getByText('scope: clinical_roles')).toBeInTheDocument();
       expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ idToken: jwt });
     });
 
