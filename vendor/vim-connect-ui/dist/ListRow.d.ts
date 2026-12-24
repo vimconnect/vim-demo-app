@@ -43,6 +43,8 @@ interface ListRowBaseProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
     iconColumn?: boolean;
     /** A 3px bar down the row's leading edge in this colour (a DS token, e.g. `var(--color-purple)`). It sets `--list-row-accent` on the row, so a stylesheet can set the colour per row instead. */
     accent?: string;
+    /** `none` drops the hover tint, for a row that is not itself an action: only the links and buttons in it are. Default `tint`. */
+    hover?: 'tint' | 'none';
 }
 /** A row that holds its own controls. */
 export interface ListRowContainerProps extends ListRowBaseProps {

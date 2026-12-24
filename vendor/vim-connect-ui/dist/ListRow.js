@@ -48,8 +48,9 @@ const ROW = [
     'grid items-center gap-[var(--space-md)]',
     'px-[var(--space-lg)] py-[var(--space-md)] m-0 list-none',
     'border-0 border-b border-solid [border-color:var(--color-border-light)] last:border-b-0',
-    '[font-family:var(--font-sans)] [transition:background_120ms] hover:[background:var(--color-cyan-15)]',
+    '[font-family:var(--font-sans)] [transition:background_120ms]',
 ].join(' ');
+const HOVER_TINT = 'hover:[background:var(--color-cyan-15)]';
 /** A `button` row: no native button chrome, the row's own type and alignment. */
 const BUTTON = 'w-full text-left [font-size:inherit] [color:inherit] [background:none] appearance-none';
 const SELECTED = '[background:var(--color-cyan-15)]';
@@ -57,7 +58,7 @@ const ACCENT = '[box-shadow:inset_3px_0_0_var(--list-row-accent)]';
 // Wraps, so a badge that doesn't fit beside the name goes under it instead of over the actions.
 const ROW1 = 'flex min-w-0 flex-wrap items-center gap-x-[8px] gap-y-[2px] text-[length:var(--text-base)] [font-weight:var(--font-medium)] [color:var(--color-text-primary)]';
 const ROW2 = 'block mt-[2px] overflow-hidden text-ellipsis whitespace-nowrap text-[length:var(--text-xs)] [color:var(--color-text-muted)]';
-export const ListRow = React.forwardRef(function ListRow({ icon, tone, avatar, title, badge, meta, actions, body, as: Tag = 'div', selected, iconColumn = true, accent, className, style, onClick, onKeyDown, tabIndex, ...rest }, ref) {
+export const ListRow = React.forwardRef(function ListRow({ icon, tone, avatar, title, badge, meta, actions, body, as: Tag = 'div', selected, iconColumn = true, accent, hover = 'tint', className, style, onClick, onKeyDown, tabIndex, ...rest }, ref) {
     const isButton = Tag === 'button';
     // A button holds phrasing content only.
     const Box = isButton ? 'span' : 'div';
@@ -85,7 +86,7 @@ export const ListRow = React.forwardRef(function ListRow({ icon, tone, avatar, t
         : onKeyDown;
     return React.createElement(Tag, {
         ref,
-        className: cn(ROW, iconColumn ? 'grid-cols-[40px_1fr_auto] max-[640px]:grid-cols-[40px_1fr]' : 'grid-cols-[1fr_auto] max-[640px]:grid-cols-1', (onClick || isButton) && CLICKABLE, isButton && BUTTON, selected && SELECTED, accent && ACCENT, className),
+        className: cn(ROW, hover === 'tint' && HOVER_TINT, iconColumn ? 'grid-cols-[40px_1fr_auto] max-[640px]:grid-cols-[40px_1fr]' : 'grid-cols-[1fr_auto] max-[640px]:grid-cols-1', (onClick || isButton) && CLICKABLE, isButton && BUTTON, selected && SELECTED, accent && ACCENT, className),
         style: accent ? { ['--list-row-accent']: accent, ...style } : style,
         onClick: handleClick,
         onKeyDown: handleKeyDown,
