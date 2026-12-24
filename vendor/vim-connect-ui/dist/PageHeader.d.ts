@@ -19,6 +19,8 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>,
     titleAddon?: React.ReactNode;
     /** A `Breadcrumbs` trail, drawn first, above the title. */
     breadcrumbs?: React.ReactNode;
+    /** On the breadcrumb row, after the trail: badges and a line of facts about the page's subject. Wraps when narrow. */
+    meta?: React.ReactNode;
     /** Classes on the title heading (e.g. `break-all` for a long id). */
     titleClassName?: string;
     /** Attributes on the title heading (`data-*`, `id`, `tabIndex`, handlers). Its classes go in `titleClassName`. */
