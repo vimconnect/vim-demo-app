@@ -32,6 +32,7 @@ export { Label } from './Label.js';
 export { CharacterCount, characterCountShowFrom, characterCountShows } from './CharacterCount.js';
 export { RichText } from './RichText.js';
 export { richTextVariants, sanitizeRichTextHtml } from './richTextShared.js';
+export { remarkHtmlAsText, safeLinkUrl } from './markdownSafety.js';
 export { Field } from './Field.js';
 export { Checkbox } from './Checkbox.js';
 export { Radio } from './Radio.js';

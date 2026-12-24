@@ -51,6 +51,7 @@ export { CharacterCount, characterCountShowFrom, characterCountShows } from './C
 export type { CharacterCountProps } from './CharacterCount.js';
 export { RichText } from './RichText.js';
 export { richTextVariants, sanitizeRichTextHtml } from './richTextShared.js';
+export { remarkHtmlAsText, safeLinkUrl } from './markdownSafety.js';
 export type { RichTextProps } from './RichText.js';
 export { Field } from './Field.js';
 export type { FieldProps } from './Field.js';
