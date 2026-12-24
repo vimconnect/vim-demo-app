@@ -1,17 +1,14 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { cn } from './cn.js';
-const CARD = [
-    // Small screens: icon tile on top of the label/value; side by side from `sm` up.
-    'flex flex-1 min-w-[180px] flex-col items-start sm:flex-row sm:items-center gap-[var(--space-md)] p-[var(--space-lg)]',
-    'rounded-[var(--radius-xl)] [background:var(--glass-bg-base)] [backdrop-filter:var(--glass-blur-md)]',
-    '[font-family:var(--font-sans)]',
-    '[transition:box-shadow_var(--transition-base)] hover:[box-shadow:var(--shadow-card-hover)]',
-].join(' ');
-/** The `<button>` form: no native chrome, left-aligned, a border slot for the selected ring. */
+import { cardVariants } from './Card.js';
+/** The surface is `Card`'s; this adds only the tile's own layout and padding. */
+const CARD = cn(cardVariants({ hover: 'shadow' }), 
+// Small screens: icon tile on top of the label/value; side by side from `sm` up.
+'flex flex-1 min-w-[180px] flex-col items-start sm:flex-row sm:items-center gap-[var(--space-md)] p-[var(--space-lg)]');
+/** The `<button>` form: no native chrome, left-aligned. */
 const BUTTON = [
-    'm-0 text-left cursor-pointer border border-solid [border-color:transparent]',
+    'm-0 text-left cursor-pointer',
     'focus-visible:outline-none focus-visible:[box-shadow:var(--shadow-focus)]',
-    '[transition:box-shadow_var(--transition-base),border-color_var(--transition-base)]',
 ].join(' ');
 const PRESSED = '[border-color:var(--color-cyan)] [box-shadow:0_0_0_3px_var(--color-cyan-15)] hover:[box-shadow:0_0_0_3px_var(--color-cyan-15)]';
 const ICON_TILE = 'flex shrink-0 items-center justify-center size-[36px] rounded-[10px] border border-solid';
