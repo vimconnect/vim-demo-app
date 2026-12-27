@@ -3,15 +3,16 @@ import { cn } from './cn.js';
 import { cardVariants } from './Card.js';
 /** The surface is `Card`'s; this adds only the tile's own layout and padding. */
 const CARD = cn(cardVariants({ hover: 'shadow' }), 
-// Small screens: icon tile on top of the label/value; side by side from `sm` up.
-'flex flex-1 min-w-[180px] flex-col items-start sm:flex-row sm:items-center gap-[var(--space-md)] p-[var(--space-lg)]');
+// Small screens: icon tile above the label/value; from `sm` up beside them, starting at the label.
+'flex flex-1 min-w-[180px] flex-col items-start sm:flex-row gap-[var(--space-md)] p-[var(--space-lg)]');
 /** The `<button>` form: no native chrome, left-aligned. */
 const BUTTON = [
     'm-0 text-left cursor-pointer',
     'focus-visible:outline-none focus-visible:[box-shadow:var(--shadow-focus)]',
 ].join(' ');
 const PRESSED = '[border-color:var(--color-cyan)] [box-shadow:0_0_0_3px_var(--color-cyan-15)] hover:[box-shadow:0_0_0_3px_var(--color-cyan-15)]';
-const ICON_TILE = 'flex shrink-0 items-center justify-center size-[36px] rounded-[10px] border border-solid';
+/** From `sm` up the 4px drop puts the tile's top edge level with the label's capitals. */
+const ICON_TILE = 'flex shrink-0 items-center justify-center size-[36px] rounded-[10px] border border-solid sm:mt-[var(--space-xs)]';
 /** Tile fill (15%), border (30%) and glyph per tone; `info` keeps the original cyan tile. */
 const TILE_TONE = {
     info: '[background:color-mix(in_srgb,var(--color-cyan)_15%,transparent)] [border-color:var(--color-cyan-30)] [color:var(--color-cyan)]',
