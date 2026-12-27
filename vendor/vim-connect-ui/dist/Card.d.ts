@@ -3,8 +3,10 @@ import { type VariantProps } from 'class-variance-authority';
 /**
  * Design-system card — vim-ai `Design System.html` → Cards.
  *
- * Every flavour rests on `--color-border-medium` and `--shadow-sm`. Three flavours: `default` (solid card surface), `gradient`
- * (highlights) and `extractor` (cyan left rule, inline data callouts).
+ * Every flavour rests on `--color-border-medium`, and all but `raised` on `--shadow-sm`. Four flavours: `default`
+ * (solid card surface), `gradient` (highlights), `extractor` (cyan left rule, inline data callouts) and `raised`
+ * (`--color-bg-elevated` with `--shadow-lg`, for a toolbar that floats over a list of cards, such as a sticky
+ * filter bar).
  * Hover: `lift` (DS default: cyan border, card glow, 2px lift) for a card that
  * is one clickable thing; `shadow` (glow only) for a static container the
  * pointer moves over; `none` for plain containers.
@@ -21,7 +23,7 @@ import { type VariantProps } from 'class-variance-authority';
  * only and no `!` important marker.
  */
 declare const cardVariants: (props?: ({
-    variant?: "default" | "gradient" | "extractor" | null | undefined;
+    variant?: "default" | "gradient" | "extractor" | "raised" | null | undefined;
     hover?: "none" | "lift" | "shadow" | null | undefined;
     size?: "default" | "compact" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;

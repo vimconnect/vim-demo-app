@@ -6,8 +6,10 @@ import { SectionIconBadge } from './SectionIconBadge.js';
 /**
  * Design-system card — vim-ai `Design System.html` → Cards.
  *
- * Every flavour rests on `--color-border-medium` and `--shadow-sm`. Three flavours: `default` (solid card surface), `gradient`
- * (highlights) and `extractor` (cyan left rule, inline data callouts).
+ * Every flavour rests on `--color-border-medium`, and all but `raised` on `--shadow-sm`. Four flavours: `default`
+ * (solid card surface), `gradient` (highlights), `extractor` (cyan left rule, inline data callouts) and `raised`
+ * (`--color-bg-elevated` with `--shadow-lg`, for a toolbar that floats over a list of cards, such as a sticky
+ * filter bar).
  * Hover: `lift` (DS default: cyan border, card glow, 2px lift) for a card that
  * is one clickable thing; `shadow` (glow only) for a static container the
  * pointer moves over; `none` for plain containers.
@@ -36,6 +38,7 @@ const cardVariants = cva([
                 '[background:var(--color-bg-primary)] rounded-[var(--radius-lg)] p-[var(--space-lg)]',
                 'border-l-[3px] [border-left-color:var(--color-cyan)]',
             ].join(' '),
+            raised: '[background:var(--color-bg-elevated)] [box-shadow:var(--shadow-lg)] rounded-[var(--radius-lg)] p-[var(--space-lg)]',
         },
         hover: {
             lift: '[transform:translateY(0)] hover:[border-color:var(--color-cyan-30)] hover:[box-shadow:var(--shadow-card-hover)] hover:[transform:translateY(-2px)]',
