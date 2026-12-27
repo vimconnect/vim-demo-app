@@ -12,7 +12,7 @@ export interface CodeBlockProps extends Omit<React.HTMLAttributes<HTMLDivElement
     /**
      * What the user would copy ("script", "payload"). When set, the block gets a
      * Copy Button reading "Copy {copyLabel}": in the header row when there's a
-     * `label`, otherwise in the body's top-right corner.
+     * `label`, otherwise at the right, centred on the first line.
      */
     copyLabel?: string;
     /** Called once a copy settles, as the Copy Button's `onCopy` (the Console toasts). */
@@ -28,7 +28,7 @@ export interface CodeBlockProps extends Omit<React.HTMLAttributes<HTMLDivElement
  * elevated surface with a light hairline. Plus Jakarta like the rest of the
  * product (no monospace face). One look in both themes: never a dark terminal
  * box on a light page. A `label` adds a header row (with the copy control, if
- * any); without one, the copy control sits in the body's top-right corner.
+ * any); without one, the copy control sits at the right, centred on the first line.
  * Spacing around the block is the caller's (a margin on `className`).
  */
 export declare const CodeBlock: React.ForwardRefExoticComponent<CodeBlockProps & React.RefAttributes<HTMLDivElement>>;

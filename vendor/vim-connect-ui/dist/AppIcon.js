@@ -6,7 +6,7 @@ import { cn } from './cn.js';
 import { cva } from 'class-variance-authority';
 import { appIconVariants } from './appIconShared.js';
 const badgeVariants = cva([
-    'absolute right-[-2px] bottom-[-2px] flex items-center justify-center rounded-[var(--radius-full)]',
+    'absolute right-[-5px] bottom-[-5px] flex items-center justify-center rounded-[var(--radius-full)]',
     '[box-shadow:0_0_0_2px_var(--color-bg-card)] [background:var(--color-cyan-text)] [color:var(--color-bg-card)]',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
 ], {
@@ -14,8 +14,8 @@ const badgeVariants = cva([
         size: {
             xs: 'size-[10px] [&_svg]:size-[7px]',
             sm: 'size-[12px] [&_svg]:size-[8px]',
-            md: 'size-[16px] [&_svg]:size-[10px]',
-            lg: 'size-[20px] [&_svg]:size-[12px]',
+            md: 'size-[14px] [&_svg]:size-[9px]',
+            lg: 'size-[18px] [&_svg]:size-[11px]',
             xl: 'size-[24px] [&_svg]:size-[14px]',
             '2xl': 'size-[28px] [&_svg]:size-[16px]',
         },
