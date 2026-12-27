@@ -1,5 +1,5 @@
 import React from 'react';
-import { type VariantProps } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
 import { appIconVariants } from './appIconShared.js';
 export type AppIconSize = NonNullable<VariantProps<typeof appIconVariants>['size']>;
 export interface AppIconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
@@ -17,6 +17,13 @@ export interface AppIconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>
     /** Announce the icon (e.g. "Scribe AI"). Without it the icon is decorative. */
     label?: string;
     loading?: 'lazy' | 'eager';
+    /**
+     * One Lucide icon pinned on the bottom-right corner, naming what the app stands for
+     * where it is shown (its dashboard). Drawn as IconTile's status pin: a solid accent
+     * circle ringed in the card colour, so it reads the same over any icon in both themes.
+     * Decorative: the text beside the icon says it too.
+     */
+    badge?: React.ReactNode;
 }
 /**
  * App icon — a marketplace app's own icon on its white plate, or, when it has
@@ -37,9 +44,11 @@ export interface AppIconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>
  * overlap in a stack.
  *
  * Decorative by default (`aria-hidden`), since the app's name almost always sits
- * beside it. Pass `label` when it stands alone and should be announced.
+ * beside it. Pass `label` when it stands alone and should be announced. `badge`
+ * pins a small mark on its corner, outside the tile, so the tile's clip never cuts it;
+ * with a badge, `className`, `style` and other attributes go on the outer wrapper.
  *
  * Classes mean the same in Tailwind v3 and v4: arbitrary values on DS tokens only
  * and no `!` important marker.
  */
-export declare function AppIcon({ name, appId, src, size, ring, label, loading, className, style, ...rest }: AppIconProps): React.JSX.Element;
+export declare function AppIcon({ badge, size, ...props }: AppIconProps): React.JSX.Element;
