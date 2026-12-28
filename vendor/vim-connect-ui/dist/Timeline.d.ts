@@ -9,7 +9,7 @@ export interface TimelineItem {
     meta?: React.ReactNode;
     /** When, already formatted ("Nov 17, 09:41"), shown on the right. */
     time?: React.ReactNode;
-    /** The dot's colour, and the title's for `error`. Default `accent`. */
+    /** The dot's colour, and the title's for `error` unless the list is `dotOnly`. Default `accent`. */
     tone?: TimelineTone;
     /** Still running: a spinner instead of the dot. */
     inFlight?: boolean;
@@ -20,6 +20,8 @@ export interface TimelineProps {
     'aria-label': string;
     /** Show this many, with a "Show all N" toggle for the rest. */
     limit?: number;
+    /** Only the dot takes the tone: an `error` title stays primary. For decisions, not failures. */
+    dotOnly?: boolean;
     className?: string;
 }
 /**
@@ -30,4 +32,4 @@ export interface TimelineProps {
  *
  * Hooks: `data-ui="timeline"`, `timeline-item` (+ `data-tone`, `data-in-flight`).
  */
-export declare function Timeline({ items, 'aria-label': ariaLabel, limit, className }: TimelineProps): React.JSX.Element;
+export declare function Timeline({ items, 'aria-label': ariaLabel, limit, dotOnly, className }: TimelineProps): React.JSX.Element;
