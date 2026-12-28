@@ -20,7 +20,7 @@
     "@vim-connect/runtime-types": "file:../vim-connect-runtime-types",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "dompurify": "^3.5.1",
+    "dompurify": "^3.5.2",
     "flag-icons": "^7.9.0",
     "i18n-iso-countries": "^7.14.0",
     "tailwind-merge": "^2.6.2"
