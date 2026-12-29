@@ -13,6 +13,8 @@ export interface ConfirmDialogProps {
     variant?: ConfirmDialogVariant;
     /** The action is running: spinner on the confirm button, no way out until it ends. */
     loading?: boolean;
+    /** A prerequisite is not ready: saving is unavailable, but the user may still cancel. */
+    confirmDisabled?: boolean;
     onConfirm: () => void;
     onCancel: () => void;
 }
@@ -30,7 +32,7 @@ export interface ConfirmDialogProps {
  * `ConfirmDialogProvider` and `await confirm({...})` from `useConfirmDialog()`,
  * a drop-in for `window.confirm()` that resolves to a boolean.
  */
-export declare function ConfirmDialog({ open, title, message, confirmLabel, cancelLabel, variant, loading, onConfirm, onCancel, }: ConfirmDialogProps): React.JSX.Element | null;
+export declare function ConfirmDialog({ open, title, message, confirmLabel, cancelLabel, variant, loading, confirmDisabled, onConfirm, onCancel, }: ConfirmDialogProps): React.JSX.Element | null;
 export type ConfirmOptions = Omit<ConfirmDialogProps, 'open' | 'loading' | 'onConfirm' | 'onCancel'>;
 type Confirm = (options: ConfirmOptions) => Promise<boolean>;
 export interface ConfirmDialogProviderProps {

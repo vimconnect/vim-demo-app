@@ -20,11 +20,11 @@ import { WarningIcon } from './icons/WarningIcon.js';
  * `ConfirmDialogProvider` and `await confirm({...})` from `useConfirmDialog()`,
  * a drop-in for `window.confirm()` that resolves to a boolean.
  */
-export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', variant = 'default', loading = false, onConfirm, onCancel, }) {
+export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', variant = 'default', loading = false, confirmDisabled = false, onConfirm, onCancel, }) {
     const cancelRef = useRef(null);
     if (!open)
         return null;
-    return (_jsx(Modal, { onClose: onCancel, title: title, icon: variant === 'default' ? _jsx(QuestionIcon, {}) : _jsx(WarningIcon, {}), iconTone: variant === 'danger' ? 'danger' : variant === 'warning' ? 'warning' : 'info', maxWidth: 448, closeOnBackdrop: true, busy: loading, initialFocusRef: cancelRef, testId: "confirm-dialog", footer: _jsxs(_Fragment, { children: [_jsx(Button, { ref: cancelRef, variant: "secondary", onClick: onCancel, disabled: loading, children: cancelLabel }), _jsxs(Button, { variant: variant === 'danger' ? 'danger' : 'accent', onClick: onConfirm, disabled: loading, "aria-busy": loading || undefined, children: [loading && _jsx(Spinner, { size: "xs" }), confirmLabel] })] }), children: _jsx("div", { className: "text-[length:var(--text-base)] leading-[1.5] [color:var(--color-text-secondary)]", children: message }) }));
+    return (_jsx(Modal, { onClose: onCancel, title: title, icon: variant === 'default' ? _jsx(QuestionIcon, {}) : _jsx(WarningIcon, {}), iconTone: variant === 'danger' ? 'danger' : variant === 'warning' ? 'warning' : 'info', maxWidth: 448, closeOnBackdrop: true, busy: loading, initialFocusRef: cancelRef, testId: "confirm-dialog", footer: _jsxs(_Fragment, { children: [_jsx(Button, { ref: cancelRef, variant: "secondary", onClick: onCancel, disabled: loading, children: cancelLabel }), _jsxs(Button, { variant: variant === 'danger' ? 'danger' : 'accent', onClick: onConfirm, disabled: loading || confirmDisabled, "aria-busy": loading || undefined, children: [loading && _jsx(Spinner, { size: "xs" }), confirmLabel] })] }), children: _jsx("div", { className: "text-[length:var(--text-base)] leading-[1.5] [color:var(--color-text-secondary)]", children: message }) }));
 }
 const ConfirmContext = createContext(null);
 /** Hosts one confirm dialog for the tree below; `useConfirmDialog()` opens it. */
@@ -57,7 +57,7 @@ export function ConfirmDialogProvider({ children, resetKey }) {
     }, [resetKey, close]);
     // Unmounting resolves a pending dialog as cancelled so its caller never hangs.
     useEffect(() => () => pendingRef.current?.resolve(false), []);
-    return (_jsxs(ConfirmContext.Provider, { value: confirm, children: [children, _jsx(ConfirmDialog, { open: pending !== null, title: pending?.title ?? '', message: pending?.message ?? '', confirmLabel: pending?.confirmLabel, cancelLabel: pending?.cancelLabel, variant: pending?.variant, onConfirm: () => close(true), onCancel: () => close(false) })] }));
+    return (_jsxs(ConfirmContext.Provider, { value: confirm, children: [children, _jsx(ConfirmDialog, { open: pending !== null, title: pending?.title ?? '', message: pending?.message ?? '', confirmLabel: pending?.confirmLabel, confirmDisabled: pending?.confirmDisabled, cancelLabel: pending?.cancelLabel, variant: pending?.variant, onConfirm: () => close(true), onCancel: () => close(false) })] }));
 }
 /** `await confirm({ title, message, variant })` resolves true on confirm, false otherwise. */
 export function useConfirmDialog() {
