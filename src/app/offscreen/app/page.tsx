@@ -22,7 +22,7 @@ import {
 /**
  * Offscreen Worker App Page — headless background SDK worker (Phase 1)
  *
- * Loaded inside a hidden iframe managed by OffscreenAppManager.
+ * Loaded inside a hidden iframe the extension's offscreen tab container manages.
  * Uses VimSDK.initWorker() (WorkerSDK) to:
  *   - Register for context events (patient, encounter) and write to workerState
  *   - Show a welcome push once, on the first context or workflow event
