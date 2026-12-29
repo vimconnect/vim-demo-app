@@ -30,10 +30,11 @@ const VALUE_TONE = {
     neutral: '[color:var(--color-text-secondary)]',
 };
 const LABEL = [
-    'm-0 mb-[var(--space-xs)] uppercase tracking-[0.04em]',
+    'm-0 uppercase tracking-[0.04em]',
     'text-[length:var(--text-link)] [font-weight:var(--font-semibold)] [color:var(--color-text-muted)]',
 ].join(' ');
-const VALUE = 'm-0 text-[length:var(--text-3xl)] [font-weight:var(--font-bold)]';
+/** Detail lines inside `value` keep the normal line height; `:where` lets a child's own `leading-*` win. */
+const VALUE = 'm-0 text-[length:var(--text-3xl)] leading-[1.2] [:where(&>*)]:leading-[1.5] [font-weight:var(--font-bold)]';
 export function StatCard({ icon: Icon, label, value, tone = 'info', valueTone, onClick, pressed = false, className, }) {
     const body = (_jsxs(_Fragment, { children: [Icon ? (_jsx("span", { className: cn(ICON_TILE, TILE_TONE[tone]), "aria-hidden": "true", children: _jsx(Icon, { className: "size-[16px]" }) })) : null, _jsxs("span", { className: "min-w-0 block", children: [_jsx("span", { className: cn(LABEL, 'block'), children: label }), _jsx("span", { className: cn(VALUE, 'block', valueTone ? VALUE_TONE[valueTone] : '[color:var(--color-text-primary)]'), children: value })] })] }));
     if (onClick) {
