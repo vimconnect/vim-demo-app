@@ -750,9 +750,9 @@ summary:hover .disclosure-chevron {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   min-height: 100vh;
-  padding: var(--space-xl) var(--space-lg);
+  /* Panel's --vc-blueprint-top (extension/src/sidepanel/redesign.css) minus the 89px of header bars above this frame: keep in step with it. */
+  padding: max(51px, calc(50vh - 217px)) var(--space-lg) var(--space-xl);
   box-sizing: border-box;
   text-align: center;
 }
